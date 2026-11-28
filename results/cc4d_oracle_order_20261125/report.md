@@ -83,3 +83,43 @@ Sources:
 - runs_qwen32/k32_fwd_kall: /home/nyu-data/cc4d_run/runs_qwen32/k32_fwd_kall/evaluations/20261110T205507Z-564858/field_scores.jsonl (evaluation 20261110T205507Z-564858)
 
 Bootstrap: 2000 recording resamples; seed 20261124.
+
+## Qwen3-VL-32B：與 Argon 同步驟的 Q1 補充分析（2026-11-28）
+
+逐一核對 (recording, step_correct) ID：Qwen oracle 與 Argon oracle 均為 951 步，對稱差集為 0；三條件均有全部 951 個 Q1 答案，GT target 與四組分類亦逐筆一致。共 64 部錄影。排除 Order only 104 步與 Order + other 94 步後，保留 411 個做對＋342 個做錯（無 Order）＝753 步。
+
+使用原始 done_correctly 標籤，不將 Order only 改標。BA = (做對召回率 + 做錯召回率) / 2。沿用 Argon analyze_argon_oracle.py 的 sorted recording IDs、NumPy default_rng(20261124).integers 抽樣與計數權重；64 部錄影有放回重抽 2,000 次，所有條件、子集與差異共用相同抽樣。子集在抽樣後套用；按步驟加權彙總，95% CI 為第 2.5/97.5 百分位，差異單位為百分點。所有 CI 均有 2,000 次有效抽樣。只讀取既有評分檔，未呼叫模型或使用 GPU。
+
+### 平衡準確率與配對差異
+
+| 集合 | 條件／差異 | 步數 | BA %／差異 pp（95% CI） |
+|---|---|---:|---:|
+| 全部 | oracle | 951 | 53.04 [50.74, 55.61] |
+| 排除含 Order | oracle | 753 | 53.84 [51.46, 56.40] |
+| 全部 | k8 | 951 | 53.54 [50.44, 56.64] |
+| 排除含 Order | k8 | 753 | 53.70 [50.12, 57.50] |
+| 全部 | kall | 951 | 51.49 [49.21, 53.66] |
+| 排除含 Order | kall | 753 | 52.03 [49.17, 55.15] |
+| 全部 | oracle - k8 | 951 | -0.50 [-4.04, 3.11] |
+| 排除含 Order | oracle - k8 | 753 | 0.13 [-4.08, 4.43] |
+| 全部 | oracle - kall | 951 | 1.55 [-1.29, 4.44] |
+| 排除含 Order | oracle - kall | 753 | 1.81 [-1.68, 5.40] |
+
+### 按步驟類型的 Q1 準確率
+
+| 步驟類型 | 步數 | oracle | k8 | kall |
+|---|---:|---:|---:|---:|
+| 做對 | 411 | 18.49% | 67.64% | 90.02% |
+| 做錯（無 Order） | 342 | 89.18% | 39.77% | 14.04% |
+| 做錯（Order + 其他） | 94 | 84.04% | 42.55% | 12.77% |
+| 做錯（只有 Order） | 104 | 85.58% | 35.58% | 9.62% |
+
+### 回答「做對了」的比例（951 步）
+
+- oracle: 14.62%（139/951）
+- k8: 63.62%（605/951）
+- kall: 88.22%（839/951）
+
+所有 BA 配對差異的 95% CI 均包含 0，這批資料未顯示明確的 BA 改善。三條件回答做對的比例差異很大，宜連同各組召回一起解讀。
+
+CSV：qwen_matched_metrics.csv（含各組與回答比例 CI）、qwen_matched_steps.csv（951 個核對後 ID、GT、逐步答案）。來源 evaluation IDs 沿用 sources.csv；檔案 SHA256 與核對結果見 qwen_matched_provenance.json。重現入口：results/cc4d_qwen_matched.py。新段落採 Argon 共用抽樣，因此 CI 可與上方舊版逐指標消耗 RNG 的 CI 略有不同；點估計不變。
