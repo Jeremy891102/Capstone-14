@@ -17,12 +17,16 @@ Attention measures, per answer (mean over text layers and heads):
 import collections
 import gzip
 import json
+import os
 import sys
 
 import numpy as np
 
 attn_dir, rows_path, *suffixes = sys.argv[1:]
 suffixes = suffixes or [""]
+ATTN_KEY = os.environ.get("ATTN_KEY", "attention")
+if ATTN_KEY not in ("attention", "attention_pred"):
+    raise SystemExit("ATTN_KEY must be 'attention' or 'attention_pred'")
 rng = np.random.default_rng(0)
 
 truth = {
@@ -36,7 +40,7 @@ for suf in suffixes:
         for line in open(f"{attn_dir}/k32_{order}_kall{suf}.jsonl"):
             a = json.loads(line)
             t, ok, nd = truth[order, a["report_id"], a["field_id"]]
-            x = np.array(a["attention"])  # layers x (video, before video, rest of prompt, answers)
+            x = np.array(a[ATTN_KEY])  # layers x (video, before video, rest of prompt, answers)
             nl = len(x) * 3 // 4
             share = lambda m: (m[:, 0] / (m[:, 0] + m[:, 2])).mean()  # noqa: E731
             recs.append(
@@ -102,15 +106,11 @@ tmask = {t: np.array([r["type"] == t for r in recs]) for t in types}
 
 print("\n== 1. Attention to the video vs position (percentage points, within question)")
 print("   slope per doubling of the question's position (log2(index + 1)), and per +10 positions")
-print(
-    f"   mean level: raw {col('raw').mean():.1f}%  prompt {col('prompt').mean():.1f}%  "
-    f"late {col('late').mean():.1f}%  sink {col('sink').mean():.1f}%  earlier answers "
-    f"{col('ans').mean():.1f}%"
-)
 for m in ("raw", "prompt", "late", "sink", "ans"):
     y = col(m)
+    mean_ci = boot(lambda I: np.mean(y[I]))
     print(
-        f"  {m:7s} per doubling {fmt(boot(lambda I: slope(lg, y, I)))}   "
+        f"  {m:7s} mean {fmt(mean_ci)}   per doubling {fmt(boot(lambda I: slope(lg, y, I)))}   "
         f"per +10 {fmt(boot(lambda I: slope(idx / 10, y, I)))}"
     )
 

@@ -1,0 +1,49 @@
+3476 answers, 31 reports, suffixes ['_B']
+
+== 1. Attention to the video vs position (percentage points, within question)
+   slope per doubling of the question's position (log2(index + 1)), and per +10 positions
+  raw     mean +12.037 [+11.598, +12.437]   per doubling -0.046 [-0.062, -0.033]   per +10 -0.028 [-0.038, -0.018]
+  prompt  mean +30.317 [+29.511, +31.094]   per doubling +0.808 [+0.748, +0.870]   per +10 +0.551 [+0.495, +0.621]
+  late    mean +52.993 [+50.792, +55.093]   per doubling +0.183 [+0.073, +0.286]   per +10 +0.098 [+0.031, +0.184]
+  sink    mean +37.542 [+37.281, +37.776]   per doubling -0.500 [-0.528, -0.471]   per +10 -0.326 [-0.367, -0.297]
+  ans     mean +28.524 [+28.380, +28.673]   per doubling +1.831 [+1.755, +1.908]   per +10 +1.212 [+1.094, +1.331]
+
+== 2. `prompt` slope per doubling, by answer type (n answers)
+  bool            1144  +0.668 [+0.625, +0.713]
+  int               62  +0.269 [+0.172, +0.393]
+  multi_choice    1080  +1.107 [+1.010, +1.214]
+  seconds         1142  +0.967 [+0.881, +1.071]
+  single_choice     48  -0.333 [-0.512, -0.141]
+
+== 3. `prompt` by position bin, minus the question's own mean (pp)
+  index  0- 7  n= 496  -1.541
+  index  8-15  n= 496  -0.816
+  index 16-31  n= 992  -0.114
+  index 32-47  n= 938  +0.674
+  index 48-79  n= 554  +1.174
+
+== 4. `prompt` slope per doubling, by layer quarter (is it the late layers?)
+  layers  0-15  mean 21.06%  +0.914 [+0.853, +0.968]
+  layers 16-31  mean 24.75%  +1.356 [+1.309, +1.403]
+  layers 32-47  mean 22.46%  +0.779 [+0.709, +0.854]
+  layers 48-63  mean 52.99%  +0.183 [+0.087, +0.298]
+
+== 5. Does more attention to the video go with a correct answer? (ordinary questions)
+   change in P(correct), in pp, per +1 pp of attention (within question, fwd vs rev)
+  prompt  all -0.134 [-0.682, +0.335]
+    bool           +0.348 [-1.027, +1.601]
+    multi_choice   -0.437 [-1.763, +0.712]
+    seconds        -0.049 [-0.923, +0.638]
+  late    all -0.045 [-0.258, +0.144]
+    bool           -0.017 [-0.468, +0.343]
+    multi_choice   -0.219 [-0.828, +0.153]
+    seconds        +0.200 [-0.255, +0.540]
+
+== 5b. Same, holding the question's position fixed (is it just position?)
+  prompt  all +0.203 [-0.450, +0.918]
+  late    all -0.035 [-0.241, +0.215]
+
+== 6. Same question, forward vs reversed: accuracy and attention (ordinary questions)
+  fwd  accuracy 33.2%  prompt 31.12%
+  rev  accuracy 32.4%  prompt 29.46%
+  accuracy slope per doubling of position: -0.676 [-1.704, +0.245]

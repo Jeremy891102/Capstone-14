@@ -149,3 +149,70 @@ One report per done step (951 steps, 64 recordings), the clip is the annotated s
 4. Localisation questions (start time of a step), where finding the span is the task: the case where agentic input could still help.
 5. Check whether the oracle's bias toward "wrong" comes from the full-report prompt (single-step prompt).
 6. Optional: format control (questions before the video); per-head intervention.
+
+## 9. Predicting-position rerun
+
+The original probe queried answer-value tokens. For causal decoding, the preceding token state predicts the answer token, so this rerun adds `attention_pred` from those preceding positions and retains the original `attention` measure. This is a teacher-forced re-score of the saved Qwen3-VL-32B prompts, clips, and responses; there were no new model calls. The analysis scripts select the measure with `ATTN_KEY` (`attention` by default, `attention_pred` for this rerun).
+
+### Completion and alignment validation
+
+All five intended runs completed on 26 November 2026: forward `k=8`, forward `k=all` classes A/B, and reversed `k=all` classes A/B. They contain 6,779 expected fields (1,101 + 1,101 + 1,738 + 1,101 + 1,738). Every field has both measures, and the recorded prompt-token counts match the actual input-token counts. An offline audit against the frozen bool field types and the real tokenizer confirmed the predicting position ends in `:` for **2,230/2,230 bool fields (100%)**, with no uncheckable fields.
+
+### 9.1 Position trends
+
+Percentile 95% CIs use 500 bootstrap resamples of recordings (seed 0). Attention values and slopes are percentage points; slope is per doubling of question position.
+
+| Measure | Statistic | Value-token measure [95% CI] | Predicting-position measure [95% CI] | New − old [95% CI] |
+|---|---|---:|---:|---:|
+| Raw video | Mean | 11.26 [10.74, 11.63] | 11.45 [10.95, 11.81] | +0.19 [+0.17, +0.22] |
+| Raw video | Slope | −0.033 [−0.044, −0.023] | −0.008 [−0.017, +0.001] | +0.025 [+0.020, +0.031] |
+| Prompt | Mean | 29.63 [28.85, 30.35] | 28.91 [28.20, 29.55] | −0.72 [−0.80, −0.64] |
+| Prompt | Slope | +0.828 [+0.777, +0.876] | +0.805 [+0.757, +0.853] | −0.022 [−0.038, −0.007] |
+| Late layers | Mean | 51.78 [49.65, 53.85] | 49.35 [47.32, 51.22] | −2.43 [−2.64, −2.23] |
+| Late layers | Slope | +0.297 [+0.220, +0.384] | +0.647 [+0.579, +0.723] | +0.350 [+0.320, +0.377] |
+| Sink | Mean | 38.49 [38.09, 38.90] | 39.58 [39.21, 39.99] | +1.09 [+1.04, +1.14] |
+| Sink | Slope | −0.543 [−0.572, −0.519] | −0.312 [−0.332, −0.293] | +0.231 [+0.213, +0.250] |
+| Earlier answers | Mean | 28.47 [28.32, 28.61] | 25.54 [25.41, 25.67] | −2.93 [−3.04, −2.84] |
+| Earlier answers | Slope | +1.906 [+1.848, +1.959] | +1.673 [+1.628, +1.720] | −0.232 [−0.265, −0.192] |
+
+The corrected measure makes the positive late-layer attention slope stronger (+0.65 rather than +0.30 pp per position doubling). The raw video-attention slope is near zero and its predicting-position CI includes zero; the prompt-relative trend remains positive.
+
+### 9.2 Same-position `k=8` versus `k=all`
+
+This compares the same first eight questions at the same positions (184 questions, 23 reports). Values are `k=8 − k=all` in percentage points with 95% CIs.
+
+| Group | Measure | Value-token measure [95% CI] | Predicting-position measure [95% CI] | Change in gap [95% CI] |
+|---|---|---:|---:|---:|
+| All | Raw video | +1.21 [+0.96, +1.47] | +1.35 [+1.11, +1.61] | +0.15 [+0.10, +0.20] |
+| All | Prompt | +3.07 [+2.43, +3.72] | +3.54 [+2.92, +4.12] | +0.47 [+0.36, +0.59] |
+| All | Late layers | +13.13 [+10.65, +15.52] | +13.12 [+10.87, +15.33] | −0.01 [−0.39, +0.35] |
+| Bool | Late layers | +13.03 [+10.31, +15.41] | +11.91 [+9.69, +13.87] | −1.12 [−1.83, −0.32] |
+| Multi-choice | Late layers | +11.00 [+7.85, +13.38] | +11.84 [+8.73, +14.56] | +0.84 [−0.27, +1.80] |
+| Seconds | Late layers | +13.88 [+11.47, +16.18] | +14.92 [+12.43, +17.20] | +1.03 [+0.72, +1.47] |
+| Identical answers, all | Late layers | +12.43 [+9.25, +15.15] | +11.91 [+9.23, +14.29] | −0.52 [−1.03, +0.04] |
+| Identical answers, bool | Late layers | +12.37 [+9.47, +15.41] | +11.46 [+9.29, +13.74] | −0.91 [−1.78, +0.03] |
+
+The overall late-layer gap is effectively unchanged under the corrected query positions. The bool-only gap is about 1.1 pp smaller; its paired bootstrap interval for the change excludes zero. The multi-choice change is uncertain. Complete subtype and identical-answer tables are in [`section32_old_new.csv`](../../results/cc4d_attention_predicting_positions_20261126/section32_old_new.csv).
+
+### 9.3 Figures and reproducibility
+
+| Measure | Position trend | Layer profile | `k=8` vs `k=all` |
+|---|---|---|---|
+| Original value tokens | [figure](../../results/cc4d_attention_predicting_positions_20261126/figs_value/attn_position.png) | [figure](../../results/cc4d_attention_predicting_positions_20261126/figs_value/attn_layers.png) | [figure](../../results/cc4d_attention_predicting_positions_20261126/figs_value/attn_k8_vs_kall.png) |
+| Predicting positions | [figure](../../results/cc4d_attention_predicting_positions_20261126/figs_pred/attn_position.png) | [figure](../../results/cc4d_attention_predicting_positions_20261126/figs_pred/attn_layers.png) | [figure](../../results/cc4d_attention_predicting_positions_20261126/figs_pred/attn_k8_vs_kall.png) |
+
+The five outputs, frozen input rows, comparison CSVs, full logs, and verifier are archived in [`results/cc4d_attention_predicting_positions_20261126/`](../../results/cc4d_attention_predicting_positions_20261126/README.md). VM outputs were written to `~/cc4d_run/attn_pred_results/`; the queue and per-run logs are copied into that result directory's `logs/`.
+
+The paired comparison was computed on the VM, where the original run responses are available. From the repository root on that VM:
+
+```bash
+python results/cc4d_attention_predicting_compare.py \
+  ~/cc4d_run/attn_pred \
+  ~/cc4d_run/rows_qwen32.json.gz \
+  ~/cc4d_run/runs_qwen32 \
+  --out ~/cc4d_run/attn_pred_results
+```
+
+On the VM, the analysis script was staged at `/tmp/cc4d_attention_predicting_compare.py` and the equivalent command used that path. Its five input attention files are in `~/cc4d_run/attn_pred/`; the response runs needed for Section 3.2 are `~/cc4d_run/runs_qwen32/k32_fwd_k8` and `~/cc4d_run/runs_qwen32/k32_fwd_kall`.
+
+Existing accuracy results in Section 3.3 are unchanged because no responses were regenerated.

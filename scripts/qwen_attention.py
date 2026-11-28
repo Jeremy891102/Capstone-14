@@ -55,6 +55,18 @@ def answer_spans(text: str, field_ids: list[str]) -> dict[str, tuple[int, int]]:
     return spans
 
 
+def query_positions(
+    offsets: list[tuple[int, int]], spans: dict[str, tuple[int, int]], n_prompt: int
+) -> tuple[dict[str, list[int]], dict[str, list[int]]]:
+    """Return value-token positions and their preceding next-token-prediction positions."""
+    value_pos = {
+        field: [n_prompt + i for i, (a, b) in enumerate(offsets) if a < end and b > start]
+        for field, (start, end) in spans.items()
+    }
+    pred_pos = {field: [p - 1 for p in positions] for field, positions in value_pos.items()}
+    return value_pos, pred_pos
+
+
 def clip_seconds(r) -> float:
     return sum(v.end_s - v.start_s for v in r.videos)
 
@@ -134,6 +146,9 @@ def main() -> None:
     media = LocalMedia(opts.max_height, opts.media_timeout_s)
 
     probe = {"on": False}  # set per call: query positions, key segment matrix, sink
+    bool_colon_n = 0
+    bool_colon_ok = 0
+    examples = {"bool": 0, "multi_choice": 0, "seconds": 0}
 
     def attention(module, query, key, value, attention_mask, **kw):
         out = sdpa_attention_forward(module, query, key, value, attention_mask, **kw)
@@ -227,15 +242,8 @@ def main() -> None:
                     enc[k] = torch.cat([enc[k], pad], 1)
 
             spans = answer_spans(text, list(req.field_ids))
-            field_pos = {
-                f: [
-                    n_prompt + i
-                    for i, (a, b) in enumerate(resp["offset_mapping"])
-                    if a < e and b > s
-                ]
-                for f, (s, e) in spans.items()
-            }
-            pos = sorted({p for ps in field_pos.values() for p in ps})
+            field_pos, field_pred_pos = query_positions(resp["offset_mapping"], spans, n_prompt)
+            pos = sorted({p for ps in (*field_pos.values(), *field_pred_pos.values()) for p in ps})
             is_video = ids[0] == video_id
             in_prompt = torch.arange(ids.shape[1]) < n_prompt
             before = torch.arange(ids.shape[1]) < int(is_video.nonzero()[0])
@@ -248,14 +256,39 @@ def main() -> None:
 
             index = {p: i for i, p in enumerate(pos)}
             n = len(req.field_ids)
+            try:
+                parsed = json.loads(text)
+            except (TypeError, ValueError):
+                parsed = {}
             for i, f in enumerate(req.field_ids):
-                rows = [index[p] for p in field_pos.get(f, [])]
-                if not rows:
+                value_rows = [index[p] for p in field_pos.get(f, [])]
+                pred_positions = field_pred_pos.get(f, [])
+                pred_rows = [index[p] for p in pred_positions]
+                if not value_rows or not pred_rows:
                     print(f"{req.call_id}: no answer span for {f}", file=sys.stderr)
                     continue
-                layers = [
-                    probe["sink"][layer][rows].mean(0).tolist() for layer in sorted(probe["sink"])
+                layers = lambda rows: [
+                    probe["sink"][layer][rows].mean(0).tolist()
+                    for layer in sorted(probe["sink"])
                 ]
+                value = parsed.get(f) if isinstance(parsed, dict) else None
+                answer_type = (
+                    "bool" if isinstance(value, bool)
+                    else "multi_choice" if isinstance(value, list)
+                    else "seconds" if isinstance(value, (int, float))
+                    else None
+                )
+                pred_token_text = tok.decode([int(ids[0, pred_positions[0]])])
+                if answer_type == "bool":
+                    bool_colon_n += 1
+                    bool_colon_ok += pred_token_text.endswith(":")
+                if answer_type and examples[answer_type] < 3:
+                    examples[answer_type] += 1
+                    print(
+                        f"example {answer_type}: {f} value={value!r} "
+                        f"predictor={pred_token_text!r} positions={pred_positions[:4]}",
+                        file=sys.stderr,
+                    )
                 fh.write(
                     json.dumps(
                         {
@@ -266,14 +299,16 @@ def main() -> None:
                             "index": i,
                             "call_len": n,
                             "from_end": n - 1 - i,
-                            "answer_tokens": len(rows),
+                            "answer_tokens": len(value_rows),
+                            "predictor_tokens": len(pred_rows),
                             "height": height,
                             "prompt_tokens": n_prompt,
                             "video_tokens": int(is_video.sum()),
                             "recorded_input_tokens": usage.get("input_tokens"),
                             # per text layer: [to video, to prompt before the video,
                             # to rest of prompt, to earlier response]
-                            "attention": layers,
+                            "attention": layers(value_rows),
+                            "attention_pred": layers(pred_rows),
                         }
                     )
                     + "\n"
@@ -285,6 +320,14 @@ def main() -> None:
                 file=sys.stderr,
             )
     media.close()
+    if bool_colon_n:
+        rate = bool_colon_ok / bool_colon_n
+        print(
+            f"boolean predictor colon check: {bool_colon_ok}/{bool_colon_n} ({rate:.2%})",
+            file=sys.stderr,
+        )
+        if rate < 0.99:
+            sys.exit("boolean predicting positions failed the 99% `:` token check")
 
 
 if __name__ == "__main__":

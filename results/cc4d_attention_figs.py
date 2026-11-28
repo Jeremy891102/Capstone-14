@@ -8,6 +8,7 @@ Writes attn_position.png, attn_k8_vs_kall.png, attn_layers.png.
 import collections
 import gzip
 import json
+import os
 import sys
 
 import matplotlib
@@ -17,6 +18,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 attn_dir, out_dir, rows_path = sys.argv[1:4]
+ATTN_KEY = os.environ.get("ATTN_KEY", "attention")
+if ATTN_KEY not in ("attention", "attention_pred"):
+    raise SystemExit("ATTN_KEY must be 'attention' or 'attention_pred'")
 rng = np.random.default_rng(0)
 
 SURFACE, INK, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -48,7 +52,7 @@ def load(name):
     for line in open(f"{attn_dir}/{name}.jsonl"):
         a = json.loads(line)
         rows.append(
-            {**{k: a[k] for k in ("report_id", "field_id", "index")}, "x": np.array(a["attention"])}
+            {**{k: a[k] for k in ("report_id", "field_id", "index")}, "x": np.array(a[ATTN_KEY])}
         )
     return rows
 

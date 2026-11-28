@@ -15,6 +15,7 @@ identical at k = 8 and k = all, so the attention difference cannot come from a d
 import collections
 import gzip
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,6 +23,9 @@ import numpy as np
 from video_report.run_store import call_key
 
 attn_dir, rows_path, runs_dir = sys.argv[1:4]
+ATTN_KEY = os.environ.get("ATTN_KEY", "attention")
+if ATTN_KEY not in ("attention", "attention_pred"):
+    raise SystemExit("ATTN_KEY must be 'attention' or 'attention_pred'")
 rng = np.random.default_rng(0)
 MEASURES = ("raw", "prompt", "late")
 
@@ -30,7 +34,7 @@ def load_attention(path):
     out = {}
     for line in open(path):
         a = json.loads(line)
-        x = np.array(a["attention"])
+        x = np.array(a[ATTN_KEY])
         nl = len(x) * 3 // 4
         share = lambda m: (m[:, 0] / (m[:, 0] + m[:, 2])).mean() * 100  # noqa: E731
         out[a["report_id"], a["field_id"]] = dict(
@@ -92,20 +96,27 @@ def boot(fn, sub, B=500):
     return f"{est:+6.2f} [{lo:+6.2f}, {hi:+6.2f}]"
 
 
-def dmean(m):
-    return lambda sub: np.mean([k8[q][m] - al[q][m] for q in sub])
+def mean_metric(source, measure):
+    return lambda sub: np.mean([source[q][measure] for q in sub])
+
+
+def dmean(measure):
+    return lambda sub: np.mean([k8[q][measure] - al[q][measure] for q in sub])
 
 
 def block(title, sub):
     print(f"\n== {title} (n = {len(sub)})")
-    print("   " + " " * 18 + "".join(f"{m:>26s}" for m in MEASURES))
+    print("| Type | n | Measure | k=8 mean [95% CI] | k=all mean [95% CI] | k=8 − k=all [95% CI] |")
+    print("|---|---:|---|---:|---:|---:|")
     groups = [("all types", sub)] + [
         (t, [q for q in sub if typ[q] == t]) for t in ("bool", "multi_choice", "seconds")
     ]
     for name, g in groups:
-        print(
-            f"   {name:14s}{len(g):4d}  " + "".join(f"{boot(dmean(m), g):>26s}" for m in MEASURES)
-        )
+        for m in MEASURES:
+            print(
+                f"| {name} | {len(g)} | {m} | {boot(mean_metric(k8, m), g)} | "
+                f"{boot(mean_metric(al, m), g)} | {boot(dmean(m), g)} |"
+            )
 
 
 block("1. same position (first 8 questions), all answers", first)
