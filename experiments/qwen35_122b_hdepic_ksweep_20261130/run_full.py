@@ -6,7 +6,7 @@ from protocol import messages,parse_answer
 ROOT=pathlib.Path(__file__).resolve().parent;OUT=ROOT/'full';OUT.mkdir(exist_ok=False)
 BASE='http://127.0.0.1:8012';SERVED='qwen35-122b-int4-gate'
 pre=json.loads((ROOT/'preflight.json').read_text());rid=pre['pilot_video'];media=pre['media'][rid]
-estimate=json.loads((ROOT/'pilot_estimate.json').read_text());assert estimate['decision']=='proceed'
+estimate=json.loads((ROOT/'pilot_estimate_v2.json').read_text());assert estimate['decision']=='proceed'
 pilot=json.loads((ROOT/'pilot/summary.json').read_text());assert pilot['status']=='completed' and len(pilot['records'])==37
 reused={(r['k'],r['call_id']) for r in pilot['records']}
 work=[]

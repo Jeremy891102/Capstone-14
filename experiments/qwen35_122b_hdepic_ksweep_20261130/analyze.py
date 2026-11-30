@@ -12,7 +12,7 @@ def writecsv(p,rs):
  with p.open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=list(rs[0]),lineterminator='\n');w.writeheader();w.writerows(rs)
 def main():
- pre=json.loads((ROOT/'preflight.json').read_text());estimate=json.loads((ROOT/'pilot_estimate.json').read_text())
+ pre=json.loads((ROOT/'preflight.json').read_text());estimate=json.loads((ROOT/'pilot_estimate_v2.json').read_text())
  assert json.loads((ROOT/'full/summary.json').read_text())['status']=='completed','Full sweep incomplete'
  frozen={k:[json.loads(l) for l in (ROOT/f'k{k}.jsonl').open()] for k in KS}
  gt={(r['report_id'],r['field_id']):r['target'] for r in map(json.loads,(ROOT/'evaluation_only.jsonl').open())}
@@ -104,6 +104,20 @@ def main():
  lines+=['','![Accuracy and paired video gain](accuracy_and_video_gain.png)','','| 模型 | 對比 | 條件 | 差 pp [95% CI] |','|---|---|---|---:|']
  for r in contrasts:lines.append(f"| {r['model']} | {r['contrast']} | {r['condition']} | {r['estimate_pp']:+.2f} [{r['ci_low']:.2f}, {r['ci_high']:.2f}] |")
  lines+=['','73 影片×32共同 localization targets；五個 k 的 call_id、題目與順序逐筆核對。以影片 bootstrap 10,000 次，seed 20261027，percentile 95% CI；所有模型與條件共用 bootstrap_indices.npy，已精確重現 Argon 舊報告。未校正多重比較。','', '122B：既有官方 GPTQ-Int4；TP4、gpu_memory_utilization=0.60、max_model_len=262144、BF16 KV、expandable_segments:True,garbage_collection_threshold:0.75；enable_thinking=false、temperature=0、JSON object、max_tokens=2048。480×480、2fps、全幀、原始時間窗口；Case D do_resize=false。凍結 system/user 含 Video head_cam 標籤逐字保留；無影片僅移除影片 content item。','', '格式錯誤呼叫內所有題目計錯，not_visible、棄答及缺少答案計錯，不排除分母、不修補或重試；數量見 failure_counts.csv。選項分布及真實分布見 option_distribution.csv；call 內 1–8／9–16／17–32 位置準確率見 position_accuracy.csv，無該位置標 NA。','', '與 Argon 的已知差異：模型及量化；122B 關閉 thinking，Argon MEDIUM；122B temperature=0，Argon 未自行設定 temperature；122B max_tokens=2048，Argon maxOutputTokens=32768。Argon 有影片 run 日期10/26–10/28、無影片k1為11/12、其他k為11/25；122B實際日期見 pilot/full events.jsonl（本次2026-11-30起）。非同時期收集，CI不涵蓋供應商漂移或推論協定系統性誤差。32B為既有11月baseline，僅有影片；來源與核對見 qwen32b_inventory.json。','',f"試跑冷啟動 {estimate['cold_s']:.3f}s，後續平均 {estimate['warm_mean_s']:.3f}s，完整有影片外推 {estimate['video_wall_hours']:.2f} 小時（4卡合計 {estimate['video_gpu_hours']:.2f} A100 GPU-hours）。逐call延遲與快取證據見 pilot_estimate.json。37個試跑call已計入，未重跑。"]
+ lines+=['','格式與特殊答案計數：','','| 條件 | k | 格式錯誤 calls | not_visible 題數 | 棄答題數 |','|---|---:|---:|---:|---:|']
+ for r in failures:lines.append(f"| {r['condition']} | {r['batch_size']} | {r['format_error_calls']} | {r['not_visible_fields']} | {r['abstention_fields']} |")
+ lines+=['','122B選項偏向：每格為「預測比例% / 真實比例%」，其他含not_visible、棄答或非法值。','','| 條件 | k | A | B | C | D | E | 其他 |','|---|---:|---:|---:|---:|---:|---:|---:|']
+ for c in ['video','novideo']:
+  for k in KS:
+   rs=[r for r in biases if r['model']=='qwen35_122b' and r['condition']==c and r['batch_size']==k]
+   cells=[f"{r['predicted_proportion']*100:.2f} / {r['target_proportion']*100:.2f}" for r in rs]
+   lines.append('| '+' | '.join([c,str(k)]+cells)+' |')
+ lines+=['','122B call內位置準確率（%，括號為題數）；無該位置為NA。','','| 條件 | k | 1–8 | 9–16 | 17–32 |','|---|---:|---:|---:|---:|']
+ for c in ['video','novideo']:
+  for k in KS:
+   rs=[r for r in positions if r['model']=='qwen35_122b' and r['condition']==c and r['batch_size']==k]
+   cells=[f"{r['accuracy_pct']:.2f} ({r['fields']})" if r['fields'] else 'NA' for r in rs]
+   lines.append('| '+' | '.join([c,str(k)]+cells)+' |')
  (ROOT/'report.md').write_text('\n'.join(lines)+'\n')
  (ROOT/'raw_response_hashes.json').write_text(json.dumps(raw_hashes,indent=2));print('Complete paired analysis; Argon CI reproduction passed')
 if __name__=='__main__':main()
