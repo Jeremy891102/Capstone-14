@@ -2,7 +2,7 @@
 After the authorized sweep completes, collect evidence, analyze and push results.
 No deletion, package installs, weight downloads, or model-call retries.
 """
-import hashlib,json,os,pathlib,re,subprocess,sys,tarfile,time
+import hashlib,json,os,pathlib,re,subprocess,sys,tarfile,time,shlex
 ROOT=pathlib.Path(__file__).resolve().parent
 REPO=ROOT.parents[1]
 REMOTE='/home/nyu-data/qwen35_122b_hdepic_ksweep_20261130'
@@ -33,7 +33,9 @@ def extract_without_overwrite(archive):
 
 def main():
  assert subprocess.check_output(['git','branch','--show-current'],cwd=REPO,text=True).strip()==BRANCH
- probe="python3 -c 'import json,pathlib; p=pathlib.Path(\""+REMOTE+"/full/summary.json\"); print(json.dumps({k:v for k,v in json.loads(p.read_text()).items() if k!=\"records\"}) if p.exists() else \"RUNNING\")'"
+ pid=json.loads((ROOT/'full_launch_receipt.json').read_text())['supervisor_pid']
+ code="import json,pathlib; p=pathlib.Path("+repr(REMOTE+'/full/summary.json')+"); process=pathlib.Path('/proc/"+str(pid)+"/cmdline'); print(json.dumps({k:v for k,v in json.loads(p.read_text()).items() if k!='records'}) if p.exists() else ('RUNNING' if process.exists() and b'run_full.py' in process.read_bytes() else json.dumps(dict(status='stopped',error='Supervisor absent without summary; review required'))))"
+ probe='python3 -c '+shlex.quote(code)
  last=None
  while True:
   try:
