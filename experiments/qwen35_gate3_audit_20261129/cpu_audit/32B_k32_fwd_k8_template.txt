@@ -1,0 +1,94 @@
+<|im_start|>system
+You answer questions about the provided video.
+
+Base your answers on the provided evidence.
+Follow the answer type and allowed values specified for each field.
+
+Return exactly one valid JSON object using the requested field IDs as keys.
+Do not include markdown or additional keys.
+<|im_end|>
+<|im_start|>user
+<|vision_start|><|video_pad|><|vision_end|>Task context:
+task_name: Spicy Tuna Avocado Wraps
+recipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.
+- place avocado slices on each leaf (after: Lay out 2 large lettuce leaves; cut avocado into thin slices)
+- season 1/4 tsp pepper on the bowl (after: Mix the contents of the bowl)
+- 1/4 cup mayonnaise to the bowl
+- drain excess water from can (after: Open a can of tuna)
+- Lay out 2 large lettuce leaves
+- Roll up the lettuce wraps (after: top lettuce leaves with the tuna mixture)
+- Mix the contents of the bowl (after: 1/4 cup mayonnaise to the bowl; add chopped scallion to the bowl; Add 1 can drained tuna to the bowl; 1 tsp Sriracha sauce to the bowl)
+- top lettuce leaves with the tuna mixture (after: place avocado slices on each leaf; season 1/4 tsp pepper on the bowl; Season bowl with 1/4 tsp salt)
+- add chopped scallion to the bowl (after: Chop 1 scallion)
+- Add 1 can drained tuna to the bowl (after: drain excess water from can)
+- Take 1 ripe avocado
+- Open a can of tuna
+- secure the wrap with a toothpick (after: Roll up the lettuce wraps)
+- Season bowl with 1/4 tsp salt (after: Mix the contents of the bowl)
+- 1 tsp Sriracha sauce to the bowl
+- Chop 1 scallion
+- cut avocado into thin slices (after: Take 1 ripe avocado)
+error_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.
+- Measurement: the participant uses wrongly measured ingredients.
+- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.
+- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).
+- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.
+- Order: the participant executes steps out of the required sequence.
+- Missing Step: the participant omits to perform a step.
+
+Answer all 8 questions below about the video.
+
+Q1. [field_id: order_violated]
+Question: Were any steps done out of the order the recipe requires?
+
+Q2. [field_id: steps_done]
+Question: How many of the recipe steps were done in the video?
+
+Q3. [field_id: total_duration]
+Question: How many seconds passed from the start of the first step to the end of the last step?
+
+Q4. [field_id: longest_step]
+Question: Which of these steps took the longest?
+Options:
+A. secure the wrap with a toothpick
+B. Season bowl with 1/4 tsp salt
+C. place avocado slices on each leaf
+D. 1 tsp Sriracha sauce to the bowl
+E. Add 1 can drained tuna to the bowl
+F. Open a can of tuna
+G. 1/4 cup mayonnaise to the bowl
+H. Take 1 ripe avocado
+
+Q5. [field_id: step01_correct]
+Question: Was the step "Roll up the lettuce wraps" done correctly?
+
+Q6. [field_id: step01_error_types]
+Question: What mistakes were made in the step "Roll up the lettuce wraps"?
+Options:
+A. Preparation
+B. Measurement
+C. Technique
+D. Timing
+E. Temperature
+F. Order
+G. Missing Step
+
+Q7. [field_id: step01_duration]
+Question: How many seconds did the step "Roll up the lettuce wraps" take?
+
+Q8. [field_id: step02_correct]
+Question: Was the step "1 tsp Sriracha sauce to the bowl" done correctly?
+
+Return a JSON object with exactly these keys (order_violated, steps_done, total_duration, longest_step, step01_correct, step01_error_types, step01_duration, step02_correct). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:
+{
+  "order_violated": <true or false or "not_visible">,
+  "steps_done": <integer or "not_visible">,
+  "total_duration": <number of seconds, as a plain number (125, not 2:05 or 0205) or "not_visible">,
+  "longest_step": "<one letter: A/B/C/D/E/F/G/H or \"not_visible\">",
+  "step01_correct": <true or false or "not_visible">,
+  "step01_error_types": <JSON list of letters from A/B/C/D/E/F/G, e.g. ["A", "C"], [] if none; or the bare string "not_visible", never inside a list>,
+  "step01_duration": <number of seconds, as a plain number (125, not 2:05 or 0205) or "not_visible">,
+  "step02_correct": <true or false or "not_visible">
+}
+<|im_end|>
+<|im_start|>assistant
