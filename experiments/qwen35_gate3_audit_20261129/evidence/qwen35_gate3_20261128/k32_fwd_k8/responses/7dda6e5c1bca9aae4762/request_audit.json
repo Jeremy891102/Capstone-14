@@ -1,0 +1,51 @@
+{
+  "source_request": {
+    "call_id": "cc4d-4_36::batch=7",
+    "field_ids": [
+      "step15_duration"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-4_36",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Ramen\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Mix in the flavour packet to the bowl (after: Let the noodles sit for about 1 minute after the microwave stops; Add basil to the bowl; Add chopped cilantro to the bowl)\n- Stir noodles with a spoon or fork until the flavouring dissolves (after: Mix in the flavour packet to the bowl)\n- Remove the noodles from the package(Break Noodles / Keep them as a block)\n- Microwave the ramen for 4 minutes (after: Cover with a lid (or paper towel) to prevent splattering)\n- slice 1/4 medium onion into pieces (after: Peel 1 medium onion)\n- Peel 1 medium onion\n- Let the noodles sit for about 1 minute after the microwave stops (after: Microwave the ramen for 4 minutes)\n- Cover with a lid (or paper towel) to prevent splattering (after: cover the noodles with water)\n- Add basil to the bowl (after: Microwave the ramen for 4 minutes)\n- Chop 1 garlic clove on a cutting board (after: Peel 1 garlic clove)\n- Add the noodles to the bowl (after: Remove the noodles from the package(Break Noodles / Keep them as a block); Put all the Vegetables in a microwave-safe bowl)\n- Add chopped cilantro to the bowl (after: Microwave the ramen for 4 minutes)\n- Put all the Vegetables in a microwave-safe bowl (after: slice 1/4 medium onion into pieces; Chop 1 garlic clove on a cutting board)\n- Peel 1 garlic clove\n- cover the noodles with water (after: Add the noodles to the bowl)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 1 questions below about the video.\n\nQ1. [field_id: step15_duration]\nQuestion: How many seconds did the step \"Peel 1 garlic clove\" take?\n\nReturn a JSON object with exactly these keys (step15_duration). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step15_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 1049.0,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/4_36.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-9.mp4",
+    "frames": 2090,
+    "height": 320,
+    "width": 568,
+    "sha256": "2e80d9a30804f09e1927246fa7485f19dbc60f06262c829d8a4c4e9f450bc8a0"
+  },
+  "expected_input_tokens": 199243,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

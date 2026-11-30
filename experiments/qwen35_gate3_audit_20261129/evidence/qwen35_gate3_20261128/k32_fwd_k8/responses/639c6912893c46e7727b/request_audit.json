@@ -1,0 +1,57 @@
+{
+  "source_request": {
+    "call_id": "cc4d-1_37::batch=5",
+    "field_ids": [
+      "step10_duration",
+      "step11_correct",
+      "step11_error_types",
+      "step11_duration",
+      "step12_correct",
+      "step12_error_types",
+      "step12_duration"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-1_37",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Microwave Egg Sandwich\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Pour 1 egg into the ramekin cup (after: Coat a 6-oz. ramekin cup with cooking spray)\n- Place the egg from the cup over the lettuce (after: Line the bottom piece of the English muffin with lettuce; Microwave just until cheese melts, about 10 seconds)\n- Coat a 6-oz. ramekin cup with cooking spray\n- Microwave the ramekin cup uncovered on high for 30 seconds (after: Pour 1 egg into the ramekin cup)\n- sprinkle 1 tablespoon of cheese on cup (after: Top cup with 1 tablespoon of salsa)\n- Top cup with 1 tablespoon of salsa (after: Continue to Microwave for 15-30 more seconds or until the egg is almost set)\n- replace the top of the English muffin (after: Place the egg from the cup over the lettuce)\n- Continue to Microwave for 15-30 more seconds or until the egg is almost set (after: stir the ramekin cup)\n- Line the bottom piece of the English muffin with lettuce (after: Cut the English muffin into two pieces with a knife)\n- Microwave just until cheese melts, about 10 seconds (after: sprinkle 1 tablespoon of cheese on cup)\n- stir the ramekin cup (after: Microwave the ramekin cup uncovered on high for 30 seconds)\n- Cut the English muffin into two pieces with a knife\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 7 questions below about the video.\n\nQ1. [field_id: step10_duration]\nQuestion: How many seconds did the step \"stir the ramekin cup\" take?\n\nQ2. [field_id: step11_correct]\nQuestion: Was the step \"Coat a 6-oz. ramekin cup with cooking spray\" done correctly?\n\nQ3. [field_id: step11_error_types]\nQuestion: What mistakes were made in the step \"Coat a 6-oz. ramekin cup with cooking spray\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ4. [field_id: step11_duration]\nQuestion: How many seconds did the step \"Coat a 6-oz. ramekin cup with cooking spray\" take?\n\nQ5. [field_id: step12_correct]\nQuestion: Was the step \"replace the top of the English muffin\" done correctly?\n\nQ6. [field_id: step12_error_types]\nQuestion: What mistakes were made in the step \"replace the top of the English muffin\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ7. [field_id: step12_duration]\nQuestion: How many seconds did the step \"replace the top of the English muffin\" take?\n\nReturn a JSON object with exactly these keys (step10_duration, step11_correct, step11_error_types, step11_duration, step12_correct, step12_error_types, step12_duration). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step10_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step11_correct\": <true or false or \"not_visible\">,\n  \"step11_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step11_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step12_correct\": <true or false or \"not_visible\">,\n  \"step12_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step12_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 609.912,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/1_37.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-1.mp4",
+    "frames": 1221,
+    "height": 352,
+    "width": 626,
+    "sha256": "c30651ea4f285259ec520ba500bec3d07112c941abdfeaf0368dce0e7095f532"
+  },
+  "expected_input_tokens": 141665,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

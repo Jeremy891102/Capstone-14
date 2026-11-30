@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-22_30::batch=1",
+    "field_ids": [
+      "order_violated",
+      "steps_done",
+      "total_duration",
+      "longest_step",
+      "step01_correct",
+      "step01_error_types",
+      "step01_duration",
+      "step02_correct"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-22_30",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Herb Omelet with Fried Tomatoes\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Heat 1 tbsp oil in a non-stick frying pan (after: Cut tomato into two pieces; Beat the contents of the bowl)\n- put tomatoes on a serving plate (after: Scoop the tomatoes from the pan)\n- Chop 2 tbsp cilantro\n- stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space (after: Pour the egg mixture into the pan)\n- crack one egg in a bowl\n- cook the tomatoes cut-side down until they start to soften and colour (after: Heat 1 tbsp oil in a non-stick frying pan)\n- Pour the egg mixture into the pan (after: put tomatoes on a serving plate)\n- add the chopped cilantro to the bowl (after: Chop 2 tbsp cilantro)\n- Transfer omelette to the plate and serve with the tomatoes (after: Stop stirring when it's nearly cooked to allow it to set into an omelette)\n- Scoop the tomatoes from the pan (after: cook the tomatoes cut-side down until they start to soften and colour)\n- Stop stirring when it's nearly cooked to allow it to set into an omelette (after: stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space)\n- Cut tomato into two pieces (after: Take a tomato)\n- Take a tomato\n- Beat the contents of the bowl (after: crack one egg in a bowl; add the chopped cilantro to the bowl; 1/2 tsp ground black pepper to the bowl)\n- 1/2 tsp ground black pepper to the bowl\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: order_violated]\nQuestion: Were any steps done out of the order the recipe requires?\n\nQ2. [field_id: steps_done]\nQuestion: How many of the recipe steps were done in the video?\n\nQ3. [field_id: total_duration]\nQuestion: How many seconds passed from the start of the first step to the end of the last step?\n\nQ4. [field_id: longest_step]\nQuestion: Which of these steps took the longest?\nOptions:\nA. Take a tomato\nB. cook the tomatoes cut-side down until they start to soften and colour\nC. Transfer omelette to the plate and serve with the tomatoes\nD. put tomatoes on a serving plate\nE. Stop stirring when it's nearly cooked to allow it to set into an omelette\nF. Chop 2 tbsp cilantro\nG. Beat the contents of the bowl\nH. Pour the egg mixture into the pan\n\nQ5. [field_id: step01_correct]\nQuestion: Was the step \"Scoop the tomatoes from the pan\" done correctly?\n\nQ6. [field_id: step01_error_types]\nQuestion: What mistakes were made in the step \"Scoop the tomatoes from the pan\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ7. [field_id: step01_duration]\nQuestion: How many seconds did the step \"Scoop the tomatoes from the pan\" take?\n\nQ8. [field_id: step02_correct]\nQuestion: Was the step \"Cut tomato into two pieces\" done correctly?\n\nReturn a JSON object with exactly these keys (order_violated, steps_done, total_duration, longest_step, step01_correct, step01_error_types, step01_duration, step02_correct). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"order_violated\": <true or false or \"not_visible\">,\n  \"steps_done\": <integer or \"not_visible\">,\n  \"total_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"longest_step\": \"<one letter: A/B/C/D/E/F/G/H or \\\"not_visible\\\">\",\n  \"step01_correct\": <true or false or \"not_visible\">,\n  \"step01_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step01_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step02_correct\": <true or false or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 467.403,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/22_30.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-40.mp4",
+    "frames": 936,
+    "height": 352,
+    "width": 626,
+    "sha256": "12872d9c37c9e06a741241a3487bfdebeecff57359c3e21ef37bbdb4bc6ba398"
+  },
+  "expected_input_tokens": 108847,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

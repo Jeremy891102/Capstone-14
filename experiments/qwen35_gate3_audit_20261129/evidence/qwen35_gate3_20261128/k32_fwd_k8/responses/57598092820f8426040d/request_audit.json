@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-26_34::batch=6",
+    "field_ids": [
+      "step13_error_types",
+      "step13_duration",
+      "step14_correct",
+      "step14_error_types",
+      "step14_duration",
+      "step15_correct",
+      "step15_error_types",
+      "step15_duration"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-26_34",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Mug Cake\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Whisk batter until no lumps remain (after: 2 tbsp water to the bowl; Measure and add 2 tsp vegetable oil to the bowl; 1/4 tsp vanilla extract to the bowl)\n- then carefully remove the paper liner (after: Allow to cool until it is no longer hot to the touch)\n- 2 tbsp water to the bowl (after: Whisk to combine mixture of flour, sugar and baking powder in the bowl)\n- 1.5 tbsp sugar to the mixing bowl\n- While the cake is cooling, prepare to pipe the frosting. Scoop 4 spoonfuls of chocolate frosting into a zip-top bag (after: then carefully remove the paper liner)\n- Measure and add 2 tbsp flour to the mixing bowl\n- Measure and add 2 tsp vegetable oil to the bowl (after: Whisk to combine mixture of flour, sugar and baking powder in the bowl)\n- Set aside the lined mug (after: Place the paper cupcake liner inside the mug)\n- Squeeze the frosting through the opening to apply small dollops of frosting to the plate in a circle around the base of the cake (after: Use scissors to cut one corner from the bag to create a small opening 1/4 inch in diameter)\n- Place the paper cupcake liner inside the mug\n- 1/4 tsp baking powder to the bowl\n- Allow to cool until it is no longer hot to the touch (after: Invert the mug to release the cake onto a plate)\n- Use scissors to cut one corner from the bag to create a small opening 1/4 inch in diameter (after: seal zip top bag, removing as much air as possible)\n- Pour batter into prepared mug (after: Whisk batter until no lumps remain; Set aside the lined mug)\n- Whisk to combine mixture of flour, sugar and baking powder in the bowl (after: 1.5 tbsp sugar to the mixing bowl; Measure and add 2 tbsp flour to the mixing bowl; 1/4 tsp baking powder to the bowl; a pinch of salt to the mixing bowl)\n- Invert the mug to release the cake onto a plate (after: Microwave the mug and batter on high power for 60 seconds. Check if the cake is done by inserting and toothpick into the center of the cake and then removing it. If wet batter clings to the toothpick, microwave for an additional 5 seconds. If the toothpick comes out clean, continue)\n- a pinch of salt to the mixing bowl\n- seal zip top bag, removing as much air as possible (after: While the cake is cooling, prepare to pipe the frosting. Scoop 4 spoonfuls of chocolate frosting into a zip-top bag)\n- Microwave the mug and batter on high power for 60 seconds. Check if the cake is done by inserting and toothpick into the center of the cake and then removing it. If wet batter clings to the toothpick, microwave for an additional 5 seconds. If the toothpick comes out clean, continue (after: Pour batter into prepared mug)\n- 1/4 tsp vanilla extract to the bowl (after: Whisk to combine mixture of flour, sugar and baking powder in the bowl)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: step13_error_types]\nQuestion: What mistakes were made in the step \"Microwave the mug and batter on high power for 60 seconds. Check if the cake is done by inserting and toothpick into the center of the cake and then removing it. If wet batter clings to the toothpick, microwave for an additional 5 seconds. If the toothpick comes out clean, continue\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ2. [field_id: step13_duration]\nQuestion: How many seconds did the step \"Microwave the mug and batter on high power for 60 seconds. Check if the cake is done by inserting and toothpick into the center of the cake and then removing it. If wet batter clings to the toothpick, microwave for an additional 5 seconds. If the toothpick comes out clean, continue\" take?\n\nQ3. [field_id: step14_correct]\nQuestion: Was the step \"Measure and add 2 tsp vegetable oil to the bowl\" done correctly?\n\nQ4. [field_id: step14_error_types]\nQuestion: What mistakes were made in the step \"Measure and add 2 tsp vegetable oil to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ5. [field_id: step14_duration]\nQuestion: How many seconds did the step \"Measure and add 2 tsp vegetable oil to the bowl\" take?\n\nQ6. [field_id: step15_correct]\nQuestion: Was the step \"Invert the mug to release the cake onto a plate\" done correctly?\n\nQ7. [field_id: step15_error_types]\nQuestion: What mistakes were made in the step \"Invert the mug to release the cake onto a plate\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ8. [field_id: step15_duration]\nQuestion: How many seconds did the step \"Invert the mug to release the cake onto a plate\" take?\n\nReturn a JSON object with exactly these keys (step13_error_types, step13_duration, step14_correct, step14_error_types, step14_duration, step15_correct, step15_error_types, step15_duration). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step13_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step13_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step14_correct\": <true or false or \"not_visible\">,\n  \"step14_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step14_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step15_correct\": <true or false or \"not_visible\">,\n  \"step15_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step15_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 826.313,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/26_34.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-50.mp4",
+    "frames": 1654,
+    "height": 352,
+    "width": 626,
+    "sha256": "d758d67019a01c3f57ce3ac341e62964b5565b2b0316e40f18599b8f93d27413"
+  },
+  "expected_input_tokens": 191954,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

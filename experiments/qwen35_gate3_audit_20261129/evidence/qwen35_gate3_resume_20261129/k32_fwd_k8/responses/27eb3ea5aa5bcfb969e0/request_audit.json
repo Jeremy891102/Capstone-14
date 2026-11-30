@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-3_46::batch=1",
+    "field_ids": [
+      "order_violated",
+      "steps_done",
+      "total_duration",
+      "longest_step",
+      "step01_correct",
+      "step01_error_types",
+      "step01_duration",
+      "step02_correct"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-3_46",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Microwave Mug Pizza\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Measure 1/8 teaspoon of salt and add it to the mug (after: Take a microwavable mug)\n- Sprinkle dried Italian herbs inside the mug (after: Sprinkle 1 generous tablespoon of mozzarella cheese on top of the sauce)\n- Take 1 tablespoon of marinara sauce (after: Mix the contents of the mug thoroughly. (There might be some lumps, but that is ok.))\n- spread marinara sauce around the surface of the batter (after: Take 1 tablespoon of marinara sauce)\n- Microwave for 1 minute 20 seconds, or until it rises and the toppings are bubbling (after: Sprinkle dried Italian herbs inside the mug)\n- Measure 4 tablespoons of flour and add it to the mug (after: Take a microwavable mug)\n- 1 tablespoon of olive oil to the mug (after: Stir the contents in the mug well)\n- Measure 1/16 teaspoon of baking soda and add it to the mug (after: Take a microwavable mug)\n- Take a microwavable mug\n- Mix the contents of the mug thoroughly. (There might be some lumps, but that is ok.) (after: 1 tablespoon of olive oil to the mug; Add in 3 tablespoons of milk to the mug)\n- Stir the contents in the mug well (after: Measure 1/8 teaspoon of salt and add it to the mug; Measure 4 tablespoons of flour and add it to the mug; Measure 1/16 teaspoon of baking soda and add it to the mug; Measure 1/8 teaspoon of baking powder and add it to the mug)\n- Sprinkle 1 generous tablespoon of mozzarella cheese on top of the sauce (after: spread marinara sauce around the surface of the batter)\n- Measure 1/8 teaspoon of baking powder and add it to the mug (after: Take a microwavable mug)\n- Add in 3 tablespoons of milk to the mug (after: Stir the contents in the mug well)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: order_violated]\nQuestion: Were any steps done out of the order the recipe requires?\n\nQ2. [field_id: steps_done]\nQuestion: How many of the recipe steps were done in the video?\n\nQ3. [field_id: total_duration]\nQuestion: How many seconds passed from the start of the first step to the end of the last step?\n\nQ4. [field_id: longest_step]\nQuestion: Which of these steps took the longest?\nOptions:\nA. 1 tablespoon of olive oil to the mug\nB. Measure 1/8 teaspoon of baking powder and add it to the mug\nC. Measure 4 tablespoons of flour and add it to the mug\nD. Microwave for 1 minute 20 seconds, or until it rises and the toppings are bubbling\nE. Measure 1/8 teaspoon of salt and add it to the mug\nF. Stir the contents in the mug well\nG. Take 1 tablespoon of marinara sauce\nH. Measure 1/16 teaspoon of baking soda and add it to the mug\n\nQ5. [field_id: step01_correct]\nQuestion: Was the step \"1 tablespoon of olive oil to the mug\" done correctly?\n\nQ6. [field_id: step01_error_types]\nQuestion: What mistakes were made in the step \"1 tablespoon of olive oil to the mug\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ7. [field_id: step01_duration]\nQuestion: How many seconds did the step \"1 tablespoon of olive oil to the mug\" take?\n\nQ8. [field_id: step02_correct]\nQuestion: Was the step \"Microwave for 1 minute 20 seconds, or until it rises and the toppings are bubbling\" done correctly?\n\nReturn a JSON object with exactly these keys (order_violated, steps_done, total_duration, longest_step, step01_correct, step01_error_types, step01_duration, step02_correct). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"order_violated\": <true or false or \"not_visible\">,\n  \"steps_done\": <integer or \"not_visible\">,\n  \"total_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"longest_step\": \"<one letter: A/B/C/D/E/F/G/H or \\\"not_visible\\\">\",\n  \"step01_correct\": <true or false or \"not_visible\">,\n  \"step01_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step01_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step02_correct\": <true or false or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 685.285,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/3_46.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-6.mp4",
+    "frames": 1372,
+    "height": 352,
+    "width": 626,
+    "sha256": "fa4cf07d8f9836b1fa0797c0ea643a27858ece8f50ad67ca445e26413882c4f3"
+  },
+  "expected_input_tokens": 159107,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

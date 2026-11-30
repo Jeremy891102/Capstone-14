@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-25_41::batch=2",
+    "field_ids": [
+      "step02_error_types",
+      "step02_duration",
+      "step03_correct",
+      "step03_error_types",
+      "step03_duration",
+      "step04_correct",
+      "step04_error_types",
+      "step04_duration"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-25_41",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Pan Fried Tofu\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Cut 1/4 block or 3 ounces of fresh tofu into large cubes (about 1 in x 1 in)\n- Turn on the heat to medium (after: add the tofu cubes to the pan; add 1/4 tsp salt to the pan; Add 1 tablespoon of olive oil to a non-stick pan)\n- drizzle 1 tablespoon soy sauce (watch for spitting) on the pan (after: Briefly remove from the heat again)\n- drizzle with the 1 tablespoons sesame oil on the pan (after: Briefly remove from the heat again)\n- add the tofu cubes to the pan (after: pat tofu dry with a towel)\n- Briefly remove the pan from the heat to reduce spitting (after: Cook 5 to 6 minutes until tofu cubes are lightly browned on the bottom)\n- flip tofu on the pan (after: cook pan for 2 minutes)\n- Briefly remove from the heat again (after: cook until tofu turns brown)\n- Transfer to a serving dish (after: cook pan for 2 minutes until the colour is darkened)\n- Return to low heat (after: drizzle 1 tablespoon soy sauce (watch for spitting) on the pan; drizzle with the 1 tablespoons sesame oil on the pan)\n- Flip the tofu with tongs (after: Briefly remove the pan from the heat to reduce spitting)\n- add 1/4 tsp salt to the pan\n- Return the heat to medium (after: Flip the tofu with tongs)\n- cook pan for 2 minutes until the colour is darkened (after: flip tofu on the pan)\n- cook pan for 2 minutes (after: Return to low heat)\n- cook until tofu turns brown (after: Return the heat to medium)\n- Add 1 tablespoon of olive oil to a non-stick pan\n- Cook 5 to 6 minutes until tofu cubes are lightly browned on the bottom (after: Turn on the heat to medium)\n- pat tofu dry with a towel (after: Cut 1/4 block or 3 ounces of fresh tofu into large cubes (about 1 in x 1 in))\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: step02_error_types]\nQuestion: What mistakes were made in the step \"Briefly remove the pan from the heat to reduce spitting\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ2. [field_id: step02_duration]\nQuestion: How many seconds did the step \"Briefly remove the pan from the heat to reduce spitting\" take?\n\nQ3. [field_id: step03_correct]\nQuestion: Was the step \"Transfer to a serving dish\" done correctly?\n\nQ4. [field_id: step03_error_types]\nQuestion: What mistakes were made in the step \"Transfer to a serving dish\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ5. [field_id: step03_duration]\nQuestion: How many seconds did the step \"Transfer to a serving dish\" take?\n\nQ6. [field_id: step04_correct]\nQuestion: Was the step \"Return the heat to medium\" done correctly?\n\nQ7. [field_id: step04_error_types]\nQuestion: What mistakes were made in the step \"Return the heat to medium\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ8. [field_id: step04_duration]\nQuestion: How many seconds did the step \"Return the heat to medium\" take?\n\nReturn a JSON object with exactly these keys (step02_error_types, step02_duration, step03_correct, step03_error_types, step03_duration, step04_correct, step04_error_types, step04_duration). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step02_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step02_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step03_correct\": <true or false or \"not_visible\">,\n  \"step03_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step03_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step04_correct\": <true or false or \"not_visible\">,\n  \"step04_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step04_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 1008.402,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/25_41.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-47.mp4",
+    "frames": 2018,
+    "height": 352,
+    "width": 626,
+    "sha256": "195e144f3126a1fe763b9a2bc264599c9e5d374e0f52c5392d01d22854f7b9e8"
+  },
+  "expected_input_tokens": 233470,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

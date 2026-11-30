@@ -1,0 +1,107 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  },
+  "temperature": 0,
+  "max_tokens": 4096,
+  "response_format": {
+    "type": "json_object"
+  },
+  "call_id": "cc4d-28_42::batch=1",
+  "source_request": {
+    "call_id": "cc4d-28_42::batch=1",
+    "field_ids": [
+      "order_violated",
+      "steps_done",
+      "total_duration",
+      "longest_step",
+      "step01_correct",
+      "step01_error_types",
+      "step01_duration",
+      "step02_correct",
+      "step02_error_types",
+      "step02_duration",
+      "step03_correct",
+      "step03_error_types",
+      "step03_duration",
+      "step04_correct",
+      "step04_error_types",
+      "step04_duration",
+      "step05_correct",
+      "step05_error_types",
+      "step05_duration",
+      "step06_correct",
+      "step06_error_types",
+      "step06_duration",
+      "step07_correct",
+      "step07_error_types",
+      "step07_duration",
+      "step08_correct",
+      "step08_error_types",
+      "step08_duration",
+      "step09_correct",
+      "step09_error_types",
+      "step09_duration",
+      "step10_correct",
+      "step10_error_types",
+      "step10_duration",
+      "step11_correct",
+      "step11_error_types",
+      "step11_duration",
+      "step12_correct",
+      "step12_error_types",
+      "step12_duration",
+      "step13_correct",
+      "step13_error_types",
+      "step13_duration",
+      "step14_correct",
+      "step14_error_types",
+      "step14_duration",
+      "step15_correct",
+      "step15_error_types",
+      "step15_duration",
+      "step16_correct",
+      "step16_error_types",
+      "step16_duration",
+      "step17_correct",
+      "step17_error_types",
+      "step17_duration"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-28_42",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Spicy Tuna Avocado Wraps\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- place avocado slices on each leaf (after: Lay out 2 large lettuce leaves; cut avocado into thin slices)\n- season 1/4 tsp pepper on the bowl (after: Mix the contents of the bowl)\n- 1/4 cup mayonnaise to the bowl\n- drain excess water from can (after: Open a can of tuna)\n- Lay out 2 large lettuce leaves\n- Roll up the lettuce wraps (after: top lettuce leaves with the tuna mixture)\n- Mix the contents of the bowl (after: 1/4 cup mayonnaise to the bowl; add chopped scallion to the bowl; Add 1 can drained tuna to the bowl; 1 tsp Sriracha sauce to the bowl)\n- top lettuce leaves with the tuna mixture (after: place avocado slices on each leaf; season 1/4 tsp pepper on the bowl; Season bowl with 1/4 tsp salt)\n- add chopped scallion to the bowl (after: Chop 1 scallion)\n- Add 1 can drained tuna to the bowl (after: drain excess water from can)\n- Take 1 ripe avocado\n- Open a can of tuna\n- secure the wrap with a toothpick (after: Roll up the lettuce wraps)\n- Season bowl with 1/4 tsp salt (after: Mix the contents of the bowl)\n- 1 tsp Sriracha sauce to the bowl\n- Chop 1 scallion\n- cut avocado into thin slices (after: Take 1 ripe avocado)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 55 questions below about the video.\n\nQ1. [field_id: order_violated]\nQuestion: Were any steps done out of the order the recipe requires?\n\nQ2. [field_id: steps_done]\nQuestion: How many of the recipe steps were done in the video?\n\nQ3. [field_id: total_duration]\nQuestion: How many seconds passed from the start of the first step to the end of the last step?\n\nQ4. [field_id: longest_step]\nQuestion: Which of these steps took the longest?\nOptions:\nA. secure the wrap with a toothpick\nB. Season bowl with 1/4 tsp salt\nC. place avocado slices on each leaf\nD. 1 tsp Sriracha sauce to the bowl\nE. Add 1 can drained tuna to the bowl\nF. Open a can of tuna\nG. 1/4 cup mayonnaise to the bowl\nH. Take 1 ripe avocado\n\nQ5. [field_id: step01_correct]\nQuestion: Was the step \"Roll up the lettuce wraps\" done correctly?\n\nQ6. [field_id: step01_error_types]\nQuestion: What mistakes were made in the step \"Roll up the lettuce wraps\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ7. [field_id: step01_duration]\nQuestion: How many seconds did the step \"Roll up the lettuce wraps\" take?\n\nQ8. [field_id: step02_correct]\nQuestion: Was the step \"1 tsp Sriracha sauce to the bowl\" done correctly?\n\nQ9. [field_id: step02_error_types]\nQuestion: What mistakes were made in the step \"1 tsp Sriracha sauce to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ10. [field_id: step02_duration]\nQuestion: How many seconds did the step \"1 tsp Sriracha sauce to the bowl\" take?\n\nQ11. [field_id: step03_correct]\nQuestion: Was the step \"Lay out 2 large lettuce leaves\" done correctly?\n\nQ12. [field_id: step03_error_types]\nQuestion: What mistakes were made in the step \"Lay out 2 large lettuce leaves\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ13. [field_id: step03_duration]\nQuestion: How many seconds did the step \"Lay out 2 large lettuce leaves\" take?\n\nQ14. [field_id: step04_correct]\nQuestion: Was the step \"Add 1 can drained tuna to the bowl\" done correctly?\n\nQ15. [field_id: step04_error_types]\nQuestion: What mistakes were made in the step \"Add 1 can drained tuna to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ16. [field_id: step04_duration]\nQuestion: How many seconds did the step \"Add 1 can drained tuna to the bowl\" take?\n\nQ17. [field_id: step05_correct]\nQuestion: Was the step \"add chopped scallion to the bowl\" done correctly?\n\nQ18. [field_id: step05_error_types]\nQuestion: What mistakes were made in the step \"add chopped scallion to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ19. [field_id: step05_duration]\nQuestion: How many seconds did the step \"add chopped scallion to the bowl\" take?\n\nQ20. [field_id: step06_correct]\nQuestion: Was the step \"top lettuce leaves with the tuna mixture\" done correctly?\n\nQ21. [field_id: step06_error_types]\nQuestion: What mistakes were made in the step \"top lettuce leaves with the tuna mixture\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ22. [field_id: step06_duration]\nQuestion: How many seconds did the step \"top lettuce leaves with the tuna mixture\" take?\n\nQ23. [field_id: step07_correct]\nQuestion: Was the step \"Open a can of tuna\" done correctly?\n\nQ24. [field_id: step07_error_types]\nQuestion: What mistakes were made in the step \"Open a can of tuna\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ25. [field_id: step07_duration]\nQuestion: How many seconds did the step \"Open a can of tuna\" take?\n\nQ26. [field_id: step08_correct]\nQuestion: Was the step \"drain excess water from can\" done correctly?\n\nQ27. [field_id: step08_error_types]\nQuestion: What mistakes were made in the step \"drain excess water from can\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ28. [field_id: step08_duration]\nQuestion: How many seconds did the step \"drain excess water from can\" take?\n\nQ29. [field_id: step09_correct]\nQuestion: Was the step \"1/4 cup mayonnaise to the bowl\" done correctly?\n\nQ30. [field_id: step09_error_types]\nQuestion: What mistakes were made in the step \"1/4 cup mayonnaise to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ31. [field_id: step09_duration]\nQuestion: How many seconds did the step \"1/4 cup mayonnaise to the bowl\" take?\n\nQ32. [field_id: step10_correct]\nQuestion: Was the step \"secure the wrap with a toothpick\" done correctly?\n\nQ33. [field_id: step10_error_types]\nQuestion: What mistakes were made in the step \"secure the wrap with a toothpick\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ34. [field_id: step10_duration]\nQuestion: How many seconds did the step \"secure the wrap with a toothpick\" take?\n\nQ35. [field_id: step11_correct]\nQuestion: Was the step \"Season bowl with 1/4 tsp salt\" done correctly?\n\nQ36. [field_id: step11_error_types]\nQuestion: What mistakes were made in the step \"Season bowl with 1/4 tsp salt\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ37. [field_id: step11_duration]\nQuestion: How many seconds did the step \"Season bowl with 1/4 tsp salt\" take?\n\nQ38. [field_id: step12_correct]\nQuestion: Was the step \"cut avocado into thin slices\" done correctly?\n\nQ39. [field_id: step12_error_types]\nQuestion: What mistakes were made in the step \"cut avocado into thin slices\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ40. [field_id: step12_duration]\nQuestion: How many seconds did the step \"cut avocado into thin slices\" take?\n\nQ41. [field_id: step13_correct]\nQuestion: Was the step \"Take 1 ripe avocado\" done correctly?\n\nQ42. [field_id: step13_error_types]\nQuestion: What mistakes were made in the step \"Take 1 ripe avocado\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ43. [field_id: step13_duration]\nQuestion: How many seconds did the step \"Take 1 ripe avocado\" take?\n\nQ44. [field_id: step14_correct]\nQuestion: Was the step \"Chop 1 scallion\" done correctly?\n\nQ45. [field_id: step14_error_types]\nQuestion: What mistakes were made in the step \"Chop 1 scallion\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ46. [field_id: step14_duration]\nQuestion: How many seconds did the step \"Chop 1 scallion\" take?\n\nQ47. [field_id: step15_correct]\nQuestion: Was the step \"place avocado slices on each leaf\" done correctly?\n\nQ48. [field_id: step15_error_types]\nQuestion: What mistakes were made in the step \"place avocado slices on each leaf\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ49. [field_id: step15_duration]\nQuestion: How many seconds did the step \"place avocado slices on each leaf\" take?\n\nQ50. [field_id: step16_correct]\nQuestion: Was the step \"Mix the contents of the bowl\" done correctly?\n\nQ51. [field_id: step16_error_types]\nQuestion: What mistakes were made in the step \"Mix the contents of the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ52. [field_id: step16_duration]\nQuestion: How many seconds did the step \"Mix the contents of the bowl\" take?\n\nQ53. [field_id: step17_correct]\nQuestion: Was the step \"season 1/4 tsp pepper on the bowl\" done correctly?\n\nQ54. [field_id: step17_error_types]\nQuestion: What mistakes were made in the step \"season 1/4 tsp pepper on the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ55. [field_id: step17_duration]\nQuestion: How many seconds did the step \"season 1/4 tsp pepper on the bowl\" take?\n\nReturn a JSON object with exactly these keys (order_violated, steps_done, total_duration, longest_step, step01_correct, step01_error_types, step01_duration, step02_correct, step02_error_types, step02_duration, step03_correct, step03_error_types, step03_duration, step04_correct, step04_error_types, step04_duration, step05_correct, step05_error_types, step05_duration, step06_correct, step06_error_types, step06_duration, step07_correct, step07_error_types, step07_duration, step08_correct, step08_error_types, step08_duration, step09_correct, step09_error_types, step09_duration, step10_correct, step10_error_types, step10_duration, step11_correct, step11_error_types, step11_duration, step12_correct, step12_error_types, step12_duration, step13_correct, step13_error_types, step13_duration, step14_correct, step14_error_types, step14_duration, step15_correct, step15_error_types, step15_duration, step16_correct, step16_error_types, step16_duration, step17_correct, step17_error_types, step17_duration). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"order_violated\": <true or false or \"not_visible\">,\n  \"steps_done\": <integer or \"not_visible\">,\n  \"total_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"longest_step\": \"<one letter: A/B/C/D/E/F/G/H or \\\"not_visible\\\">\",\n  \"step01_correct\": <true or false or \"not_visible\">,\n  \"step01_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step01_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step02_correct\": <true or false or \"not_visible\">,\n  \"step02_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step02_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step03_correct\": <true or false or \"not_visible\">,\n  \"step03_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step03_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step04_correct\": <true or false or \"not_visible\">,\n  \"step04_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step04_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step05_correct\": <true or false or \"not_visible\">,\n  \"step05_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step05_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step06_correct\": <true or false or \"not_visible\">,\n  \"step06_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step06_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step07_correct\": <true or false or \"not_visible\">,\n  \"step07_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step07_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step08_correct\": <true or false or \"not_visible\">,\n  \"step08_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step08_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step09_correct\": <true or false or \"not_visible\">,\n  \"step09_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step09_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step10_correct\": <true or false or \"not_visible\">,\n  \"step10_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step10_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step11_correct\": <true or false or \"not_visible\">,\n  \"step11_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step11_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step12_correct\": <true or false or \"not_visible\">,\n  \"step12_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step12_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step13_correct\": <true or false or \"not_visible\">,\n  \"step13_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step13_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step14_correct\": <true or false or \"not_visible\">,\n  \"step14_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step14_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step15_correct\": <true or false or \"not_visible\">,\n  \"step15_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step15_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step16_correct\": <true or false or \"not_visible\">,\n  \"step16_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step16_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step17_correct\": <true or false or \"not_visible\">,\n  \"step17_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step17_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 1033.144,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/28_42.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media_path": "/home/nyu-data/open_model_gates_20261125/qwen35_gate2/media/A.mp4",
+  "media_sha256": "7b61aa07d26340f0401953358d8983eaba4a3cfed81f274e86316e2ce5f3065b",
+  "expected_prompt_tokens": 243069
+}

@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-4_35::batch=5",
+    "field_ids": [
+      "step10_error_types",
+      "step10_duration",
+      "step11_correct",
+      "step11_error_types",
+      "step11_duration",
+      "step12_correct",
+      "step12_error_types",
+      "step12_duration"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-4_35",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Ramen\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Mix in the flavour packet to the bowl (after: Let the noodles sit for about 1 minute after the microwave stops; Add basil to the bowl; Add chopped cilantro to the bowl)\n- Stir noodles with a spoon or fork until the flavouring dissolves (after: Mix in the flavour packet to the bowl)\n- Remove the noodles from the package(Break Noodles / Keep them as a block)\n- Microwave the ramen for 4 minutes (after: Cover with a lid (or paper towel) to prevent splattering)\n- slice 1/4 medium onion into pieces (after: Peel 1 medium onion)\n- Peel 1 medium onion\n- Let the noodles sit for about 1 minute after the microwave stops (after: Microwave the ramen for 4 minutes)\n- Cover with a lid (or paper towel) to prevent splattering (after: cover the noodles with water)\n- Add basil to the bowl (after: Microwave the ramen for 4 minutes)\n- Chop 1 garlic clove on a cutting board (after: Peel 1 garlic clove)\n- Add the noodles to the bowl (after: Remove the noodles from the package(Break Noodles / Keep them as a block); Put all the Vegetables in a microwave-safe bowl)\n- Add chopped cilantro to the bowl (after: Microwave the ramen for 4 minutes)\n- Put all the Vegetables in a microwave-safe bowl (after: slice 1/4 medium onion into pieces; Chop 1 garlic clove on a cutting board)\n- Peel 1 garlic clove\n- cover the noodles with water (after: Add the noodles to the bowl)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: step10_error_types]\nQuestion: What mistakes were made in the step \"Peel 1 garlic clove\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ2. [field_id: step10_duration]\nQuestion: How many seconds did the step \"Peel 1 garlic clove\" take?\n\nQ3. [field_id: step11_correct]\nQuestion: Was the step \"Remove the noodles from the package(Break Noodles / Keep them as a block)\" done correctly?\n\nQ4. [field_id: step11_error_types]\nQuestion: What mistakes were made in the step \"Remove the noodles from the package(Break Noodles / Keep them as a block)\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ5. [field_id: step11_duration]\nQuestion: How many seconds did the step \"Remove the noodles from the package(Break Noodles / Keep them as a block)\" take?\n\nQ6. [field_id: step12_correct]\nQuestion: Was the step \"Microwave the ramen for 4 minutes\" done correctly?\n\nQ7. [field_id: step12_error_types]\nQuestion: What mistakes were made in the step \"Microwave the ramen for 4 minutes\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ8. [field_id: step12_duration]\nQuestion: How many seconds did the step \"Microwave the ramen for 4 minutes\" take?\n\nReturn a JSON object with exactly these keys (step10_error_types, step10_duration, step11_correct, step11_error_types, step11_duration, step12_correct, step12_error_types, step12_duration). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step10_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step10_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step11_correct\": <true or false or \"not_visible\">,\n  \"step11_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step11_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step12_correct\": <true or false or \"not_visible\">,\n  \"step12_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step12_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 551.786,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/4_35.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-8.mp4",
+    "frames": 1105,
+    "height": 352,
+    "width": 626,
+    "sha256": "275e570871ea9345aee73b932573705db2462159824d8cd086fffc79767d8149"
+  },
+  "expected_input_tokens": 128495,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

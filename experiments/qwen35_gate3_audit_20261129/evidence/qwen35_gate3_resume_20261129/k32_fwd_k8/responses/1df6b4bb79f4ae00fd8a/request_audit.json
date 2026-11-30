@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-15_28::batch=4",
+    "field_ids": [
+      "step07_duration",
+      "step08_correct",
+      "step08_error_types",
+      "step08_duration",
+      "step09_correct",
+      "step09_error_types",
+      "step09_duration",
+      "step10_correct"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-15_28",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Tomato Chutney\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Add 1/4 tsp mustard to the pan (after: Heat 3 tbsp oil in a pan over medium heat)\n- mince the garlic (after: Peel 4 large garlic cloves)\n- 1/2 tsp cumin seeds to the pan (after: Heat 3 tbsp oil in a pan over medium heat)\n- Add tomato puree to the pan (after: mix well contents of the pan)\n- Take the pan off the heat (after: Allow the mixture to simmer over low heat for 5 minutes or until the mixture becomes thick)\n- Mix well tomato puree with contents in the pan (after: Add tomato puree to the pan; 1/2 tsp salt to the pan)\n- Peel 4 large garlic cloves\n- 1/2 tsp salt to the pan (after: mix well contents of the pan)\n- Add 2 tbsp red chili powder to the pan (after: Saute the garlic for 2-3 minutes)\n- Saute the garlic for 2-3 minutes (after: Lower the heat)\n- Take 1 tomato\n- puree tomatoes without any water in a blender/mixer (after: Chop tomato roughly (anysize chunks are fine))\n- Lower the heat (after: When mustard and cumin seeds begin to sizzle, add minced garlic)\n- When mustard and cumin seeds begin to sizzle, add minced garlic (after: Add 1/4 tsp mustard to the pan; 1/2 tsp cumin seeds to the pan)\n- Allow the mixture to simmer over low heat for 5 minutes or until the mixture becomes thick (after: Mix well tomato puree with contents in the pan)\n- Heat 3 tbsp oil in a pan over medium heat (after: mince the garlic; puree tomatoes without any water in a blender/mixer)\n- Chop tomato roughly (anysize chunks are fine) (after: Take 1 tomato)\n- Transfer it to a serving bowl (after: Take the pan off the heat)\n- mix well contents of the pan (after: Add 2 tbsp red chili powder to the pan)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: step07_duration]\nQuestion: How many seconds did the step \"Heat 3 tbsp oil in a pan over medium heat\" take?\n\nQ2. [field_id: step08_correct]\nQuestion: Was the step \"Mix well tomato puree with contents in the pan\" done correctly?\n\nQ3. [field_id: step08_error_types]\nQuestion: What mistakes were made in the step \"Mix well tomato puree with contents in the pan\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ4. [field_id: step08_duration]\nQuestion: How many seconds did the step \"Mix well tomato puree with contents in the pan\" take?\n\nQ5. [field_id: step09_correct]\nQuestion: Was the step \"Allow the mixture to simmer over low heat for 5 minutes or until the mixture becomes thick\" done correctly?\n\nQ6. [field_id: step09_error_types]\nQuestion: What mistakes were made in the step \"Allow the mixture to simmer over low heat for 5 minutes or until the mixture becomes thick\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ7. [field_id: step09_duration]\nQuestion: How many seconds did the step \"Allow the mixture to simmer over low heat for 5 minutes or until the mixture becomes thick\" take?\n\nQ8. [field_id: step10_correct]\nQuestion: Was the step \"Add 2 tbsp red chili powder to the pan\" done correctly?\n\nReturn a JSON object with exactly these keys (step07_duration, step08_correct, step08_error_types, step08_duration, step09_correct, step09_error_types, step09_duration, step10_correct). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step07_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step08_correct\": <true or false or \"not_visible\">,\n  \"step08_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step08_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step09_correct\": <true or false or \"not_visible\">,\n  \"step09_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step09_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step10_correct\": <true or false or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 891.454,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/15_28.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-21.mp4",
+    "frames": 1785,
+    "height": 352,
+    "width": 626,
+    "sha256": "bc11dc8ef5eda70d6e76ac5e018f4aef1874d1bd51e40b92c264c53c74aa5d9f"
+  },
+  "expected_input_tokens": 206750,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

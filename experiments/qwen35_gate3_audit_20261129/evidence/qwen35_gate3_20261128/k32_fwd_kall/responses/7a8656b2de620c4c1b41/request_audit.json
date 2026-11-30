@@ -1,0 +1,87 @@
+{
+  "source_request": {
+    "call_id": "cc4d-7_38::batch=1",
+    "field_ids": [
+      "order_violated",
+      "steps_done",
+      "total_duration",
+      "longest_step",
+      "step01_correct",
+      "step01_error_types",
+      "step01_duration",
+      "step02_correct",
+      "step02_error_types",
+      "step02_duration",
+      "step03_correct",
+      "step03_error_types",
+      "step03_duration",
+      "step04_correct",
+      "step04_error_types",
+      "step04_duration",
+      "step05_correct",
+      "step05_error_types",
+      "step05_duration",
+      "step06_correct",
+      "step06_error_types",
+      "step06_duration",
+      "step07_correct",
+      "step07_error_types",
+      "step07_duration",
+      "step08_correct",
+      "step08_error_types",
+      "step08_duration",
+      "step09_correct",
+      "step09_error_types",
+      "step09_duration",
+      "step10_correct",
+      "step10_error_types",
+      "step10_duration",
+      "step11_correct",
+      "step11_error_types",
+      "step11_duration"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-7_38",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Breakfast Burritos\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Whisk the egg (after: Extract and add contents of an egg to a microwave-safe bowl)\n- Microwave for 3 minutes, stirring in between (after: Whisk the egg)\n- Add 1/2 tbsp sweet and sour sauce to the bowl (after: Microwave for 3 minutes, stirring in between)\n- Sprinkle 1 tbsp shredded cheddar cheese on top of the egg (after: Pour egg mixture on top of the tortilla)\n- Mix the contents of the bowl well (after: Add 1/2 tbsp sweet and sour sauce to the bowl; Add 1 tbsp salsa to the bowl; Sprinkle oregano in the bowl)\n- Extract and add contents of an egg to a microwave-safe bowl\n- Roll the tortilla from one end to another into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps but not so tight that the filling leaks (after: Sprinkle 1 tbsp shredded cheddar cheese on top of the egg)\n- Pour egg mixture on top of the tortilla (after: Mix the contents of the bowl well; Place 8 inch tortilla on a cutting board)\n- Add 1 tbsp salsa to the bowl (after: Microwave for 3 minutes, stirring in between)\n- Place 8 inch tortilla on a cutting board\n- Sprinkle oregano in the bowl (after: Microwave for 3 minutes, stirring in between)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 37 questions below about the video.\n\nQ1. [field_id: order_violated]\nQuestion: Were any steps done out of the order the recipe requires?\n\nQ2. [field_id: steps_done]\nQuestion: How many of the recipe steps were done in the video?\n\nQ3. [field_id: total_duration]\nQuestion: How many seconds passed from the start of the first step to the end of the last step?\n\nQ4. [field_id: longest_step]\nQuestion: Which of these steps took the longest?\nOptions:\nA. Microwave for 3 minutes, stirring in between\nB. Whisk the egg\nC. Extract and add contents of an egg to a microwave-safe bowl\nD. Add 1 tbsp salsa to the bowl\nE. Roll the tortilla from one end to another into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps but not so tight that the filling leaks\nF. Pour egg mixture on top of the tortilla\nG. Sprinkle oregano in the bowl\nH. Add 1/2 tbsp sweet and sour sauce to the bowl\n\nQ5. [field_id: step01_correct]\nQuestion: Was the step \"Add 1/2 tbsp sweet and sour sauce to the bowl\" done correctly?\n\nQ6. [field_id: step01_error_types]\nQuestion: What mistakes were made in the step \"Add 1/2 tbsp sweet and sour sauce to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ7. [field_id: step01_duration]\nQuestion: How many seconds did the step \"Add 1/2 tbsp sweet and sour sauce to the bowl\" take?\n\nQ8. [field_id: step02_correct]\nQuestion: Was the step \"Add 1 tbsp salsa to the bowl\" done correctly?\n\nQ9. [field_id: step02_error_types]\nQuestion: What mistakes were made in the step \"Add 1 tbsp salsa to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ10. [field_id: step02_duration]\nQuestion: How many seconds did the step \"Add 1 tbsp salsa to the bowl\" take?\n\nQ11. [field_id: step03_correct]\nQuestion: Was the step \"Microwave for 3 minutes, stirring in between\" done correctly?\n\nQ12. [field_id: step03_error_types]\nQuestion: What mistakes were made in the step \"Microwave for 3 minutes, stirring in between\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ13. [field_id: step03_duration]\nQuestion: How many seconds did the step \"Microwave for 3 minutes, stirring in between\" take?\n\nQ14. [field_id: step04_correct]\nQuestion: Was the step \"Whisk the egg\" done correctly?\n\nQ15. [field_id: step04_error_types]\nQuestion: What mistakes were made in the step \"Whisk the egg\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ16. [field_id: step04_duration]\nQuestion: How many seconds did the step \"Whisk the egg\" take?\n\nQ17. [field_id: step05_correct]\nQuestion: Was the step \"Pour egg mixture on top of the tortilla\" done correctly?\n\nQ18. [field_id: step05_error_types]\nQuestion: What mistakes were made in the step \"Pour egg mixture on top of the tortilla\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ19. [field_id: step05_duration]\nQuestion: How many seconds did the step \"Pour egg mixture on top of the tortilla\" take?\n\nQ20. [field_id: step06_correct]\nQuestion: Was the step \"Roll the tortilla from one end to another into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps but not so tight that the filling leaks\" done correctly?\n\nQ21. [field_id: step06_error_types]\nQuestion: What mistakes were made in the step \"Roll the tortilla from one end to another into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps but not so tight that the filling leaks\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ22. [field_id: step06_duration]\nQuestion: How many seconds did the step \"Roll the tortilla from one end to another into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps but not so tight that the filling leaks\" take?\n\nQ23. [field_id: step07_correct]\nQuestion: Was the step \"Mix the contents of the bowl well\" done correctly?\n\nQ24. [field_id: step07_error_types]\nQuestion: What mistakes were made in the step \"Mix the contents of the bowl well\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ25. [field_id: step07_duration]\nQuestion: How many seconds did the step \"Mix the contents of the bowl well\" take?\n\nQ26. [field_id: step08_correct]\nQuestion: Was the step \"Sprinkle 1 tbsp shredded cheddar cheese on top of the egg\" done correctly?\n\nQ27. [field_id: step08_error_types]\nQuestion: What mistakes were made in the step \"Sprinkle 1 tbsp shredded cheddar cheese on top of the egg\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ28. [field_id: step08_duration]\nQuestion: How many seconds did the step \"Sprinkle 1 tbsp shredded cheddar cheese on top of the egg\" take?\n\nQ29. [field_id: step09_correct]\nQuestion: Was the step \"Extract and add contents of an egg to a microwave-safe bowl\" done correctly?\n\nQ30. [field_id: step09_error_types]\nQuestion: What mistakes were made in the step \"Extract and add contents of an egg to a microwave-safe bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ31. [field_id: step09_duration]\nQuestion: How many seconds did the step \"Extract and add contents of an egg to a microwave-safe bowl\" take?\n\nQ32. [field_id: step10_correct]\nQuestion: Was the step \"Sprinkle oregano in the bowl\" done correctly?\n\nQ33. [field_id: step10_error_types]\nQuestion: What mistakes were made in the step \"Sprinkle oregano in the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ34. [field_id: step10_duration]\nQuestion: How many seconds did the step \"Sprinkle oregano in the bowl\" take?\n\nQ35. [field_id: step11_correct]\nQuestion: Was the step \"Place 8 inch tortilla on a cutting board\" done correctly?\n\nQ36. [field_id: step11_error_types]\nQuestion: What mistakes were made in the step \"Place 8 inch tortilla on a cutting board\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ37. [field_id: step11_duration]\nQuestion: How many seconds did the step \"Place 8 inch tortilla on a cutting board\" take?\n\nReturn a JSON object with exactly these keys (order_violated, steps_done, total_duration, longest_step, step01_correct, step01_error_types, step01_duration, step02_correct, step02_error_types, step02_duration, step03_correct, step03_error_types, step03_duration, step04_correct, step04_error_types, step04_duration, step05_correct, step05_error_types, step05_duration, step06_correct, step06_error_types, step06_duration, step07_correct, step07_error_types, step07_duration, step08_correct, step08_error_types, step08_duration, step09_correct, step09_error_types, step09_duration, step10_correct, step10_error_types, step10_duration, step11_correct, step11_error_types, step11_duration). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"order_violated\": <true or false or \"not_visible\">,\n  \"steps_done\": <integer or \"not_visible\">,\n  \"total_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"longest_step\": \"<one letter: A/B/C/D/E/F/G/H or \\\"not_visible\\\">\",\n  \"step01_correct\": <true or false or \"not_visible\">,\n  \"step01_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step01_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step02_correct\": <true or false or \"not_visible\">,\n  \"step02_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step02_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step03_correct\": <true or false or \"not_visible\">,\n  \"step03_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step03_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step04_correct\": <true or false or \"not_visible\">,\n  \"step04_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step04_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step05_correct\": <true or false or \"not_visible\">,\n  \"step05_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step05_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step06_correct\": <true or false or \"not_visible\">,\n  \"step06_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step06_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step07_correct\": <true or false or \"not_visible\">,\n  \"step07_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step07_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step08_correct\": <true or false or \"not_visible\">,\n  \"step08_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step08_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step09_correct\": <true or false or \"not_visible\">,\n  \"step09_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step09_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step10_correct\": <true or false or \"not_visible\">,\n  \"step10_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step10_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step11_correct\": <true or false or \"not_visible\">,\n  \"step11_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step11_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 464.356,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/7_38.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-15.mp4",
+    "frames": 926,
+    "height": 352,
+    "width": 626,
+    "sha256": "5b8632b559de5c615119cadc384c0d0df33aa89d7ef535a292a2d26022675d7a"
+  },
+  "expected_input_tokens": 110337,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

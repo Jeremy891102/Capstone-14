@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-28_44::batch=5",
+    "field_ids": [
+      "step10_duration",
+      "step11_correct",
+      "step11_error_types",
+      "step11_duration",
+      "step12_correct",
+      "step12_error_types",
+      "step12_duration",
+      "step13_correct"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-28_44",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Spicy Tuna Avocado Wraps\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- place avocado slices on each leaf (after: Lay out 2 large lettuce leaves; cut avocado into thin slices)\n- season 1/4 tsp pepper on the bowl (after: Mix the contents of the bowl)\n- 1/4 cup mayonnaise to the bowl\n- drain excess water from can (after: Open a can of tuna)\n- Lay out 2 large lettuce leaves\n- Roll up the lettuce wraps (after: top lettuce leaves with the tuna mixture)\n- Mix the contents of the bowl (after: 1/4 cup mayonnaise to the bowl; add chopped scallion to the bowl; Add 1 can drained tuna to the bowl; 1 tsp Sriracha sauce to the bowl)\n- top lettuce leaves with the tuna mixture (after: place avocado slices on each leaf; season 1/4 tsp pepper on the bowl; Season bowl with 1/4 tsp salt)\n- add chopped scallion to the bowl (after: Chop 1 scallion)\n- Add 1 can drained tuna to the bowl (after: drain excess water from can)\n- Take 1 ripe avocado\n- Open a can of tuna\n- secure the wrap with a toothpick (after: Roll up the lettuce wraps)\n- Season bowl with 1/4 tsp salt (after: Mix the contents of the bowl)\n- 1 tsp Sriracha sauce to the bowl\n- Chop 1 scallion\n- cut avocado into thin slices (after: Take 1 ripe avocado)\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: step10_duration]\nQuestion: How many seconds did the step \"1/4 cup mayonnaise to the bowl\" take?\n\nQ2. [field_id: step11_correct]\nQuestion: Was the step \"Take 1 ripe avocado\" done correctly?\n\nQ3. [field_id: step11_error_types]\nQuestion: What mistakes were made in the step \"Take 1 ripe avocado\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ4. [field_id: step11_duration]\nQuestion: How many seconds did the step \"Take 1 ripe avocado\" take?\n\nQ5. [field_id: step12_correct]\nQuestion: Was the step \"1 tsp Sriracha sauce to the bowl\" done correctly?\n\nQ6. [field_id: step12_error_types]\nQuestion: What mistakes were made in the step \"1 tsp Sriracha sauce to the bowl\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ7. [field_id: step12_duration]\nQuestion: How many seconds did the step \"1 tsp Sriracha sauce to the bowl\" take?\n\nQ8. [field_id: step13_correct]\nQuestion: Was the step \"add chopped scallion to the bowl\" done correctly?\n\nReturn a JSON object with exactly these keys (step10_duration, step11_correct, step11_error_types, step11_duration, step12_correct, step12_error_types, step12_duration, step13_correct). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step10_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step11_correct\": <true or false or \"not_visible\">,\n  \"step11_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step11_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step12_correct\": <true or false or \"not_visible\">,\n  \"step12_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step12_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step13_correct\": <true or false or \"not_visible\">\n}\n",
+    "videos": [
+      {
+        "end_s": 817.508,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/28_44.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-61.mp4",
+    "frames": 1630,
+    "height": 352,
+    "width": 626,
+    "sha256": "ba2644d4d3c85e4b12b499cb109d3c7da507801200da85055ae998b0d5db8fab"
+  },
+  "expected_input_tokens": 188643,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}

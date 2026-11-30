@@ -1,0 +1,58 @@
+{
+  "source_request": {
+    "call_id": "cc4d-5_27::batch=6",
+    "field_ids": [
+      "step13_correct",
+      "step13_error_types",
+      "step13_duration",
+      "step14_correct",
+      "step14_error_types",
+      "step14_duration",
+      "step15_correct",
+      "step15_error_types"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 4096,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "qwen3-vl-32b",
+    "report_id": "cc4d-5_27",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "Task context:\ntask_name: Coffee\nrecipe: A step may only be done after every step in its 'after' list is finished; steps with no 'after' can be done at any point, and steps that do not depend on each other can be done in either order.\n- Wait about 30 seconds for the coffee to bloom. (You will see small bubbles or foam on the coffee grounds during this step.) (after: Pour a small amount of water into the filter to wet the grounds)\n- Pour a small amount of water into the filter to wet the grounds (after: Transfer the grounds to the filter cone; Once the water has boiled, check the temperature of the water. (The water should be between 195-205 degrees Fahrenheit or between 91-96 degrees Celsius. If the water is too hot, let it cool briefly.))\n- Transfer the grounds to the filter cone (after: spread open filter in dripper to create a cone; Grind the coffee beans until the coffee grounds are the consistency of coarse sand, about 20 seconds)\n- spread open filter in dripper to create a cone (after: Place the paper filter in the dripper)\n- Place the paper filter in the dripper (after: Prepare the filter insert by folding the paper filter in half to create a semi-circle, and in half again to create a quarter-circle; Place the dripper on top of a coffee mug)\n- Slowly pour the rest of the water over the grounds in a circular motion. Do not overfill beyond the top of the paper filter (after: Wait about 30 seconds for the coffee to bloom. (You will see small bubbles or foam on the coffee grounds during this step.))\n- Prepare the filter insert by folding the paper filter in half to create a semi-circle, and in half again to create a quarter-circle\n- Discard the paper filter and coffee grounds (after: Let the coffee drain completely into the mug before removing the dripper)\n- Boil the water. (While the water is boiling, assemble the filter cone) (after: transfer water to a kettle)\n- Weigh the coffee beans (0.8oz-0.12 oz)\n- Let the coffee drain completely into the mug before removing the dripper (after: Slowly pour the rest of the water over the grounds in a circular motion. Do not overfill beyond the top of the paper filter)\n- Grind the coffee beans until the coffee grounds are the consistency of coarse sand, about 20 seconds (after: Weigh the coffee beans (0.8oz-0.12 oz))\n- Measure 12 ounces of cold water\n- Place the dripper on top of a coffee mug\n- transfer water to a kettle (after: Measure 12 ounces of cold water)\n- Once the water has boiled, check the temperature of the water. (The water should be between 195-205 degrees Fahrenheit or between 91-96 degrees Celsius. If the water is too hot, let it cool briefly.) (after: Boil the water. (While the water is boiling, assemble the filter cone))\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs a step in a shorter or longer duration than what is prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than what is prescribed.\n- Order: the participant executes steps out of the required sequence.\n- Missing Step: the participant omits to perform a step.\n\nAnswer all 8 questions below about the video.\n\nQ1. [field_id: step13_correct]\nQuestion: Was the step \"Prepare the filter insert by folding the paper filter in half to create a semi-circle, and in half again to create a quarter-circle\" done correctly?\n\nQ2. [field_id: step13_error_types]\nQuestion: What mistakes were made in the step \"Prepare the filter insert by folding the paper filter in half to create a semi-circle, and in half again to create a quarter-circle\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ3. [field_id: step13_duration]\nQuestion: How many seconds did the step \"Prepare the filter insert by folding the paper filter in half to create a semi-circle, and in half again to create a quarter-circle\" take?\n\nQ4. [field_id: step14_correct]\nQuestion: Was the step \"spread open filter in dripper to create a cone\" done correctly?\n\nQ5. [field_id: step14_error_types]\nQuestion: What mistakes were made in the step \"spread open filter in dripper to create a cone\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nQ6. [field_id: step14_duration]\nQuestion: How many seconds did the step \"spread open filter in dripper to create a cone\" take?\n\nQ7. [field_id: step15_correct]\nQuestion: Was the step \"Once the water has boiled, check the temperature of the water. (The water should be between 195-205 degrees Fahrenheit or between 91-96 degrees Celsius. If the water is too hot, let it cool briefly.)\" done correctly?\n\nQ8. [field_id: step15_error_types]\nQuestion: What mistakes were made in the step \"Once the water has boiled, check the temperature of the water. (The water should be between 195-205 degrees Fahrenheit or between 91-96 degrees Celsius. If the water is too hot, let it cool briefly.)\"?\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\nF. Order\nG. Missing Step\n\nReturn a JSON object with exactly these keys (step13_correct, step13_error_types, step13_duration, step14_correct, step14_error_types, step14_duration, step15_correct, step15_error_types). Write true/false, numbers and lists as plain JSON values, without quotes; write letters and text in quotes. Each value must follow the format shown:\n{\n  \"step13_correct\": <true or false or \"not_visible\">,\n  \"step13_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step13_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step14_correct\": <true or false or \"not_visible\">,\n  \"step14_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>,\n  \"step14_duration\": <number of seconds, as a plain number (125, not 2:05 or 0205) or \"not_visible\">,\n  \"step15_correct\": <true or false or \"not_visible\">,\n  \"step15_error_types\": <JSON list of letters from A/B/C/D/E/F/G, e.g. [\"A\", \"C\"], [] if none; or the bare string \"not_visible\", never inside a list>\n}\n",
+    "videos": [
+      {
+        "end_s": 1145.0,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/5_27.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 0.0,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/tmp/video_report_media_jvcc0c1p/clip-10.mp4",
+    "frames": 2292,
+    "height": 320,
+    "width": 568,
+    "sha256": "94de48ad306e54da8bf1d512b723cfc9f822feb8dba81ed1dce18895d244c06e"
+  },
+  "expected_input_tokens": 219554,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": true
+  }
+}
