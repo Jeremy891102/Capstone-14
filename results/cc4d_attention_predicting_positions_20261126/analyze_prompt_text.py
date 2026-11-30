@@ -35,7 +35,7 @@ def save(name, rows, schema):
     with (ROOT / schema).open() as f:
         fields = next(csv.reader(f))
     with (ROOT / name).open('w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
