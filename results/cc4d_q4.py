@@ -119,7 +119,7 @@ for a, m in zip(ax, LOAD):
             x = d[(d.model == m) & (d.order == o) & (d.mv == "same") & (d.cell == c)]
             v, (lo, hi) = boot(x)
             a.errorbar(i + (j - .5) * .25, v, yerr=[[v - lo], [hi - v]], fmt="o" if o == "fwd" else "s", color=COL[m], mfc=COL[m] if o == "fwd" else "white", capsize=2, label=o if (o, id(a)) not in lab and not lab.update({(o, id(a)): 1}) else None)
-    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(cells))); a.set_xticklabels(cells, rotation=60, fontsize=7); a.set_title(m); a.grid(axis="y", alpha=.3)
+    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(cells))); a.set_xticklabels([c.replace("loc ", "t-loc ") for c in cells], rotation=60, fontsize=7); a.set_title(m); a.grid(axis="y", alpha=.3)
 ax[0].set_ylabel("mixed − single type (pt)"); ax[0].set_ylim(-25, 25); ax[0].legend(fontsize=7, title="order")
 plt.tight_layout(); plt.savefig(f"{OUT}/q4_mixed_cells.png", dpi=130); plt.close()
 

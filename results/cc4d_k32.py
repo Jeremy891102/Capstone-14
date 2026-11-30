@@ -119,7 +119,7 @@ for o in ("fwd", "rev"):
     v = np.array([hal[o, k] for k in KS]) * 100
     ax[0].errorbar(range(4), v[:, 0], [v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], marker="o", capsize=3, label={"fwd": "forward", "rev": "reversed"}[o], color=C[o])
 ax[0].set_xticks(range(4), ["8", "16", "32", "all"]); ax[0].set_xlabel("questions per call (k)"); ax[0].set_ylabel("answered something other than not_visible (%)")
-ax[0].set_ylim(0, 100); ax[0].legend(); ax[0].grid(alpha=.3); ax[0].set_title("Hallucination on steps not done")
+ax[0].set_ylim(0, 100); ax[0].legend(); ax[0].grid(alpha=.3); ax[0].set_title("Hallucination on unperformed steps")
 for o in ("fwd", "rev"):
     ax[1].plot(range(4), [100 * fa[o, k][0] for k in KS], marker="o", color=C[o], label={"fwd": "forward", "rev": "reversed"}[o])
 ax[1].set_xticks(range(4), ["8", "16", "32", "all"]); ax[1].set_xlabel("questions per call (k)"); ax[1].set_ylabel("answered not_visible (%)")

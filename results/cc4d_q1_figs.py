@@ -11,6 +11,7 @@ os.makedirs(out, exist_ok=True)
 rng = np.random.default_rng(0)
 COL = {"Flash-Lite": "#e07b39", "Qwen": "#3b6fb6", "Argon": "#3a9a5b"}
 KS = [1, 4, 8]
+NAME = {"err": "error recognition", "dur": "duration", "loc": "temporal localization"}  # display only
 d = table(["base_k1", "base_k4", "base_k8"])
 d = d[d.groupby(["model", "fact"]).k.transform("nunique") == 3]
 common = ["dur bool", "dur single", "loc bool", "loc single", "loc seconds"]
@@ -47,7 +48,7 @@ def grid(parts, name, ylabel="accuracy (%)"):
 
 c5 = d[d.cell.isin(common)]
 grid([("5 common cells, pooled", c5)], "q1_overall.png")
-grid([(f"{c}  (bool + single)", d[d.type.isin(["bool", "single"]) & (d.content == c)]) for c in ("err", "dur", "loc")], "q1_content.png")
+grid([(f"{NAME[c]}  (bool + single)", d[d.type.isin(["bool", "single"]) & (d.content == c)]) for c in ("err", "dur", "loc")], "q1_content.png")
 grid([(t, d[(d.type == t) & (d.content != "err")]) for t in ("bool", "single", "seconds")], "q1_type_durloc.png")
 grid([(t, d[(d.type == t) & (d.content == "err")]) for t in ("bool", "single", "multi", "int", "open_text")], "q1_type_err.png")
 

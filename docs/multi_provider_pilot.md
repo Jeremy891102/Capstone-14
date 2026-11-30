@@ -1,4 +1,4 @@
-# Three API sources and the localization pilot
+# Three API sources and the temporal localization pilot
 
 This branch adds direct OpenAI Responses and Dennis's Vertex Express Gemini endpoint.
 Existing OpenRouter and Gemini Developer adapters remain available. All verification is offline;
@@ -97,7 +97,7 @@ unknown. Pricing is deliberately unset until the exact account/model prices are 
 ## Single-type nested design
 
 `data/hd_epic_loc_nested_v1` contains three videos from different participants (P09, P02, P04),
-96 unique localization questions, 8 ⊂ 16 ⊂ 32 sets, and three orders per size.
+96 unique temporal localization questions, 8 ⊂ 16 ⊂ 32 sets, and three orders per size.
 Whole-report inference uses the nine loc_nXX_orderY folders. The loc_per_field folder contains
 all 32 questions per video for the one-question-at-a-time baseline. Do NOT repeat the per-field
 baseline separately for each size: reuse those same per-question results for paired comparisons.

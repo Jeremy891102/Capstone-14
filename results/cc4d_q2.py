@@ -14,6 +14,7 @@ rng = np.random.default_rng(0)
 B = 2000
 OUT = f"{here}/../docs/cc4d/result/figs"
 SHORT = {"single_choice": "single", "multi_choice": "multi"}
+NAME = {"err": "error recognition", "dur": "duration", "loc": "temporal localization"}  # display only
 NOPT = {"err": 6, "dur": 4, "loc": 5}
 TYPES = {"err": ["bool", "single", "multi", "int", "open_text"], "dur": ["bool", "single", "seconds"], "loc": ["bool", "single", "seconds"]}
 COL = {"Flash-Lite": "#e07b39", "Qwen": "#3b6fb6", "Argon": "#3a9a5b"}
@@ -128,7 +129,7 @@ for a, c in zip(ax, TYPES):
             if (m, c, t) in N:
                 v, (lo, hi), _ = N[m, c, t]
                 a.errorbar(i + (j - 1) * 0.2, v, yerr=[[v - lo], [hi - v]], fmt="o", color=COL[m], capsize=2, label=m if not lab.get(m) and not lab.update({m: 1}) else None)
-    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(ts))); a.set_xticklabels(ts, fontsize=8); a.set_title(c); a.grid(axis="y", alpha=.3)
+    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(ts))); a.set_xticklabels(ts, fontsize=8); a.set_title(NAME[c]); a.grid(axis="y", alpha=.3)
 ax[0].set_ylabel("chance-normalized accuracy\n(0 = baseline answer, 1 = all correct)"); ax[0].set_ylim(-0.6, 1.05); ax[0].legend(fontsize=7)
 plt.tight_layout(); plt.savefig(f"{OUT}/q2_type_norm.png", dpi=130); plt.close()
 

@@ -8,14 +8,14 @@ Chinese version: `docs/cc4d_answer_type_proposal.zh.md`. Both say the same thing
 | Q2  Does accuracy change when the same fact is asked in a different answer type? | E1 (rechecked in E3) |
 | Q3  How does the model do on each content? | E1 |
 | Q4  Does mixing answer types in one call affect the same questions? | E4 |
-| Q5  Do the answer type and question count affect hallucination? Does the not-done step's position in the call matter? | E1–E3, E5 H batches |
+| Q5  Do the answer type and question count affect hallucination? Does the unperformed step's position in the call matter? | E1–E3, E5 H batches |
 | Q6  Does a question's position in the call affect accuracy? | Every k > 1 batch, forward vs reversed |
 
 - Models: Gemini 3.5 Flash-Lite first; once it passes the checks, the same questions on a second
   Gemini model (Gemini 4 Argon or 3.6 Flash, the mentor decides); plus an open-weight model,
   Qwen3-VL (8B, 32B if memory allows), run on the VM
 - Data: CaptainCook4D, a new benchmark built from the raw annotations
-- Variables: question count (1 / 4 / 8 / 16), content (error / duration / localization), answer
+- Variables: question count (1 / 4 / 8 / 16), content (error recognition / duration / temporal localization), answer
   type, question order (forward / reversed)
 - Question rules: `docs/cc4d_format_questions.md`. Scoring rules: `docs/scoring_rules.md`
 
@@ -28,7 +28,7 @@ mistake". Each fact is asked once in every answer type of its row, each time in 
 | --- | --- | --- | --- | --- | --- | --- |
 | Error | one step | one step | one step | — | one step | one step |
 | Duration | one step | one step | 8 steps | one step | 8 steps | — |
-| Localization | one step | one step | 8 steps | one step | 8 steps | — |
+| Temporal localization | one step | one step | 8 steps | one step | 8 steps | — |
 
 "One step" means one question asks about one step: 11 cells, used in every experiment. "8 steps"
 means one question lists 8 steps: 4 cells. Each report has only enough facts per row for one
@@ -51,7 +51,7 @@ The main experiment stops at 8 because a step gives only one question per row. R
 all three rows leaves 37 reports, with only 5% error steps.
 
 **A2 Question count up to 16 (E5, Q1).** HD-EPIC showed no count effect below 16, so the
-localization and duration rows are extended to 16. Each row uses its own reports (at least 16
+temporal localization and duration rows are extended to 16. Each row uses its own reports (at least 16
 usable steps in that row), with 16 fixed facts per report, asked at k = 1 / 4 / 8 / 16, in bool,
 single and seconds only. These reports have longer videos and fewer recipes, so E5 is compared
 only within itself and is not joined to the main curve. The error row is left out: 16 questions
@@ -70,21 +70,21 @@ the row's other types. Only the targets are scored, paired with the same questio
 | 5–8 | F5–F8 bool | F5 single, F6 multi, F7 int, F8 open_text |
 
 In the error row the fillers are one question each of the other 4 types; in the duration and
-localization rows, two each of the other 2 types. The filler type assignment rotates across
+temporal localization rows, two each of the other 2 types. The filler type assignment rotates across
 reports. Each cell runs twice (F1–F4 as targets once, F5–F8 once); the same E3 call, scored in
 halves, is the baseline.
 
 **D Hallucination (Q5).**
-- Not-done steps: every question allows the answer `not_visible`. Any other answer to a not-done step is
-  a hallucination; `not_visible` on a filmed step is a false not-done.
-- Tested at every question count: E1 asks one not-done step per question. For k > 1, every
-  original batch gets an **H batch**: one fact is replaced by a not-done step from the same
+- Unperformed steps: every question allows the answer `not_visible`. Any other answer to an unperformed step is
+  a hallucination; `not_visible` on a filmed step is a false "not visible".
+- Tested at every question count: E1 asks one unperformed step per question. For k > 1, every
+  original batch gets an **H batch**: one fact is replaced by an unperformed step from the same
   report, the other questions unchanged. The replaced position rotates across reports so every
-  position from 1 to k is covered. Only reports with not-done steps get H batches.
+  position from 1 to k is covered. Only reports with unperformed steps get H batches.
 - Analysis: hallucination rate by question count, by the question's position in the call (how
   far from the last question) and by the step's position in the recipe (how far from the end of
   the video). The other k − 1 questions of an H batch are paired with the original batch, to see
-  whether adding a not-done step affects them.
+  whether adding an unperformed step affects them.
 - False alarms: an error-row step with no mistake called wrong. Recorded for every type and
   every question count.
 - E4 gets no H batches, so the mixed-type comparison has a single variable.
@@ -108,17 +108,17 @@ whether calls that hit the cache answer differently.
 | :---- | :---- | :---- | :---- |
 | E1 | 1 | 11 cells × 512 facts | 5,632 |
 | E1 | 1 | 4 cells × 64 reports (8-step questions) | 256 |
-| E1 | 1 | 108 not-done steps × 11 cells | 1,188 |
+| E1 | 1 | 108 unperformed steps × 11 cells | 1,188 |
 | E2 | 4 | 11 cells × 512 facts | 1,408 |
 | E2-H | 4 | 11 cells × 47 reports × 2 batches | 1,034 |
 | E3 | 8 | 11 cells × 512 facts | 704 |
 | E3-H | 8 | 11 cells × 47 reports | 517 |
 | E4 | 8 | 11 cells × 2 target halves × 64 reports | 1,408 |
 | | | **Main subtotal** | **12,147** |
-| E5 | 1 / 4 / 8 / 16 | Localization: 40 reports × 16 facts × 3 types | 2,760 |
-| E5-H | 1 / 4 / 8 / 16 | Localization: 12 not-done steps × 3 types (k = 1); 8 reports × 3 types × 7 batches (k > 1) | 204 |
+| E5 | 1 / 4 / 8 / 16 | Temporal localization: 40 reports × 16 facts × 3 types | 2,760 |
+| E5-H | 1 / 4 / 8 / 16 | Temporal localization: 12 unperformed steps × 3 types (k = 1); 8 reports × 3 types × 7 batches (k > 1) | 204 |
 | E5 | 1 / 4 / 8 / 16 | Duration: 44 reports × 16 facts × 3 types | 3,036 |
-| E5-H | 1 / 4 / 8 / 16 | Duration: 19 not-done steps × 3 types (k = 1); 12 reports × 3 types × 7 batches (k > 1) | 309 |
+| E5-H | 1 / 4 / 8 / 16 | Duration: 19 unperformed steps × 3 types (k = 1); 12 reports × 3 types × 7 batches (k > 1) | 309 |
 | | | **Forward subtotal** | **18,456** |
 | Reversed | 4 / 8 / 16 | Every k > 1 batch again in reversed order (main 5,071, E5 2,184) | 7,255 |
 | | | **Total per model** | **25,711** |
@@ -139,7 +139,7 @@ actual cost.
 | Q2 | Per row, a paired dot plot: X type, Y accuracy, with chance and majority baselines | Paired differences with 95% intervals; chance-normalized accuracy; error row split into mistake / no mistake |
 | Q3 | Bar chart: X content, Y chance-normalized accuracy | Descriptive |
 | Q4 | Paired dot plot: single vs mixed, one panel per type | Paired change; counts of right→wrong and wrong→right |
-| Q5 | Bar chart: X type, Y hallucination and false-alarm rates; line chart: X question count or position, Y hallucination rate | False not-done rate; `extras` / `extra_claims`; paired change of the other questions in H batches |
+| Q5 | Bar chart: X type, Y hallucination and false-alarm rates; line chart: X question count or position, Y hallucination rate | False "not visible" rate; `extras` / `extra_claims`; paired change of the other questions in H batches |
 | Q6 | Line chart: X question position, Y accuracy, one line each for forward and reversed | Paired change, forward vs reversed |
 | Models | Every figure above with the models side by side | Whether the models reach the same conclusions |
 
@@ -161,17 +161,17 @@ actual cost.
 1. **Reports:**
    - Main: recordings with at least 8 usable steps in every row and at least 4 steps with and 4
      without a mistake in the error row: 64, all used. 19 recipes (1–8 reports each); videos
-     3.9–22.7 minutes; 47 reports have not-done steps, 108 in all.
-   - E5: 125 reports have at least 16 filmed steps for localization (10 recipes, 9–16 each);
-     4 are sampled per recipe, 40 in all (8 have not-done steps, 12 in all), giving 640 facts
+     3.9–22.7 minutes; 47 reports have unperformed steps, 108 in all.
+   - E5: 125 reports have at least 16 filmed steps for temporal localization (10 recipes, 9–16 each);
+     4 are sampled per recipe, 40 in all (8 have unperformed steps, 12 in all), giving 640 facts
      per type (95% interval about ±3.9 points). All 44 reports with at least 16 usable steps for duration are used (7 recipes; 12
-     reports have not-done steps, 19 in all). May overlap with the main reports.
+     reports have unperformed steps, 19 in all). May overlap with the main reports.
 2. **Facts** (fixed seed):
    - Error row: 4 with a mistake, 4 without. The natural rate is only 21%, which leaves too few
      mistake questions, and answering "no mistake" everywhere would score 79%.
    - Duration row: 8 random steps, roughly half above and half below 31.3 s.
-   - Localization row: 8 random filmed steps.
-   - All not-done steps are included.
+   - Temporal localization row: 8 random filmed steps.
+   - All unperformed steps are included.
    - E5: 16 random steps per report per row; duration again roughly half above 31.3 s.
 3. **Questions:** per `docs/cc4d_format_questions.md`. Options are generated once per fact and
    shared by every condition.
@@ -185,12 +185,12 @@ actual cost.
 
 - More than 8 questions in the error row: too few mistakes; any ratio other than 4/4 only
   measures false alarms.
-- More than 16 questions: 24 localization questions leave 12 reports, all one recipe.
+- More than 16 questions: 24 temporal localization questions leave 12 reports, all one recipe.
 - Mixed content: confounded with type mixing, and the same step leaks across questions.
-- Turning duration and localization multi / int into one-step questions.
+- Turning duration and temporal localization multi / int into one-step questions.
 - E4b, single filler type: all 4 fillers in one type, to find which type affects the targets;
   6,720 more calls.
 - Order and skipped-step questions.
 - Position designs other than reversal (e.g. random shuffles): reversal already moves every
   question to its mirrored position.
-- The other 85 E5 localization reports.
+- The other 85 E5 temporal localization reports.

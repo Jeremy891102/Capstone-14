@@ -1,5 +1,7 @@
 # CC4D answer-type experiment: question rules (draft, 2026-10-26)
 
+**Terms:** *temporal localization* asks *when* in the video something happens, not where an object is. On HD-EPIC it is action temporal localization (given an action, choose its time segment); on CC4D it is step temporal localization (when a step started, or whether it was being done in a time span). The other two CC4D contents are step error recognition ("error recognition") and step duration estimation ("duration"). *Unanswerable* items ask about unperformed steps; the correct answer is `not_visible`. `loc` in code and data (`t-loc` in tables) means temporal localization.
+
 Chinese version: `docs/cc4d_format_questions.zh.md`. Both say the same thing.
 
 How each answer type's questions are generated from the CaptainCook4D raw annotations. The
@@ -36,12 +38,12 @@ experiment design is in `docs/cc4d_answer_type_proposal.md`, the scoring rules i
 | --- | --- | --- | --- | --- | --- | --- |
 | Error (4,696 steps) | ✓ | 6 options | 6 options | — | ✓ | ✓ |
 | Duration (3,763 steps) | ✓ | 4 ranges | 8 steps | ✓ | 8 steps | — |
-| Localization (5,049 steps) | ✓ | 5 ranges | 8 steps | ✓ | 8 steps | — |
+| Temporal localization (5,049 steps) | ✓ | 5 ranges | 8 steps | ✓ | 8 steps | — |
 
 - Step counts are the pool over all 350 reports of `cc4d_dense_v1`. The reports used (64 for the
   main experiment, 125 / 44 for E5) are in the proposal.
 - Empty cells: the annotations give no time for when a mistake happened; open questions on
-  duration and localization are hard to score.
+  duration and temporal localization are hard to score.
 - int is always a count, never seconds.
 - "8 steps" means one question lists 8 steps, so each report gives one such question per row.
 
@@ -49,7 +51,7 @@ experiment design is in `docs/cc4d_answer_type_proposal.md`, the scoring rules i
 
 Only 5 categories: Preparation, Measurement, Technique, Timing, Temperature. Order needs the
 order of the whole video, so it moves to the supplementary content. Missing Step becomes a
-hallucination item.
+unanswerable item.
 
 | Steps (5,295 in `cc4d_dense_v1`) | Count | Handling |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ hallucination item.
 | Only Order mistakes | 334 | excluded (cannot count as no mistake) |
 | Other | 6 | excluded |
 | Reference too vague (list in `scoring_rules.md`) | 13 | excluded |
-| Missing Step, no footage | 237 | hallucination item, target `not_visible` |
+| Missing Step, no footage | 237 | unanswerable item, target `not_visible` |
 | Missing Step but has footage | 3 | excluded |
 | No footage, no Missing Step tag | 6 | excluded |
 
@@ -88,7 +90,7 @@ a 40% chance of being right): 4,527. Minus steps within ±2 s of the cut points 
 | seconds | How many seconds did the step "X" take? | `end − start` |
 | int | Among these steps, how many took longer than 31 seconds? Same 8 steps | Number of steps |
 
-## Localization
+## Temporal localization
 
 Pool: the 5,049 filmed steps.
 
@@ -103,17 +105,17 @@ Pool: the 5,049 filmed steps.
 Distractors are taken where possible from steps with no task-graph dependency on X, so the recipe
 does not leak the time position.
 
-## Not-done steps (hallucination)
+## Unperformed steps (hallucination)
 
 - **Source:** Missing Step tags with no footage: 237 in the pool; 108 in the 64 main reports (47
   reports). These are real recipe steps, so only the video tells they were skipped.
 - **One-step questions:** each adds "If the step was not done in the video, answer \"not_visible\"."
-  Any other answer to a not-done step is a hallucination; `not_visible` on a filmed step is a
-  false not-done. Every question of every type allows it.
+  Any other answer to an unperformed step is a hallucination; `not_visible` on a filmed step is a
+  false "not visible". Every question of every type allows it.
 - **8-step questions:** options are filmed steps only; hallucination is measured by the
   one-step cells.
-- **Asked at every question count:** E1 asks each not-done step alone; for k > 1, H batches swap
-  one fact in a batch for a not-done step (see the proposal). The error row also tracks false alarms (a step with no mistake called wrong),
+- **Asked at every question count:** E1 asks each unperformed step alone; for k > 1, H batches swap
+  one fact in a batch for an unperformed step (see the proposal). The error row also tracks false alarms (a step with no mistake called wrong),
   `extras` and `extra_claims`.
 
 ## Supplementary content (outside the main matrix)
@@ -124,6 +126,6 @@ does not leak the time position.
 
 ## Deferred
 
-- In the duration and localization rows, bool / multi / int ask a judgement ("longer than
+- In the duration and temporal localization rows, bool / multi / int ask a judgement ("longer than
   31.3 s", "within [t1, t2]") that is not the same fact as single / seconds. Ideally every step
   could be asked the same fact in every type, as in the error row.

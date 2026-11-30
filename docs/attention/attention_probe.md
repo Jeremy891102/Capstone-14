@@ -139,13 +139,13 @@ One report per done step (951 steps, 64 recordings), the clip is the annotated s
 - The gain is a shift in bias, not discrimination: balanced accuracy is 51.5–53.5% for all three, close to chance. k = all says "done correctly" almost always, the oracle says "done wrong" almost always, and wrong steps are the majority of this set.
 - `error_types` (exact match): oracle 21.1%, k = 8 35.4%, k = all 40.5%. About 39% of steps have no error, so answering "[]" every time scores 39%; the oracle is below that.
 - Reading: giving the model exactly the right footage does not let it tell whether a step was done correctly. For this task the limit is perception of small errors, not how much input it gets, so input allocation (zoom, retrieve, agentic) has little to gain here.
-- Limits: one padding (5 s), two questions per call, no k = 8 oracle; the prompt is the full-report prompt and may push single steps toward "wrong"; says nothing about localisation questions (start time), where finding the right span is the task.
+- Limits: one padding (5 s), two questions per call, no k = 8 oracle; the prompt is the full-report prompt and may push single steps toward "wrong"; says nothing about temporal localisation questions (start time), where finding the right span is the task.
 
 ## 8. Next steps
 
 1. **Done:** k = 8 vs k = all (3.2); intervention at k = all ([attention_intervention.md](attention_intervention.md)).
 2. **Done:** answer-bias check (6).
 3. **Done:** oracle clips (7). The input is not the limit for mistake detection.
-4. Localisation questions (start time of a step), where finding the span is the task: the case where agentic input could still help.
+4. Temporal localisation questions (start time of a step), where finding the span is the task: the case where agentic input could still help.
 5. Check whether the oracle's bias toward "wrong" comes from the full-report prompt (single-step prompt).
 6. Optional: format control (questions before the video); per-head intervention.
