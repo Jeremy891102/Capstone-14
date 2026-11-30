@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/home/nyu-data/envs/vllm-cc4d/bin/vllm",
+    "serve",
+    "/home/nyu-data/models/Qwen3-VL-32B-Instruct",
+    "--served-model-name",
+    "qwen3-vl-32b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8013",
+    "--tensor-parallel-size",
+    "4",
+    "--max-model-len",
+    "262144",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--limit-mm-per-prompt",
+    "{\"image\": 0, \"video\": 4}",
+    "--media-io-kwargs",
+    "{\"video\": {\"video_backend\": \"opencv\", \"fps\": 2, \"num_frames\": -1}}",
+    "--mm-processor-kwargs",
+    "{\"max_frames\": 100000, \"size\": {\"longest_edge\": 600000000, \"shortest_edge\": 4096}}"
+  ],
+  "mode": "F",
+  "model": "32B",
+  "env": {
+    "VLLM_CACHE_ROOT": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_32B/vllm_cache",
+    "TRITON_CACHE_DIR": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_32B/triton_cache",
+    "HF_HOME": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_32B/hf_cache"
+  },
+  "input_workload_sha256": "49d00d1f6a1e1200b6c88fe4ecb5aecb9bd8ed1cec3a0956490ab368747822ae"
+}

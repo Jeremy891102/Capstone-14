@@ -1,0 +1,114 @@
+{
+  "F": {
+    "122B": {
+      "calls": 100,
+      "exact_workload_prompt_and_media_matches": 100,
+      "exact_CPU_input_token_matches": 100,
+      "format_error_calls": 0,
+      "finish_reason_stop": 100,
+      "max_output_tokens_actual": 32,
+      "min_output_tokens_actual": 24,
+      "OOM_or_traceback": false,
+      "launch": {
+        "argv": [
+          "/home/nyu-data/envs/qwen35-122b-gate/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/home/nyu-data/models/Qwen3.5-122B-A10B-GPTQ-Int4",
+          "--served-model-name",
+          "qwen35-122b-int4-gate",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8012",
+          "--tensor-parallel-size",
+          "4",
+          "--max-model-len",
+          "262144",
+          "--gpu-memory-utilization",
+          "0.60",
+          "--max-num-seqs",
+          "1",
+          "--max-num-batched-tokens",
+          "8192",
+          "--enforce-eager",
+          "--skip-mm-profiling",
+          "--trust-request-mm-kwargs",
+          "--quantization",
+          "moe_wna16",
+          "--seed",
+          "20261103",
+          "--limit-mm-per-prompt",
+          "{\"image\": 0, \"video\": 1}",
+          "--media-io-kwargs",
+          "{\"video\": {\"video_backend\": \"opencv\", \"fps\": 2, \"num_frames\": -1}}",
+          "--mm-processor-kwargs",
+          "{\"max_frames\": 100000, \"do_sample_frames\": false, \"cap_pixels_per_frame\": false, \"size\": {\"longest_edge\": 600000000, \"shortest_edge\": 4096}}"
+        ],
+        "mode": "F",
+        "model": "122B",
+        "env": {
+          "VLLM_CACHE_ROOT": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_122B/vllm_cache",
+          "TRITON_CACHE_DIR": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_122B/triton_cache",
+          "HF_HOME": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_122B/hf_cache"
+        },
+        "input_workload_sha256": "49d00d1f6a1e1200b6c88fe4ecb5aecb9bd8ed1cec3a0956490ab368747822ae"
+      }
+    },
+    "32B": {
+      "calls": 100,
+      "exact_workload_prompt_and_media_matches": 100,
+      "exact_CPU_input_token_matches": 100,
+      "format_error_calls": 0,
+      "finish_reason_stop": 100,
+      "max_output_tokens_actual": 22,
+      "min_output_tokens_actual": 18,
+      "OOM_or_traceback": false,
+      "launch": {
+        "argv": [
+          "/home/nyu-data/envs/vllm-cc4d/bin/vllm",
+          "serve",
+          "/home/nyu-data/models/Qwen3-VL-32B-Instruct",
+          "--served-model-name",
+          "qwen3-vl-32b",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8013",
+          "--tensor-parallel-size",
+          "4",
+          "--max-model-len",
+          "262144",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--limit-mm-per-prompt",
+          "{\"image\": 0, \"video\": 4}",
+          "--media-io-kwargs",
+          "{\"video\": {\"video_backend\": \"opencv\", \"fps\": 2, \"num_frames\": -1}}",
+          "--mm-processor-kwargs",
+          "{\"max_frames\": 100000, \"size\": {\"longest_edge\": 600000000, \"shortest_edge\": 4096}}"
+        ],
+        "mode": "F",
+        "model": "32B",
+        "env": {
+          "VLLM_CACHE_ROOT": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_32B/vllm_cache",
+          "TRITON_CACHE_DIR": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_32B/triton_cache",
+          "HF_HOME": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_32B/hf_cache"
+        },
+        "input_workload_sha256": "49d00d1f6a1e1200b6c88fe4ecb5aecb9bd8ed1cec3a0956490ab368747822ae"
+      }
+    }
+  },
+  "E": {
+    "calls": 37,
+    "exact_prompt_order_preserved": true,
+    "video_removed": true,
+    "bad_type_calls": 0
+  },
+  "scoring_environment": {
+    "python": "3.9.6 (default, Oct  4 2024, 08:01:31) \n[Clang 16.0.0 (clang-1600.0.26.4)]",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1"
+  }
+}

@@ -37,10 +37,11 @@ def main():
   for model in ['122B','32B']:
    assert read(p/f'F_{model}/summary.json')['status']=='completed';pred=outputs(p/f'F_{model}');rows=[]
    for x in work:
-    q=x['request'];g=x['truth'];r={'recording':g['report_id'].split('__')[0],'truth':g['target'],'pred':pred[q['call_id']].get(g['field_id']),'stratum':x['stratum'],'tags':[e['tag'].removesuffix(' Error') for e in g['evidence']['errors']]};rows.append(r)
+    q=x['request'];g=x['truth'];r={'recording':g['report_id'].split('__')[0],'truth':g['target'],'pred':pred[q['call_id']].get(g['field_id']),'stratum':x['stratum'],'tags':[e['tag'].removesuffix(' Error') for e in g['evidence']['errors']],'task_name':re.search(r'^task_name: (.*)$',q['user'],re.M).group(1)};rows.append(r)
    groups={k:[r for r in rows if r['stratum']==k] for k in ['correct','wrong_no_order','order']}
+   groups['order_only']=[r for r in rows if set(r['tags'])=={'Order'}];groups['order_plus_other']=[r for r in rows if 'Order' in r['tags'] and len(set(r['tags']))>1]
    for tag in ['Preparation','Measurement','Technique','Timing','Temperature','Order']:groups['error_'+tag]=[r for r in rows if tag in r['tags']]
-   res['models'][model]={'primary80_no_order':bootstrap([r for r in rows if r['stratum']!='order']),'all100':bootstrap(rows),'by_step_type':{k:measures(v) for k,v in groups.items() if v}}
+   res['models'][model]={'primary80_no_order':bootstrap([r for r in rows if r['stratum']!='order']),'all100':bootstrap(rows),'by_step_type':{k:measures(v) for k,v in groups.items() if v},'by_recipe':{task:measures([r for r in rows if r['task_name']==task]) for task in sorted({r['task_name'] for r in rows})}}
    (p/f'F_{model}_scored_steps.json').write_text(json.dumps(rows,indent=2))
  (p/f'{a.mode}_scoring.json').write_text(json.dumps(res,indent=2));print(json.dumps(res,indent=2))
 if __name__=='__main__':main()

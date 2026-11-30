@@ -1,0 +1,58 @@
+{
+  "model": "qwen3-vl-32b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "[VIDEO omitted from audit; exact sha256 below]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "You are shown a short video clip of one step of a recipe. The clip starts a few seconds before the step and ends a few seconds after it. Judge only what is visible in the clip.\n\ntask_name: Mug Cake\nstep: Whisk batter until no lumps remain\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs the step in a shorter or longer duration than prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than prescribed.\n\nAnswer all 2 questions below about the clip.\n\nQ1. [field_id: step12_correct]\nQuestion: Was the step \"Whisk batter until no lumps remain\" performed correctly in this clip?\n\nQ2. [field_id: step12_error_types]\nQuestion: Which of these kinds of mistakes, if any, are visible in how the step \"Whisk batter until no lumps remain\" was performed? Answer [] if the step was performed correctly.\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\n\nReturn exactly one JSON object with these keys: step12_correct, step12_error_types.\nFor a performed-correctly question, return the JSON boolean true or false.\nFor a mistake-types question, return a JSON list containing the applicable option letters A-E; return [] when none apply.\nIf the clip does not provide enough visual evidence to answer a question, return the bare JSON string \"not_visible\" for that question, never a list containing it.\nDo not include explanations or additional keys.\n"
+        }
+      ]
+    }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "response_format": {
+    "type": "json_object"
+  },
+  "source_request": {
+    "call_id": "cc4d-26_34__step12",
+    "report_id": "cc4d-26_34__step12",
+    "field_ids": [
+      "step12_correct",
+      "step12_error_types"
+    ],
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "You are shown a short video clip of one step of a recipe. The clip starts a few seconds before the step and ends a few seconds after it. Judge only what is visible in the clip.\n\ntask_name: Mug Cake\nstep: Whisk batter until no lumps remain\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs the step in a shorter or longer duration than prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than prescribed.\n\nAnswer all 2 questions below about the clip.\n\nQ1. [field_id: step12_correct]\nQuestion: Was the step \"Whisk batter until no lumps remain\" performed correctly in this clip?\n\nQ2. [field_id: step12_error_types]\nQuestion: Which of these kinds of mistakes, if any, are visible in how the step \"Whisk batter until no lumps remain\" was performed? Answer [] if the step was performed correctly.\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\n\nReturn exactly one JSON object with these keys: step12_correct, step12_error_types.\nFor a performed-correctly question, return the JSON boolean true or false.\nFor a mistake-types question, return a JSON list containing the applicable option letters A-E; return [] when none apply.\nIf the clip does not provide enough visual evidence to answer a question, return the bare JSON string \"not_visible\" for that question, never a list containing it.\nDo not include explanations or additional keys.\n",
+    "generation": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192,
+      "response_format": "json"
+    }
+  },
+  "media": {
+    "path": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_clips/cc4d-26_34__step12.mp4",
+    "frames": 105,
+    "height": 480,
+    "width": 854,
+    "sha256": "27d6a134c4beaa3a97f80d4312b731ff8758b97d8642db6755d8096dcb9bc9b8",
+    "source": "/home/nyu-data/datasets/captaincook4d/gopro_360p/26_34.mp4",
+    "time_range": {
+      "start": 358.431,
+      "end": 410.016,
+      "unit": "seconds",
+      "reference": "video_start"
+    }
+  }
+}
