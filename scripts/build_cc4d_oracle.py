@@ -1,12 +1,13 @@
-"""Oracle-clip variant of data/cc4d_k32_v1/fwd: one report per done step, the clip is that step's span.
+"""Oracle-clip variant of data/cc4d_k32_v1/fwd: one report per done step, clipped to that step.
 
     python scripts/build_cc4d_oracle.py --pad 5 --out data/cc4d_oracle_v1
 
 For each step that was done (annotated start/end >= 0) the report keeps the two step questions
-(`stepNN_correct`, `stepNN_error_types`, same text and options as in the full report) and a time_range of
-[start - pad, end + pad] seconds, so the model sees only the footage of the step it is asked about.
-Report id is `<report>__<stepNN>`; ground-truth rows are copied unchanged. Abstention questions (steps not
-done) and duration questions are left out (the span would give the duration away). Offline; never invokes a model.
+(`stepNN_correct`, `stepNN_error_types`, same text and options as in the full report) and a
+time_range of [start - pad, end + pad] seconds, so the model sees only the footage of the step it
+is asked about. Report id is `<report>__<stepNN>`; ground-truth rows are copied unchanged.
+Abstention questions (steps not done) and duration questions are left out (the span would give the
+duration away). Offline; never invokes a model.
 """
 
 import argparse
@@ -40,7 +41,8 @@ def main() -> None:
             start, end = g["evidence"]["start_time"], g["evidence"]["end_time"]
             if start < 0:
                 continue
-            fields = [x for x in r["fields"] if x["id"] in (f"{m[1]}_correct", f"{m[1]}_error_types")]
+            wanted = (f"{m[1]}_correct", f"{m[1]}_error_types")
+            fields = [x for x in r["fields"] if x["id"] in wanted]
             new = copy.deepcopy(r)
             new["id"] = f"{r['id']}__{m[1]}"
             new["fields"] = fields
@@ -53,9 +55,8 @@ def main() -> None:
             reports.append(new)
             truths += [{**gt[r["id"], x["id"]], "report_id": new["id"]} for x in fields]
     args.out.mkdir(parents=True)
-    wr = lambda name, rows: (args.out / name).write_text("".join(json.dumps(x) + "\n" for x in rows))  # noqa: E731
-    wr("reports.jsonl", reports)
-    wr("ground_truth.jsonl", truths)
+    for name, rows in (("reports.jsonl", reports), ("ground_truth.jsonl", truths)):
+        (args.out / name).write_text("".join(json.dumps(x) + "\n" for x in rows))
     man = json.loads((args.src / "manifest.json").read_text())
     man.update(
         benchmark_id="cc4d_oracle_v1",
