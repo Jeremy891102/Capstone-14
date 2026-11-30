@@ -1,0 +1,114 @@
+"""Paper Figure 1: accuracy against questions per call (k), HD-EPIC (left) and CC4D (right).
+
+Usage: python results/paper_fig_accuracy_k.py PER_FIELD_CSV
+PER_FIELD_CSV is results/hd_epic_q40_v1_four_model_baseline_20261110/per_field.csv on branch
+docs/hd-epic-four-model-baseline-20261110. Writes paper/figs/accuracy_k.pdf.
+95% intervals: bootstrap over videos (HD-EPIC) or recordings (CC4D), 10,000 draws, percentile.
+"""
+
+import csv
+import gzip
+import json
+import pathlib
+import sys
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "paper/figs/accuracy_k.pdf"
+DRAWS = 10000
+# Fixed per model across panels; validated with the dataviz palette checker (light surface).
+STYLE = {
+    "argon": ("Gemini 4 Argon", "#2a78d6", "o"),
+    "lite": ("Gemini 3.5 Flash-Lite", "#eb6834", "s"),
+    "qwen32b": ("Qwen3-VL-32B", "#1baf7a", "^"),
+    "qwen8b": ("Qwen3-VL-8B", "#eda100", "D"),
+}
+CC4D_RUNS = {
+    "argon": "cc4d_k32_v1_gemini4_argon_20261109",
+    "qwen32b": "cc4d_k32_v1_qwen3vl32b_20261110",
+}
+INK, MUTED, GRID = "#0b0b0b", "#898781", "#e6e5e1"
+
+
+def boot(unit, correct, rng):
+    """Accuracy (%) and 95% interval, resampling units (videos or recordings)."""
+    units, idx = np.unique(unit, return_inverse=True)
+    s = np.bincount(idx, correct, len(units))
+    n = np.bincount(idx, minlength=len(units))
+    d = rng.integers(0, len(units), (DRAWS, len(units)))
+    b = s[d].sum(1) / n[d].sum(1)
+    return 100 * s.sum() / n.sum(), *(100 * np.percentile(b, [2.5, 97.5]))
+
+
+def hd_epic(path, rng):
+    rows = list(csv.DictReader(open(path)))
+    cohort = {(r["report_id"], r["field_id"]) for r in rows if r["batch_size"] == "4"}
+    out = {}
+    for m in STYLE:
+        for k in ("1", "4", "8", "16", "32"):
+            sel = [r for r in rows if r["model"] == m and r["batch_size"] == k
+                   and (r["report_id"], r["field_id"]) in cohort]
+            assert len(sel) == 2336, (m, k, len(sel))
+            out[m, k] = boot(np.array([r["report_id"] for r in sel]),
+                             np.array([r["correct"] == "True" for r in sel], float), rng)
+    return out
+
+
+def cc4d(rng):
+    out = {}
+    for m, run in CC4D_RUNS.items():
+        rows = json.load(gzip.open(ROOT / "results" / run / "rows.json.gz", "rt"))
+        for k in ("8", "16", "32", "all"):
+            sel = [r for r in rows if r[1] == k and r[6] == 0]  # both orders, ordinary questions
+            out[m, k] = boot(np.array([r[2] for r in sel]), np.array([r[5] for r in sel], float), rng)
+    return out
+
+
+def panel(ax, data, models, ks, xs, title):
+    for m in models:
+        name, color, marker = STYLE[m]
+        y = np.array([data[m, k] for k in ks])
+        ax.fill_between(xs, y[:, 1], y[:, 2], color=color, alpha=0.15, linewidth=0)
+        ax.plot(xs, y[:, 0], color=color, marker=marker, markersize=5, linewidth=1.5,
+                markeredgecolor="white", markeredgewidth=0.8, label=name)
+    ax.set_xticks(xs, [k if k != "all" else "all" for k in ks])
+    ax.set_xlabel("Questions per call ($k$)", fontsize=8, color=INK)
+    ax.set_title(title, fontsize=9, color=INK, loc="left")
+    ax.grid(axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color(MUTED)
+    ax.tick_params(colors=MUTED, labelcolor=INK, labelsize=7)
+
+
+def main(path):
+    rng = np.random.default_rng(20261126)
+    hd, cc = hd_epic(path, rng), cc4d(rng)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 2.0), sharey=True,
+                               gridspec_kw={"wspace": 0.12})
+    a.set_ylim(20, 72)  # shared scale so levels compare across datasets
+    panel(a, hd, ["argon", "lite", "qwen32b", "qwen8b"], ["1", "4", "8", "16", "32"],
+          [0, 2, 3, 4, 5], "HD-EPIC")
+    panel(b, cc, ["argon", "qwen32b"], ["8", "16", "32", "all"], [0, 1, 2, 3],
+          "CC4D")
+    a.set_ylabel("Accuracy (%)", fontsize=8, color=INK)
+    fig.legend(*a.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False,
+               fontsize=7, handlelength=2.2, bbox_to_anchor=(0.5, 1.0))
+    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.205, top=0.71)
+    OUT.parent.mkdir(exist_ok=True)
+    fig.savefig(OUT)
+    fig.savefig(OUT.with_suffix(".png"), dpi=200)
+    for name, d in (("HD-EPIC", hd), ("CC4D", cc)):
+        for (m, k), (p, lo, hi) in d.items():
+            print(f"{name:8} {m:8} k={k:4} {p:5.1f} [{lo:5.1f}, {hi:5.1f}]")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

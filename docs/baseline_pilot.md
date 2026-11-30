@@ -40,12 +40,12 @@ first to check 32-answer completeness. No previous smoke result is reused, since
 the approved system prompt changed.
 
 E6 selects four common targets without reading target labels: rank the seeded
-localization order by surface cues against the fixed how/why companions, then
-take four targets and four other localization companions. Both conditions keep
+temporal localization order by surface cues against the fixed how/why companions, then
+take four targets and four other temporal localization companions. Both conditions keep
 the targets at positions 1–4. Surface flags and the complete question/option
 review are retained; this does not establish absence of semantic answer leakage.
 
-Use only shared localization targets for the Q1 size comparison, and only the
+Use only shared temporal localization targets for the Q1 size comparison, and only the
 four common targets per report for Q3. For Q2, weight eligible videos equally
 within each subtype and show question counts. Reports 014/022 have no weight
 questions, so the pilot cannot validate inference on that subtype.

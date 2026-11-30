@@ -30,7 +30,7 @@ for m, (v, n) in P.items():
 K = ("8", "16", "32", "all")
 fig, ax = plt.subplots(2, 2, figsize=(10, 7), sharey="row")
 for j, m in enumerate(P):
-    for i, (name, off) in enumerate((("skipped-step hallucination (%)", 0), ("false abstention on filmed steps (%)", 2))):
+    for i, (name, off) in enumerate((("unperformed-step hallucination (%)", 0), ("false abstention on filmed steps (%)", 2))):
         a = ax[i, j]
         for o, ls in (("fwd", "-"), ("rev", "--")):
             for vid, c, lab in ((0, "#1f77b4", "with video"), (1, "#9a9a9a", "no video")):

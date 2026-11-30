@@ -42,7 +42,7 @@ Reference answers are used only for offline evaluation. Each per-field request i
 ## Setup
 
 - Dataset: HD-EPIC-derived prepared questions, `hd_epic_smoke5_loc8_v1`.
-- Five distinct videos/participants; eight localization questions per video; 40 unique questions.
+- Five distinct videos/participants; eight temporal localization questions per video; 40 unique questions.
 - Whole-report: one eight-question request per video (5 requests).
 - Per-field: eight independent one-question requests per video (40 requests).
 - Provider: Vertex Express; model: `gemini-3.5-flash-lite`.

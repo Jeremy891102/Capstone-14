@@ -54,7 +54,7 @@ for a, t in zip(ax, ("bool", "single", "seconds")):
             if (m, t, c) in R:
                 v, (lo, hi) = R[m, t, c]
                 a.errorbar(i + (j - 1) * 0.2, v, yerr=[[v - lo], [hi - v]], fmt="o", color=COL[m], capsize=2, label=m if not lab.get(m) and not lab.update({m: 1}) else None)
-    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(cs))); a.set_xticklabels(cs); a.set_title(t); a.grid(axis="y", alpha=.3)
+    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(cs))); a.set_xticklabels([q2.NAME[c].replace(" ", "\n") for c in cs]); a.set_title(t); a.grid(axis="y", alpha=.3)
 ax[0].set_ylabel("chance-normalized accuracy\n(0 = baseline answer, 1 = all correct)"); ax[0].set_ylim(-0.6, 1.05); ax[0].legend(fontsize=7)
 plt.tight_layout(); plt.savefig(f"{OUT}/q3_content_norm.png", dpi=130); plt.close()
 
@@ -88,7 +88,7 @@ for j, m in enumerate(MODELS):
         if (m, c) in BAL:
             v, (lo, hi) = BAL[m, c]
             ax.errorbar(i + (j - 1) * 0.2, v * 100, yerr=[[(v - lo) * 100], [(hi - v) * 100]], fmt="o", color=COL[m], capsize=2, label=m if not lab.get(m) and not lab.update({m: 1}) else None)
-ax.axhline(50, color="k", ls="--", lw=1); ax.set_xticks(range(3)); ax.set_xticklabels(CONTENTS); ax.set_ylim(0, 100); ax.set_ylabel("bool balanced accuracy (%)")
+ax.axhline(50, color="k", ls="--", lw=1); ax.set_xticks(range(3)); ax.set_xticklabels([q2.NAME[c].replace(" ", "\n") for c in CONTENTS]); ax.set_ylim(0, 100); ax.set_ylabel("bool balanced accuracy (%)")
 ax.grid(axis="y", alpha=.3); ax.legend(fontsize=7)
 plt.tight_layout(); plt.savefig(f"{OUT}/q3_bool_balanced.png", dpi=130); plt.close()
 

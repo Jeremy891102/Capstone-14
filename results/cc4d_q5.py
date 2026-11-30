@@ -109,7 +109,7 @@ for j, m in enumerate(LOAD):
     for i, c in enumerate(cells):
         v, (lo, hi) = boot(e1[(e1.model == m) & (e1.cell == c)])
         ax.errorbar(i + (j - .5) * .25, v, yerr=[[v - lo], [hi - v]], fmt="o", color=COL[m], capsize=2, label=m if i == 0 else None)
-ax.set_xticks(range(len(cells))); ax.set_xticklabels(cells, rotation=45, fontsize=8); ax.set_ylim(0, 100); ax.set_ylabel("hallucination rate (%)"); ax.grid(axis="y", alpha=.3); ax.legend(fontsize=7)
+ax.set_xticks(range(len(cells))); ax.set_xticklabels([c.replace("loc ", "t-loc ") for c in cells], rotation=45, fontsize=8); ax.set_ylim(0, 100); ax.set_ylabel("hallucination rate (%)"); ax.grid(axis="y", alpha=.3); ax.legend(fontsize=7)
 plt.tight_layout(); plt.savefig(f"{OUT}/q5_by_type.png", dpi=130); plt.close()
 
 # ---------- 5.2 by question count ----------
@@ -141,8 +141,8 @@ for m in LOAD:
     print("     by type: " + "; ".join(f"{t} " + "/".join(f"{100 * g[g.k == k].fnd.mean():.0f}" for k in (1, 4, 8)) for t, g in FN[m].assign(t=FN[m].cell.str.split().str[1]).groupby("t")))
 
 fig, ax = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
-for a, (ttl, getter) in zip(ax, (("hallucination (not-done steps)", lambda m, k: main[common & (main.model == m) & (main.k == k)].hall.mean()),
-                                  ("false not-done (filmed steps)", lambda m, k: FN[m][FN[m].k == k].fnd.mean()))):
+for a, (ttl, getter) in zip(ax, (("hallucination (unperformed steps)", lambda m, k: main[common & (main.model == m) & (main.k == k)].hall.mean()),
+                                  ('false "not visible" (filmed steps)', lambda m, k: FN[m][FN[m].k == k].fnd.mean()))):
     for m in LOAD:
         a.plot(range(3), [100 * getter(m, k) for k in (1, 4, 8)], "o-", color=COL[m], label=m)
     a.set_xticks(range(3)); a.set_xticklabels(["k=1", "k=4", "k=8"]); a.set_title(ttl, fontsize=10); a.set_ylim(0, 100); a.grid(axis="y", alpha=.3)
@@ -167,7 +167,7 @@ for a, k in zip(ax, (4, 8)):
         x = h[(h.model == m) & (h.k == k)]
         v = [100 * x[x.pos == p].hall.mean() for p in range(1, k + 1)]
         a.plot(range(1, k + 1), v, "o-", color=COL[m], label=m)
-    a.set_title(f"k = {k}"); a.set_xlabel("position of the not-done step"); a.set_ylim(0, 100); a.grid(axis="y", alpha=.3)
+    a.set_title(f"k = {k}"); a.set_xlabel("position of the unperformed step"); a.set_ylim(0, 100); a.grid(axis="y", alpha=.3)
 ax[0].set_ylabel("hallucination rate (%)"); ax[0].legend(fontsize=7)
 plt.tight_layout(); plt.savefig(f"{OUT}/q5_by_position.png", dpi=130); plt.close()
 

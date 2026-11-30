@@ -141,7 +141,7 @@ for a, m in zip(ax, LOAD):
         v, (lo, hi) = boot(z.y_rev - z.y_fwd, z.rec)
         print(f"   {c:14s} {v:+5.1f} [{lo:+5.1f}, {hi:+5.1f}] (n={len(z)})")
         a.errorbar(i, v, yerr=[[v - lo], [hi - v]], fmt="o", color=COL[m], capsize=2)
-    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(cells))); a.set_xticklabels(cells, rotation=60, fontsize=7); a.set_title(m); a.grid(axis="y", alpha=.3)
+    a.axhline(0, color="k", ls="--", lw=1); a.set_xticks(range(len(cells))); a.set_xticklabels([c.replace("loc ", "t-loc ") for c in cells], rotation=60, fontsize=7); a.set_title(m); a.grid(axis="y", alpha=.3)
 ax[0].set_ylabel("reversed − forward (pt)"); ax[0].set_ylim(-30, 15)
 plt.tight_layout(); plt.savefig(f"{OUT}/q6_by_cell.png", dpi=130); plt.close()
 for m in LOAD:
