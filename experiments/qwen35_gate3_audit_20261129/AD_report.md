@@ -9,3 +9,5 @@ C. Conclusion: no JSON object mode mismatch or frame truncation detected; exact 
 D. Conclusion: vision encoder/merger and lm_head are BF16. Read checkpoint quantization_config and every safetensors header without GPU weights loading: expert qweight/qzeros/g_idx each 36864 I32 tensors, scales F16; attention/shared experts/visual excluded. Vision encoder BF16 weight164/bias163; merger weight3/bias3; lm_head weight1. Some attention stability parameters F32. Expert group also has768 BF16 weights. Exact tensor examples and config in cpu_checkpoint_audit.json.
 
 No GPU used in A-D. Next E, then F, subject to user stop conditions.
+
+Header clarification: the768 BF16 expert weights belong to the excluded MTP layer (`mtp.layers.0.mlp.experts.*`); core language-model expert projection weights are GPTQ Int4.
