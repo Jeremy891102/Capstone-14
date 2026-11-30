@@ -1,0 +1,36 @@
+2336 questions, 73 videos; duplicates: 315 questions in 64 videos
+
+Accuracy (%) by k
+model    subset     k=1    k=4    k=8   k=16   k=32
+argon    all       60.0   65.0   66.4   65.3   61.3
+argon    no_dup    60.0   65.3   66.8   65.7   61.7
+argon    dup       60.3   63.2   64.1   62.5   58.4
+lite     all       33.0   34.9   35.0   30.7   26.7
+lite     no_dup    33.5   35.1   35.2   30.9   26.7
+lite     dup       29.8   33.7   33.7   29.8   26.3
+qwen32b  all       32.9   33.5   32.6   30.0   29.6
+qwen32b  no_dup    33.1   33.5   33.0   30.0   29.4
+qwen32b  dup       31.7   33.3   29.8   29.8   30.8
+qwen8b   all       27.0   27.6   27.1   25.3   23.7
+qwen8b   no_dup    27.2   27.2   27.3   25.6   23.8
+qwen8b   dup       25.4   30.2   25.4   23.2   23.2
+
+Paired differences (pt) [95% CI], bootstrap over videos
+
+k=32 minus k=8
+  argon    all  -5.2 [ -7.4,  -3.0]   no_dup  -5.1 [ -7.5,  -2.7]   dup  -5.7 [-11.0,  -0.6]
+  lite     all  -8.3 [-11.0,  -5.7]   no_dup  -8.5 [-11.4,  -5.7]   dup  -7.3 [-14.5,  -0.3]
+  qwen32b  all  -3.0 [ -5.0,  -1.0]   no_dup  -3.6 [ -5.8,  -1.4]   dup  +1.0 [ -5.5,  +7.1]
+  qwen8b   all  -3.4 [ -5.5,  -1.2]   no_dup  -3.6 [ -5.8,  -1.4]   dup  -2.2 [ -7.9,  +3.4]
+
+k=8 minus k=1
+  argon    all  +6.4 [ +4.3,  +8.4]   no_dup  +6.8 [ +4.7,  +8.8]   dup  +3.8 [ -1.5,  +9.1]
+  lite     all  +2.0 [ +0.0,  +4.0]   no_dup  +1.7 [ -0.6,  +4.1]   dup  +3.8 [ -1.2,  +8.8]
+  qwen32b  all  -0.3 [ -2.4,  +1.6]   no_dup  -0.1 [ -2.1,  +1.9]   dup  -1.9 [ -7.9,  +4.3]
+  qwen8b   all  +0.1 [ -2.2,  +2.4]   no_dup  +0.1 [ -2.3,  +2.5]   dup  +0.0 [ -5.7,  +5.7]
+
+k=32 minus k=1
+  argon    all  +1.2 [ -1.2,  +3.5]   no_dup  +1.7 [ -0.7,  +4.1]   dup  -1.9 [ -8.3,  +4.3]
+  lite     all  -6.3 [ -9.0,  -3.7]   no_dup  -6.8 [ -9.6,  -4.0]   dup  -3.5 [-10.5,  +3.4]
+  qwen32b  all  -3.3 [ -5.4,  -1.2]   no_dup  -3.7 [ -5.9,  -1.4]   dup  -1.0 [ -7.6,  +5.7]
+  qwen8b   all  -3.3 [ -5.5,  -1.0]   no_dup  -3.5 [ -5.7,  -1.2]   dup  -2.2 [ -8.9,  +4.6]

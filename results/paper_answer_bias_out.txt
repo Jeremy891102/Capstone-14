@@ -1,0 +1,28 @@
+CC4D 'done correctly?' on performed steps: % answered yes (truth: % actually done right); accuracy on steps done right / wrong; 'what mistakes?' accuracy on steps with no / some mistake; hallucination on steps not done
+argon    video    k=8    yes  45.1 [ 41.6, 48.6] (truth 43.3)  right  66.1 wrong  71.0  none  65.3 some  32.3  halluc  84.4 [ 81.0, 87.6]
+argon    video    k=16   yes  43.9 [ 40.4, 47.5] (truth 43.3)  right  63.8 wrong  71.3  none  63.3 some  31.7  halluc  81.6 [ 78.5, 84.6]
+argon    video    k=32   yes  43.6 [ 40.3, 46.8] (truth 43.3)  right  65.0 wrong  72.5  none  63.7 some  29.7  halluc  75.0 [ 69.8, 79.6]
+argon    video    k=all  yes  44.4 [ 40.2, 48.5] (truth 43.3)  right  64.7 wrong  69.7  none  64.7 some  29.8  halluc  38.9 [ 31.7, 45.8]
+argon    no video k=8    yes  40.9 [ 38.5, 43.3] (truth 43.3)  right  44.7 wrong  56.5  none  41.9 some  13.1  halluc  93.1 [ 89.6, 96.0]
+argon    no video k=16   yes  51.3 [ 48.2, 54.2] (truth 43.3)  right  56.4 wrong  51.9  none  54.4 some  12.9  halluc  97.5 [ 95.3, 99.1]
+argon    no video k=32   yes  57.3 [ 53.9, 60.7] (truth 43.3)  right  59.7 wrong  43.7  none  59.1 some  10.5  halluc  99.2 [ 98.5, 99.8]
+argon    no video k=all  yes  52.0 [ 48.1, 56.0] (truth 43.3)  right  57.3 wrong  50.2  none  57.3 some  11.7  halluc  94.6 [ 91.9, 97.1]
+qwen32b  video    k=8    yes  67.1 [ 63.1, 71.0] (truth 43.3)  right  71.0 wrong  35.0  none  69.9 some  11.2  halluc  90.7 [ 87.4, 93.9]
+qwen32b  video    k=16   yes  81.9 [ 78.1, 85.4] (truth 43.3)  right  83.9 wrong  18.8  none  83.3 some   4.9  halluc  94.0 [ 90.8, 96.9]
+qwen32b  video    k=32   yes  87.1 [ 83.2, 90.6] (truth 43.3)  right  88.0 wrong  13.5  none  87.9 some   3.1  halluc  97.5 [ 95.5, 99.2]
+qwen32b  video    k=all  yes  93.4 [ 90.2, 96.1] (truth 43.3)  right  94.5 wrong   7.3  none  94.5 some   1.7  halluc  97.5 [ 93.1,100.0]
+qwen32b  no video k=8    yes  64.5 [ 61.4, 67.8] (truth 43.3)  right  65.9 wrong  23.5  none  66.5 some   6.3  halluc  85.8 [ 81.5, 89.9]
+qwen32b  no video k=16   yes  74.1 [ 71.3, 76.8] (truth 43.3)  right  75.8 wrong  13.5  none  76.6 some   4.3  halluc  84.3 [ 78.0, 90.0]
+qwen32b  no video k=32   yes  84.3 [ 80.0, 88.4] (truth 43.3)  right  84.6 wrong   7.3  none  84.1 some   2.9  halluc  87.7 [ 80.1, 94.1]
+qwen32b  no video k=all  yes  97.1 [ 95.4, 98.4] (truth 43.3)  right  98.1 wrong   3.7  none  98.1 some   1.5  halluc 100.0 [100.0,100.0]
+
+HD-EPIC argon    most common letter  k=1: B 20.8%   k=4: B 21.3%   k=8: B 21.3%   k=16: B 21.3%   k=32: B 20.7%
+HD-EPIC lite     most common letter  k=1: B 27.4%   k=4: B 22.9%   k=8: A 23.1%   k=16: D 22.5%   k=32: C 22.3%
+HD-EPIC qwen32b  most common letter  k=1: C 26.2%   k=4: C 24.0%   k=8: C 25.6%   k=16: C 26.4%   k=32: C 25.3%
+HD-EPIC qwen8b   most common letter  k=1: B 30.1%   k=4: B 29.5%   k=8: A 30.3%   k=16: A 32.3%   k=32: A 41.8%
+
+comparison                           diff           95% CI       p  p_holm
+CC4D argon yes-rate all-8            -0.6 [ -3.2,  +1.8]  0.6160  0.6160
+CC4D argon hallucination all-8      -45.5 [-52.6, -38.9]  0.0000  0.0000
+CC4D qwen32b yes-rate all-8         +26.3 [+23.2, +29.5]  0.0000  0.0000
+CC4D qwen32b hallucination all-8     +6.8 [ +3.6,  +9.7]  0.0000  0.0000
