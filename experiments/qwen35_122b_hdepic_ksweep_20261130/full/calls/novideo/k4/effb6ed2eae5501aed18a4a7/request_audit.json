@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-050::batch=2",
+  "report_id": "hdepic-dense-050",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_9646",
+    "loc_9581",
+    "loc_3567",
+    "loc_6615"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/754b9bcd667b097002735dc8ec3edc79a921cdd43d13210d58b716e413c1037e.mp4",
+    "sha256": "96855c8e094a2075616531890d9a881bb759b8b115bcd0bb2a08bc0636920114",
+    "frames": 1136,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P09/P09-20240621-153208.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 274.038,
+      "end_s": 841.69
+    }
+  },
+  "frozen_body_sha256": "751dc5cfb277c06cfde53ca1b1347c9a2b92a067abaee62c7c05ef661a5ba8c6",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P09)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_9646]\nQuestion: When did the action <filter out ginger> happen in this clip? (segment: 0:05:00.271 - 0:09:27.652 of this clip)\nOptions:\nA. this clip from 0:09:18.422 to 0:09:20.292\nB. this clip from 0:08:57.312 to 0:08:58.282\nC. this clip from 0:08:54.922 to 0:08:57.922\nD. this clip from 0:09:15.792 to 0:09:16.641\nE. this clip from 0:09:13.462 to 0:09:15.121\n\nQ2. [field_id: loc_9581]\nQuestion: When did the action <place tablespoon> happen in this clip? (segment: 0:05:00.271 - 0:09:27.652 of this clip)\nOptions:\nA. this clip from 0:05:36.422 to 0:05:36.902\nB. this clip from 0:07:21.001 to 0:07:21.501\nC. this clip from 0:08:46.532 to 0:08:47.562\nD. this clip from 0:07:29.731 to 0:07:31.552\nE. this clip from 0:06:06.302 to 0:06:07.391\n\nQ3. [field_id: loc_3567]\nQuestion: When did the action <seal plastic bag> happen in this clip? (segment: 0:00:00.000 - 0:02:11.944 of this clip)\nOptions:\nA. this clip from 0:00:12.507 to 0:00:15.000\nB. this clip from 0:00:00.000 to 0:00:02.874\nC. this clip from 0:00:02.762 to 0:00:03.762\nD. this clip from 0:00:17.800 to 0:00:23.053\nE. this clip from 0:00:03.596 to 0:00:08.463\n\nQ4. [field_id: loc_6615]\nQuestion: When did the action <place saucepan> happen in this clip? (segment: 0:05:00.271 - 0:09:27.652 of this clip)\nOptions:\nA. this clip from 0:06:03.371 to 0:06:04.432\nB. this clip from 0:06:04.532 to 0:06:06.312\nC. this clip from 0:07:22.881 to 0:07:29.631\nD. this clip from 0:07:09.712 to 0:07:11.652\nE. this clip from 0:05:56.322 to 0:05:57.481\n\nReturn a JSON object with exactly these keys (loc_9646, loc_9581, loc_3567, loc_6615) and one option letter as each value:\n{\n  \"loc_9646\": \"<one letter: A/B/C/D/E>\",\n  \"loc_9581\": \"<one letter: A/B/C/D/E>\",\n  \"loc_3567\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6615\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "53c09a20960b0f2cc260139d8273426a17730ad330f561c8685a67f64f4211c2"
+}

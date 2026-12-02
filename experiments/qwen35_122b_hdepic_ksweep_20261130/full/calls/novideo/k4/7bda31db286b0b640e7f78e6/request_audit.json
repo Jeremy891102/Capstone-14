@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-011::batch=4",
+  "report_id": "hdepic-dense-011",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_106",
+    "loc_5983",
+    "loc_5135",
+    "loc_1122"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/c097e0fbaae7455436af8a3485cf5bcdefedecf48111efbc161a8ad235eaaf6c.mp4",
+    "sha256": "afdf52827c81d6d0f20ac913f35a7dddca1c1ec66d0462199b9c890c68f776e0",
+    "frames": 691,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P02/P02-20240211-141313.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 1164.809,
+      "end_s": 1510.089
+    }
+  },
+  "frozen_body_sha256": "8653427a288b924c29c035bff5251feae214bdd3cfcaea8a57de66390ae1bd8d",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P02)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_106]\nQuestion: When did the action <squeeze sponge> happen in this clip? (segment: 0:02:03.730 - 0:05:45.280 of this clip)\nOptions:\nA. this clip from 0:03:49.151 to 0:03:49.921\nB. this clip from 0:02:35.881 to 0:02:36.401\nC. this clip from 0:04:08.520 to 0:04:09.101\nD. this clip from 0:03:57.540 to 0:03:57.970\nE. this clip from 0:02:15.310 to 0:02:15.990\n\nQ2. [field_id: loc_5983]\nQuestion: When did the action <move food> happen in this clip? (segment: 0:01:58.300 - 0:04:08.550 of this clip)\nOptions:\nA. this clip from 0:03:46.571 to 0:03:47.681\nB. this clip from 0:02:55.861 to 0:02:57.861\nC. this clip from 0:03:06.750 to 0:03:28.280\nD. this clip from 0:03:47.730 to 0:03:49.050\nE. this clip from 0:03:29.361 to 0:03:34.000\n\nQ3. [field_id: loc_5135]\nQuestion: When did the action <place down tupperware box> happen in this clip? (segment: 0:02:03.730 - 0:05:45.280 of this clip)\nOptions:\nA. this clip from 0:05:02.581 to 0:05:03.200\nB. this clip from 0:04:18.641 to 0:04:18.960\nC. this clip from 0:05:03.601 to 0:05:04.101\nD. this clip from 0:05:06.030 to 0:05:07.191\nE. this clip from 0:05:04.601 to 0:05:05.111\n\nQ4. [field_id: loc_1122]\nQuestion: When did the action <tap drain protector> happen in this clip? (segment: 0:02:03.730 - 0:05:45.280 of this clip)\nOptions:\nA. this clip from 0:03:56.040 to 0:03:57.750\nB. this clip from 0:03:41.530 to 0:03:42.671\nC. this clip from 0:03:57.950 to 0:03:58.450\nD. this clip from 0:03:50.020 to 0:03:50.230\nE. this clip from 0:03:36.500 to 0:03:38.500\n\nReturn a JSON object with exactly these keys (loc_106, loc_5983, loc_5135, loc_1122) and one option letter as each value:\n{\n  \"loc_106\": \"<one letter: A/B/C/D/E>\",\n  \"loc_5983\": \"<one letter: A/B/C/D/E>\",\n  \"loc_5135\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1122\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "021232c98f12529955e298501b801d771713ba7215183f2ef9d409d9a6fd289e"
+}

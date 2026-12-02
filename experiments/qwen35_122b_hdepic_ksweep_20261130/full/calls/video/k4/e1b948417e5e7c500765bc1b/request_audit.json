@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-016::batch=1",
+  "report_id": "hdepic-dense-016",
+  "condition": "video",
+  "field_ids": [
+    "loc_8553",
+    "loc_6701",
+    "loc_1670",
+    "loc_1519"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/a614bc0cea92d85a4cb79e951c9eba8afecd2dd7e14737f933985dd4fff87aa5.mp4",
+    "sha256": "b8977afe5a0ef475c4f3a4af7eb9d98420b49adaaba4d6ecd0066343107d82ff",
+    "frames": 742,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P09/P09-20240622-162302.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 30.989,
+      "end_s": 401.649
+    }
+  },
+  "frozen_body_sha256": "77a5e71548131f408714a474fed7bf7a5db2b84e9fb74afa5c7a543be0da0d25",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P09)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_8553]\nQuestion: When did the action <squeeze empty bag of sugar> happen in this clip? (segment: 0:01:23.080 - 0:06:10.660 of this clip)\nOptions:\nA. this clip from 0:03:02.281 to 0:03:03.650\nB. this clip from 0:04:42.741 to 0:04:44.470\nC. this clip from 0:04:40.520 to 0:04:41.561\nD. this clip from 0:04:42.200 to 0:04:42.640\nE. this clip from 0:03:20.080 to 0:03:21.550\n\nQ2. [field_id: loc_6701]\nQuestion: When did the action <open drawer> happen in this clip? (segment: 0:01:23.080 - 0:06:10.660 of this clip)\nOptions:\nA. this clip from 0:01:34.170 to 0:01:34.890\nB. this clip from 0:03:35.751 to 0:03:37.091\nC. this clip from 0:02:51.351 to 0:02:52.291\nD. this clip from 0:03:33.860 to 0:03:34.761\nE. this clip from 0:02:47.071 to 0:02:48.390\n\nQ3. [field_id: loc_1670]\nQuestion: When did the action <retrieve jar of sugar> happen in this clip? (segment: 0:01:23.080 - 0:06:10.660 of this clip)\nOptions:\nA. this clip from 0:02:56.471 to 0:02:56.920\nB. this clip from 0:01:35.131 to 0:01:36.640\nC. this clip from 0:03:12.420 to 0:03:15.191\nD. this clip from 0:03:28.490 to 0:03:31.150\nE. this clip from 0:04:32.761 to 0:04:33.131\n\nQ4. [field_id: loc_1519]\nQuestion: When did the action <scrub beaker> happen in this clip? (segment: 0:01:23.080 - 0:06:10.660 of this clip)\nOptions:\nA. this clip from 0:05:51.040 to 0:06:03.520\nB. this clip from 0:05:40.450 to 0:05:41.321\nC. this clip from 0:05:35.790 to 0:05:37.600\nD. this clip from 0:05:34.371 to 0:05:35.830\nE. this clip from 0:05:44.080 to 0:05:44.290\n\nReturn a JSON object with exactly these keys (loc_8553, loc_6701, loc_1670, loc_1519) and one option letter as each value:\n{\n  \"loc_8553\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6701\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1670\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1519\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "3a5b625dc83c6832c881836b377f8c4620372a96569ce8ce4c4fd0c7ca6514ac"
+}

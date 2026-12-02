@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-028::batch=5",
+  "report_id": "hdepic-dense-028",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_6789",
+    "loc_7511",
+    "loc_1306",
+    "loc_8671"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/33cdb876e135700e9506133f359102d5fc968de6f6b3be7c0bbe246d58f6875f.mp4",
+    "sha256": "e9045b9990d7572398833f3d74ce0cf710d44c78ab26229cd7d7016abeeeabd5",
+    "frames": 867,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P03/P03-20240217-131219.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 2128.23,
+      "end_s": 2561.559
+    }
+  },
+  "frozen_body_sha256": "f6ad758ec51e9475908afeae20b5fadf547c10d13093267893c7905e35d9e7db",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P03)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_6789]\nQuestion: When did the action <dry black coffee spoon> happen in this clip? (segment: 0:03:08.230 - 0:07:13.329 of this clip)\nOptions:\nA. this clip from 0:05:15.980 to 0:05:17.719\nB. this clip from 0:05:14.429 to 0:05:15.530\nC. this clip from 0:05:26.590 to 0:05:27.300\nD. this clip from 0:05:19.539 to 0:05:21.420\nE. this clip from 0:05:13.460 to 0:05:14.210\n\nQ2. [field_id: loc_7511]\nQuestion: When did the action <pick up dishwasher brush> happen in this clip? (segment: 0:03:08.230 - 0:07:13.329 of this clip)\nOptions:\nA. this clip from 0:03:39.619 to 0:03:41.770\nB. this clip from 0:03:34.259 to 0:03:35.190\nC. this clip from 0:06:51.860 to 0:06:52.530\nD. this clip from 0:07:03.929 to 0:07:04.420\nE. this clip from 0:06:58.690 to 0:06:59.420\n\nQ3. [field_id: loc_1306]\nQuestion: When did the action <tilt outer part of plastic colander> happen in this clip? (segment: 0:00:00.000 - 0:05:17.719 of this clip)\nOptions:\nA. this clip from 0:05:05.139 to 0:05:05.840\nB. this clip from 0:04:54.659 to 0:04:55.659\nC. this clip from 0:03:35.130 to 0:03:36.440\nD. this clip from 0:03:46.429 to 0:03:46.949\nE. this clip from 0:04:56.270 to 0:05:01.889\n\nQ4. [field_id: loc_8671]\nQuestion: When did the action <pick up cloth> happen in this clip? (segment: 0:00:00.000 - 0:05:17.719 of this clip)\nOptions:\nA. this clip from 0:01:49.770 to 0:01:50.699\nB. this clip from 0:02:31.159 to 0:02:31.690\nC. this clip from 0:03:00.059 to 0:03:00.719\nD. this clip from 0:02:38.639 to 0:02:39.270\nE. this clip from 0:02:13.520 to 0:02:14.809\n\nReturn a JSON object with exactly these keys (loc_6789, loc_7511, loc_1306, loc_8671) and one option letter as each value:\n{\n  \"loc_6789\": \"<one letter: A/B/C/D/E>\",\n  \"loc_7511\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1306\": \"<one letter: A/B/C/D/E>\",\n  \"loc_8671\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "3edcd3dbad80512b88cf9d49265bb1fe92884c16b58bd3f5db2eb98b6fa0ad99"
+}

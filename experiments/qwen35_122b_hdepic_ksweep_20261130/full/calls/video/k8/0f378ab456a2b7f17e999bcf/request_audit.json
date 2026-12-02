@@ -1,0 +1,71 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-018::batch=3",
+  "report_id": "hdepic-dense-018",
+  "condition": "video",
+  "field_ids": [
+    "loc_6405",
+    "loc_2893",
+    "loc_1171",
+    "loc_6258",
+    "loc_7849",
+    "loc_2551",
+    "loc_6091",
+    "loc_3453"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/f2f75ba953e3e56f82b3944978b092d43ab659516a7bff89a85165d231f936fc.mp4",
+    "sha256": "b972932cf326a25527df118018c31a82d5450073cc9e13b0fa7f46dcd57c2e99",
+    "frames": 758,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P05/P05-20240427-145526.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 2.68,
+      "end_s": 381.279
+    }
+  },
+  "frozen_body_sha256": "a033edaef496db8ee08f32a533e6066471f2c1d4593900b930ec7bf865bbe283",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P05)\n\nAnswer all 8 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_6405]\nQuestion: When did the action <place spoon> happen in this clip? (segment: 0:05:02.699 - 0:06:18.599 of this clip)\nOptions:\nA. this clip from 0:06:09.790 to 0:06:10.540\nB. this clip from 0:06:14.170 to 0:06:15.250\nC. this clip from 0:05:02.699 to 0:05:04.240\nD. this clip from 0:05:33.310 to 0:05:33.709\nE. this clip from 0:05:32.519 to 0:05:33.380\n\nQ2. [field_id: loc_2893]\nQuestion: When did the action <slide soy sauce> happen in this clip? (segment: 0:00:00.000 - 0:06:08.449 of this clip)\nOptions:\nA. this clip from 0:04:06.109 to 0:04:06.680\nB. this clip from 0:04:06.690 to 0:04:10.079\nC. this clip from 0:04:11.729 to 0:04:12.259\nD. this clip from 0:05:41.399 to 0:05:42.610\nE. this clip from 0:04:48.149 to 0:04:48.410\n\nQ3. [field_id: loc_1171]\nQuestion: When did the action <pick up lid> happen in this clip? (segment: 0:00:00.000 - 0:06:08.449 of this clip)\nOptions:\nA. this clip from 0:03:43.120 to 0:03:43.549\nB. this clip from 0:03:25.590 to 0:03:25.959\nC. this clip from 0:01:26.330 to 0:01:28.970\nD. this clip from 0:00:47.990 to 0:00:49.210\nE. this clip from 0:05:05.810 to 0:05:07.130\n\nQ4. [field_id: loc_6258]\nQuestion: When did the action <pick up spatula> happen in this clip? (segment: 0:05:02.699 - 0:06:18.599 of this clip)\nOptions:\nA. this clip from 0:05:59.810 to 0:06:00.339\nB. this clip from 0:05:57.990 to 0:05:58.909\nC. this clip from 0:05:59.269 to 0:05:59.810\nD. this clip from 0:05:48.380 to 0:05:49.250\nE. this clip from 0:05:32.019 to 0:05:32.420\n\nQ5. [field_id: loc_7849]\nQuestion: When did the action <pick up tin opener> happen in this clip? (segment: 0:00:00.000 - 0:06:08.449 of this clip)\nOptions:\nA. this clip from 0:01:38.600 to 0:01:38.910\nB. this clip from 0:01:41.660 to 0:01:42.029\nC. this clip from 0:04:48.509 to 0:04:49.160\nD. this clip from 0:00:49.310 to 0:00:49.630\nE. this clip from 0:01:38.970 to 0:01:39.759\n\nQ6. [field_id: loc_2551]\nQuestion: When did the action <pick up spoon> happen in this clip? (segment: 0:00:00.000 - 0:06:08.449 of this clip)\nOptions:\nA. this clip from 0:05:02.699 to 0:05:04.240\nB. this clip from 0:05:38.969 to 0:05:40.599\nC. this clip from 0:02:28.859 to 0:02:29.609\nD. this clip from 0:04:03.459 to 0:04:04.250\nE. this clip from 0:04:56.060 to 0:04:58.259\n\nQ7. [field_id: loc_6091]\nQuestion: When did the action <stir coconut milk> happen in this clip? (segment: 0:00:00.000 - 0:06:08.449 of this clip)\nOptions:\nA. this clip from 0:05:08.389 to 0:05:32.139\nB. this clip from 0:05:40.699 to 0:05:41.300\nC. this clip from 0:04:12.060 to 0:04:12.539\nD. this clip from 0:04:31.670 to 0:04:40.949\nE. this clip from 0:04:18.730 to 0:04:25.829\n\nQ8. [field_id: loc_3453]\nQuestion: When did the action <put down lid> happen in this clip? (segment: 0:00:00.000 - 0:06:08.449 of this clip)\nOptions:\nA. this clip from 0:05:05.810 to 0:05:07.130\nB. this clip from 0:01:53.559 to 0:01:54.449\nC. this clip from 0:01:26.330 to 0:01:28.970\nD. this clip from 0:00:47.990 to 0:00:49.210\nE. this clip from 0:01:21.580 to 0:01:22.720\n\nReturn a JSON object with exactly these keys (loc_6405, loc_2893, loc_1171, loc_6258, loc_7849, loc_2551, loc_6091, loc_3453) and one option letter as each value:\n{\n  \"loc_6405\": \"<one letter: A/B/C/D/E>\",\n  \"loc_2893\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1171\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6258\": \"<one letter: A/B/C/D/E>\",\n  \"loc_7849\": \"<one letter: A/B/C/D/E>\",\n  \"loc_2551\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6091\": \"<one letter: A/B/C/D/E>\",\n  \"loc_3453\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "0d4908628cc0120b822ed9c6b01fc3cf3d0f02f80ff932f79c01e7e51a70d663"
+}

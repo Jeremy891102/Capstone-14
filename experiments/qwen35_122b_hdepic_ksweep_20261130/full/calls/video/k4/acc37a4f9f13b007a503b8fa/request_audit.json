@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-019::batch=8",
+  "report_id": "hdepic-dense-019",
+  "condition": "video",
+  "field_ids": [
+    "loc_5328",
+    "loc_4336",
+    "loc_8874",
+    "loc_3341"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/6436451c925cda37be710a2cf1ae6ac06440ef9c4886e2974d85d8994833f444.mp4",
+    "sha256": "e57e8b80a82d64c0c617fcaf19694595d325d2cdfbf01e4ef3694c0f3961c4d1",
+    "frames": 775,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P03/P03-20240218-190556.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 2842.82,
+      "end_s": 3230.159
+    }
+  },
+  "frozen_body_sha256": "f85b9f64c0aa27c1617675898c5877f35a4b5d954924bf31d37f1d4d0aa00be5",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P03)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_5328]\nQuestion: When did the action <pick up dishwasher brush> happen in this clip? (segment: 0:00:00.000 - 0:03:56.580 of this clip)\nOptions:\nA. this clip from 0:03:29.500 to 0:03:29.830\nB. this clip from 0:03:33.180 to 0:03:34.149\nC. this clip from 0:00:08.110 to 0:00:09.001\nD. this clip from 0:02:29.180 to 0:02:29.480\nE. this clip from 0:03:04.180 to 0:03:08.430\n\nQ2. [field_id: loc_4336]\nQuestion: When did the action <scrub small bowl> happen in this clip? (segment: 0:00:00.000 - 0:03:56.580 of this clip)\nOptions:\nA. this clip from 0:02:47.589 to 0:02:51.430\nB. this clip from 0:01:38.960 to 0:01:40.549\nC. this clip from 0:02:57.330 to 0:02:59.089\nD. this clip from 0:02:53.410 to 0:02:55.660\nE. this clip from 0:02:59.440 to 0:03:00.779\n\nQ3. [field_id: loc_8874]\nQuestion: When did the action <put plate> happen in this clip? (segment: 0:03:52.620 - 0:06:27.339 of this clip)\nOptions:\nA. this clip from 0:05:24.230 to 0:05:24.569\nB. this clip from 0:05:45.230 to 0:05:45.779\nC. this clip from 0:05:11.270 to 0:05:11.870\nD. this clip from 0:05:14.060 to 0:05:15.549\nE. this clip from 0:05:08.210 to 0:05:09.390\n\nQ4. [field_id: loc_3341]\nQuestion: When did the action <rinse coffee jug> happen in this clip? (segment: 0:03:55.830 - 0:06:21.469 of this clip)\nOptions:\nA. this clip from 0:05:35.859 to 0:05:36.779\nB. this clip from 0:05:36.830 to 0:05:38.580\nC. this clip from 0:05:43.940 to 0:05:44.480\nD. this clip from 0:05:33.730 to 0:05:34.379\nE. this clip from 0:05:42.149 to 0:05:42.830\n\nReturn a JSON object with exactly these keys (loc_5328, loc_4336, loc_8874, loc_3341) and one option letter as each value:\n{\n  \"loc_5328\": \"<one letter: A/B/C/D/E>\",\n  \"loc_4336\": \"<one letter: A/B/C/D/E>\",\n  \"loc_8874\": \"<one letter: A/B/C/D/E>\",\n  \"loc_3341\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "bae802e5cf726e1c24df081c5f9c4b55bd68bd36229336fe5aaaeb9583a740d1"
+}

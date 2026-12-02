@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-004::batch=7",
+  "report_id": "hdepic-dense-004",
+  "condition": "video",
+  "field_ids": [
+    "loc_2752",
+    "loc_1456",
+    "loc_1538",
+    "loc_2037"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/572f66d1aa177aace3464fb721fe9c93c1a8af7bdb96c3a070285f4994f9b102.mp4",
+    "sha256": "540c11f490b8965b48a47142e8dddc31b3cbd52070697be91eee2c29f4364f28",
+    "frames": 576,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P09/P09-20240622-150155.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 607.59,
+      "end_s": 895.235
+    }
+  },
+  "frozen_body_sha256": "446a62c310331416380648bddecc44b3bd0a1c61d767919a87658e201f4ea07f",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P09)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_2752]\nQuestion: When did the action <split bit of ginger> happen in this clip? (segment: 0:00:00.000 - 0:02:39.179 of this clip)\nOptions:\nA. this clip from 0:01:41.500 to 0:01:42.189\nB. this clip from 0:01:25.520 to 0:01:27.860\nC. this clip from 0:01:30.160 to 0:01:33.890\nD. this clip from 0:01:45.069 to 0:01:45.439\nE. this clip from 0:01:23.579 to 0:01:24.939\n\nQ2. [field_id: loc_1456]\nQuestion: When did the action <flip potato> happen in this clip? (segment: 0:00:58.860 - 0:04:47.645 of this clip)\nOptions:\nA. this clip from 0:04:24.620 to 0:04:26.459\nB. this clip from 0:03:41.211 to 0:03:45.487\nC. this clip from 0:04:21.309 to 0:04:23.480\nD. this clip from 0:03:37.503 to 0:03:38.503\nE. this clip from 0:03:58.100 to 0:04:04.189\n\nQ3. [field_id: loc_1538]\nQuestion: When did the action <pick up ginger bits> happen in this clip? (segment: 0:00:58.860 - 0:04:47.645 of this clip)\nOptions:\nA. this clip from 0:01:10.110 to 0:01:10.429\nB. this clip from 0:01:13.699 to 0:01:14.719\nC. this clip from 0:03:03.000 to 0:03:04.770\nD. this clip from 0:02:47.419 to 0:02:48.010\nE. this clip from 0:02:23.120 to 0:02:23.789\n\nQ4. [field_id: loc_2037]\nQuestion: When did the action <pick bit of ginger> happen in this clip? (segment: 0:00:58.860 - 0:04:47.645 of this clip)\nOptions:\nA. this clip from 0:01:45.069 to 0:01:45.439\nB. this clip from 0:01:46.990 to 0:01:49.329\nC. this clip from 0:01:35.689 to 0:01:38.130\nD. this clip from 0:01:25.520 to 0:01:27.860\nE. this clip from 0:01:41.500 to 0:01:42.189\n\nReturn a JSON object with exactly these keys (loc_2752, loc_1456, loc_1538, loc_2037) and one option letter as each value:\n{\n  \"loc_2752\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1456\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1538\": \"<one letter: A/B/C/D/E>\",\n  \"loc_2037\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "fff449136ebe1400f090d8803751e1dc139fe6f183e6c841b3574a9ab69eb57f"
+}

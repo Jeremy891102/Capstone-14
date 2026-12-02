@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-069::batch=1",
+  "report_id": "hdepic-dense-069",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_1709",
+    "loc_3652",
+    "loc_9854",
+    "loc_4236"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/b0d26e5c7ab870938e7f9ac82efb885ef45642ecc1715f65d90559270747f635.mp4",
+    "sha256": "3c1dbb3128a6a1d7ed5d7200db82cd3e0bab796c7058dafbc01e4e72e2604b7b",
+    "frames": 1541,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P07/P07-20240531-201703.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 565.0,
+      "end_s": 1335.5
+    }
+  },
+  "frozen_body_sha256": "5f841f21e3dc8bafe6ca2dc3194f0cc07da4d4665c50fc77d2dbe91196f2c382",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P07)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_1709]\nQuestion: When did the action <shake spoon> happen in this clip? (segment: 0:00:33.950 - 0:07:06.480 of this clip)\nOptions:\nA. this clip from 0:02:15.629 to 0:02:16.769\nB. this clip from 0:01:03.970 to 0:01:05.519\nC. this clip from 0:01:21.409 to 0:01:22.000\nD. this clip from 0:02:21.240 to 0:02:21.799\nE. this clip from 0:02:03.460 to 0:02:05.399\n\nQ2. [field_id: loc_3652]\nQuestion: When did the action <pick up lettuce leaves> happen in this clip? (segment: 0:03:24.809 - 0:12:50.500 of this clip)\nOptions:\nA. this clip from 0:06:32.559 to 0:06:37.820\nB. this clip from 0:06:28.850 to 0:06:29.759\nC. this clip from 0:07:38.860 to 0:07:44.779\nD. this clip from 0:07:06.360 to 0:07:11.690\nE. this clip from 0:06:37.500 to 0:06:39.919\n\nQ3. [field_id: loc_9854]\nQuestion: When did the action <place bowl> happen in this clip? (segment: 0:03:24.809 - 0:12:50.500 of this clip)\nOptions:\nA. this clip from 0:10:10.579 to 0:10:11.119\nB. this clip from 0:05:37.350 to 0:05:38.509\nC. this clip from 0:11:14.630 to 0:11:15.750\nD. this clip from 0:10:07.680 to 0:10:09.609\nE. this clip from 0:10:34.690 to 0:10:38.099\n\nQ4. [field_id: loc_4236]\nQuestion: When did the action <squeeze lettuce leaves> happen in this clip? (segment: 0:00:33.950 - 0:07:06.480 of this clip)\nOptions:\nA. this clip from 0:00:33.950 to 0:00:34.929\nB. this clip from 0:06:32.559 to 0:06:37.820\nC. this clip from 0:06:28.850 to 0:06:29.759\nD. this clip from 0:05:59.389 to 0:06:01.159\nE. this clip from 0:06:22.539 to 0:06:26.470\n\nReturn a JSON object with exactly these keys (loc_1709, loc_3652, loc_9854, loc_4236) and one option letter as each value:\n{\n  \"loc_1709\": \"<one letter: A/B/C/D/E>\",\n  \"loc_3652\": \"<one letter: A/B/C/D/E>\",\n  \"loc_9854\": \"<one letter: A/B/C/D/E>\",\n  \"loc_4236\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "408edc6e1c5fea74c835a24c68fcf80133082641ad589d308d4c10dc3a4b6807"
+}

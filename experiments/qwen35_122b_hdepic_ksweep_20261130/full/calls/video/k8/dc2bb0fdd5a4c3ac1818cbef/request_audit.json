@@ -1,0 +1,71 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-036::batch=2",
+  "report_id": "hdepic-dense-036",
+  "condition": "video",
+  "field_ids": [
+    "loc_3411",
+    "loc_8108",
+    "loc_4185",
+    "loc_1363",
+    "loc_245",
+    "loc_2124",
+    "loc_6574",
+    "loc_1401"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/d7fc81041867123167f1e5abfc95f07c994dd1daf96e4de84741ebf833234cce.mp4",
+    "sha256": "d8582c97f3a78bd8a62ec0c226dd869bbc1f4d19dd8c1ce8d1e54de4ca0d7d1c",
+    "frames": 991,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P02/P02-20240209-194141.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 46.869,
+      "end_s": 542.34
+    }
+  },
+  "frozen_body_sha256": "801d805e1072250a11b536eb01b79ff3104e42167fd78fa730817a00bde0b5bb",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P02)\n\nAnswer all 8 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_3411]\nQuestion: When did the action <place plate> happen in this clip? (segment: 0:00:00.000 - 0:05:14.970 of this clip)\nOptions:\nA. this clip from 0:02:52.401 to 0:02:55.591\nB. this clip from 0:03:03.230 to 0:03:04.260\nC. this clip from 0:02:55.640 to 0:02:59.711\nD. this clip from 0:03:10.711 to 0:03:11.591\nE. this clip from 0:03:19.961 to 0:03:27.961\n\nQ2. [field_id: loc_8108]\nQuestion: When did the action <place bowl> happen in this clip? (segment: 0:00:30.570 - 0:01:27.580 of this clip)\nOptions:\nA. this clip from 0:01:14.100 to 0:01:15.010\nB. this clip from 0:00:34.210 to 0:00:34.730\nC. this clip from 0:00:35.320 to 0:00:36.540\nD. this clip from 0:01:21.830 to 0:01:22.070\nE. this clip from 0:00:53.260 to 0:00:53.531\n\nQ3. [field_id: loc_4185]\nQuestion: When did the action <wash knife> happen in this clip? (segment: 0:01:28.230 - 0:08:15.471 of this clip)\nOptions:\nA. this clip from 0:05:32.090 to 0:05:33.881\nB. this clip from 0:05:43.780 to 0:05:45.080\nC. this clip from 0:05:48.301 to 0:05:49.840\nD. this clip from 0:07:38.671 to 0:07:43.061\nE. this clip from 0:05:37.611 to 0:05:39.491\n\nQ4. [field_id: loc_1363]\nQuestion: When did the action <shake sponge> happen in this clip? (segment: 0:01:28.230 - 0:08:15.471 of this clip)\nOptions:\nA. this clip from 0:05:15.070 to 0:05:16.900\nB. this clip from 0:07:09.551 to 0:07:10.801\nC. this clip from 0:05:25.510 to 0:05:26.551\nD. this clip from 0:04:12.191 to 0:04:13.111\nE. this clip from 0:03:33.051 to 0:03:33.400\n\nQ5. [field_id: loc_245]\nQuestion: When did the action <clean frying pan> happen in this clip? (segment: 0:00:00.000 - 0:05:14.970 of this clip)\nOptions:\nA. this clip from 0:03:51.741 to 0:03:53.510\nB. this clip from 0:04:06.150 to 0:04:08.660\nC. this clip from 0:03:53.611 to 0:03:55.051\nD. this clip from 0:04:36.700 to 0:04:37.741\nE. this clip from 0:04:15.051 to 0:04:20.191\n\nQ6. [field_id: loc_2124]\nQuestion: When did the action <place sponge> happen in this clip? (segment: 0:01:28.230 - 0:08:15.471 of this clip)\nOptions:\nA. this clip from 0:04:20.191 to 0:04:20.791\nB. this clip from 0:06:36.010 to 0:06:37.441\nC. this clip from 0:03:33.051 to 0:03:33.400\nD. this clip from 0:05:15.070 to 0:05:16.900\nE. this clip from 0:07:08.491 to 0:07:09.450\n\nQ7. [field_id: loc_6574]\nQuestion: When did the action <submerge chopping board> happen in this clip? (segment: 0:00:00.000 - 0:05:14.970 of this clip)\nOptions:\nA. this clip from 0:03:49.171 to 0:03:51.640\nB. this clip from 0:02:22.131 to 0:02:35.100\nC. this clip from 0:04:20.890 to 0:04:21.941\nD. this clip from 0:03:33.501 to 0:03:35.481\nE. this clip from 0:04:46.871 to 0:04:53.280\n\nQ8. [field_id: loc_1401]\nQuestion: When did the action <pick up frying pan> happen in this clip? (segment: 0:00:00.000 - 0:05:14.970 of this clip)\nOptions:\nA. this clip from 0:04:06.150 to 0:04:08.660\nB. this clip from 0:04:25.140 to 0:04:26.361\nC. this clip from 0:04:36.700 to 0:04:37.741\nD. this clip from 0:01:14.100 to 0:01:15.010\nE. this clip from 0:03:51.741 to 0:03:53.510\n\nReturn a JSON object with exactly these keys (loc_3411, loc_8108, loc_4185, loc_1363, loc_245, loc_2124, loc_6574, loc_1401) and one option letter as each value:\n{\n  \"loc_3411\": \"<one letter: A/B/C/D/E>\",\n  \"loc_8108\": \"<one letter: A/B/C/D/E>\",\n  \"loc_4185\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1363\": \"<one letter: A/B/C/D/E>\",\n  \"loc_245\": \"<one letter: A/B/C/D/E>\",\n  \"loc_2124\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6574\": \"<one letter: A/B/C/D/E>\",\n  \"loc_1401\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "98f6b99e87420af00800b6c875913291098d11435f870623592b3d93ba9c66a5"
+}

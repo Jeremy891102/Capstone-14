@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-075::batch=7",
+  "report_id": "hdepic-dense-075",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_6630",
+    "loc_2300",
+    "loc_5591",
+    "loc_7054"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/01df3acfbfda9f5a2f4f3168c3226f9a08efd86d870c4095577f79307b65accc.mp4",
+    "sha256": "238b74a6d2649fe235af9378c1b9c189757ef31a17501364540779e9571253d8",
+    "frames": 1748,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P07/P07-20240529-194518.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 664.45,
+      "end_s": 1538.349
+    }
+  },
+  "frozen_body_sha256": "487f4f254e400c29be22f51d7ad42f315cfec0c62e27715866f1408b7127ebdf",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P07)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_6630]\nQuestion: When did the action <place can opener> happen in this clip? (segment: 0:00:00.000 - 0:10:21.680 of this clip)\nOptions:\nA. this clip from 0:05:40.390 to 0:05:41.790\nB. this clip from 0:05:36.839 to 0:05:39.880\nC. this clip from 0:05:46.120 to 0:05:47.640\nD. this clip from 0:05:41.890 to 0:05:43.870\nE. this clip from 0:05:49.780 to 0:05:50.800\n\nQ2. [field_id: loc_2300]\nQuestion: When did the action <move colander> happen in this clip? (segment: 0:00:00.000 - 0:10:21.680 of this clip)\nOptions:\nA. this clip from 0:04:46.959 to 0:04:49.429\nB. this clip from 0:04:54.240 to 0:04:56.030\nC. this clip from 0:04:34.800 to 0:04:36.179\nD. this clip from 0:04:55.829 to 0:04:58.240\nE. this clip from 0:04:44.300 to 0:04:46.859\n\nQ3. [field_id: loc_5591]\nQuestion: When did the action <put wooden spatula> happen in this clip? (segment: 0:05:27.030 - 0:14:33.899 of this clip)\nOptions:\nA. this clip from 0:08:28.750 to 0:08:29.700\nB. this clip from 0:13:32.669 to 0:13:33.530\nC. this clip from 0:10:39.250 to 0:10:41.050\nD. this clip from 0:10:06.069 to 0:10:07.319\nE. this clip from 0:13:40.290 to 0:13:41.129\n\nQ4. [field_id: loc_7054]\nQuestion: When did the action <submerge both hands> happen in this clip? (segment: 0:00:00.000 - 0:10:21.680 of this clip)\nOptions:\nA. this clip from 0:05:46.120 to 0:05:47.640\nB. this clip from 0:07:33.819 to 0:07:35.050\nC. this clip from 0:07:08.669 to 0:07:11.139\nD. this clip from 0:06:15.540 to 0:06:17.349\nE. this clip from 0:05:59.649 to 0:06:01.809\n\nReturn a JSON object with exactly these keys (loc_6630, loc_2300, loc_5591, loc_7054) and one option letter as each value:\n{\n  \"loc_6630\": \"<one letter: A/B/C/D/E>\",\n  \"loc_2300\": \"<one letter: A/B/C/D/E>\",\n  \"loc_5591\": \"<one letter: A/B/C/D/E>\",\n  \"loc_7054\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "63d7c9b773d3394adb31b0645f92bd4f255fca41cffaf9e438b34c03dc048918"
+}

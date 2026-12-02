@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-040::batch=1",
+  "report_id": "hdepic-dense-040",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_685",
+    "loc_6644",
+    "loc_3137",
+    "loc_4421"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/5aa58a6515beec4fda600603b274a7e79061e30a1a2b6c6adeacb95f45366f27.mp4",
+    "sha256": "bbf6f5a0e6428a7ce1b7775f50797971c17317886971f079dfa1bf57764c38f1",
+    "frames": 1036,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P04/P04-20240415-181212.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 21.03,
+      "end_s": 539.0
+    }
+  },
+  "frozen_body_sha256": "54ef03159ff42daafa40855c5d3a19153ec09848dd6853dd1a85833f44f697b6",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P04)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_685]\nQuestion: When did the action <pick up pestle> happen in this clip? (segment: 0:00:00.000 - 0:06:16.359 of this clip)\nOptions:\nA. this clip from 0:00:24.040 to 0:00:24.890\nB. this clip from 0:02:21.560 to 0:02:23.120\nC. this clip from 0:00:44.950 to 0:00:46.549\nD. this clip from 0:03:18.650 to 0:03:19.400\nE. this clip from 0:00:42.540 to 0:00:42.930\n\nQ2. [field_id: loc_6644]\nQuestion: When did the action <pick up mortar> happen in this clip? (segment: 0:00:00.000 - 0:06:16.359 of this clip)\nOptions:\nA. this clip from 0:04:13.119 to 0:04:15.380\nB. this clip from 0:00:30.939 to 0:00:33.930\nC. this clip from 0:00:24.990 to 0:00:25.810\nD. this clip from 0:00:33.339 to 0:00:35.519\nE. this clip from 0:01:19.650 to 0:01:21.480\n\nQ3. [field_id: loc_3137]\nQuestion: When did the action <pull out measuring jug> happen in this clip? (segment: 0:04:11.499 - 0:08:29.989 of this clip)\nOptions:\nA. this clip from 0:06:37.770 to 0:06:40.380\nB. this clip from 0:05:20.820 to 0:05:22.679\nC. this clip from 0:05:39.820 to 0:05:41.289\nD. this clip from 0:06:13.270 to 0:06:16.359\nE. this clip from 0:05:26.320 to 0:05:28.409\n\nQ4. [field_id: loc_4421]\nQuestion: When did the action <grab bag of basmati rice> happen in this clip? (segment: 0:00:00.000 - 0:06:16.359 of this clip)\nOptions:\nA. this clip from 0:04:32.299 to 0:04:33.820\nB. this clip from 0:04:35.440 to 0:04:37.010\nC. this clip from 0:04:37.229 to 0:04:41.970\nD. this clip from 0:01:55.909 to 0:01:57.549\nE. this clip from 0:04:30.049 to 0:04:31.169\n\nReturn a JSON object with exactly these keys (loc_685, loc_6644, loc_3137, loc_4421) and one option letter as each value:\n{\n  \"loc_685\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6644\": \"<one letter: A/B/C/D/E>\",\n  \"loc_3137\": \"<one letter: A/B/C/D/E>\",\n  \"loc_4421\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "6fb2764bf042321c967785e45def6edc3d84d7663f7f085c4d2ff2de4359c7c6"
+}

@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-061::batch=6",
+  "report_id": "hdepic-dense-061",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_9455",
+    "loc_6948",
+    "loc_7524",
+    "loc_9353"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/9df3e6aebd7cfa3f23e24908658b86c4f2c34a84ae9171f0dee3c3d64d376fa5.mp4",
+    "sha256": "d81558bd2e1da8c8ab211d35b242bec5d52287b695559dde366011054884e38c",
+    "frames": 1345,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P03/P03-20240217-091657.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 270.879,
+      "end_s": 943.023
+    }
+  },
+  "frozen_body_sha256": "771896fd128effe83204b97f3b94d5293546a7b376c6f68f3b28bd46467cf692",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P03)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_9455]\nQuestion: When did the action <pick up knife> happen in this clip? (segment: 0:04:29.471 - 0:11:12.144 of this clip)\nOptions:\nA. this clip from 0:04:59.321 to 0:04:59.711\nB. this clip from 0:05:00.020 to 0:05:00.750\nC. this clip from 0:05:06.250 to 0:05:07.530\nD. this clip from 0:05:00.760 to 0:05:02.410\nE. this clip from 0:07:21.571 to 0:07:24.561\n\nQ2. [field_id: loc_6948]\nQuestion: When did the action <pick up kettle> happen in this clip? (segment: 0:01:07.051 - 0:08:17.640 of this clip)\nOptions:\nA. this clip from 0:07:55.871 to 0:07:57.500\nB. this clip from 0:05:42.160 to 0:05:44.071\nC. this clip from 0:05:31.750 to 0:05:34.750\nD. this clip from 0:08:05.121 to 0:08:11.640\nE. this clip from 0:07:41.351 to 0:07:43.221\n\nQ3. [field_id: loc_7524]\nQuestion: When did the action <pick up plate> happen in this clip? (segment: 0:00:00.000 - 0:04:06.311 of this clip)\nOptions:\nA. this clip from 0:02:19.630 to 0:02:21.270\nB. this clip from 0:01:12.121 to 0:01:12.621\nC. this clip from 0:01:59.380 to 0:02:01.070\nD. this clip from 0:02:06.460 to 0:02:08.020\nE. this clip from 0:00:05.060 to 0:00:05.940\n\nQ4. [field_id: loc_9353]\nQuestion: When did the action <place down kettle> happen in this clip? (segment: 0:04:29.471 - 0:11:12.144 of this clip)\nOptions:\nA. this clip from 0:07:02.591 to 0:07:15.091\nB. this clip from 0:06:31.510 to 0:06:36.750\nC. this clip from 0:10:53.101 to 0:10:53.670\nD. this clip from 0:07:41.351 to 0:07:43.221\nE. this clip from 0:10:54.811 to 0:10:55.451\n\nReturn a JSON object with exactly these keys (loc_9455, loc_6948, loc_7524, loc_9353) and one option letter as each value:\n{\n  \"loc_9455\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6948\": \"<one letter: A/B/C/D/E>\",\n  \"loc_7524\": \"<one letter: A/B/C/D/E>\",\n  \"loc_9353\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "2d67f820a655b089bfc64e36c9cc47adb0954f6f85f608cb499c15f21fa86b6c"
+}

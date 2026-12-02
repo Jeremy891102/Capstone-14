@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-071::batch=8",
+  "report_id": "hdepic-dense-071",
+  "condition": "video",
+  "field_ids": [
+    "loc_7384",
+    "loc_4857",
+    "loc_7006",
+    "loc_6116"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/03f0083b97449463bf90ebd3ada6824bbff118418c7fb9e37c4f6b64583f83be.mp4",
+    "sha256": "cb98bacaf4bab16caa61d08a8290585ce8ddb8d118148bb2589bed27dd267a1d",
+    "frames": 1608,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P04/P04-20240414-170520.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 5.209,
+      "end_s": 808.73
+    }
+  },
+  "frozen_body_sha256": "621332b370d0b88c7e84098d4ddc3d6cf66bf763b8cd260786c7213a88e6bf16",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P04)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_7384]\nQuestion: When did the action <let go of spatula> happen in this clip? (segment: 0:01:44.221 - 0:13:23.521 of this clip)\nOptions:\nA. this clip from 0:06:49.240 to 0:06:50.130\nB. this clip from 0:12:05.690 to 0:12:07.631\nC. this clip from 0:13:14.700 to 0:13:15.901\nD. this clip from 0:12:11.141 to 0:12:12.200\nE. this clip from 0:11:36.861 to 0:11:39.190\n\nQ2. [field_id: loc_4857]\nQuestion: When did the action <pick up plate> happen in this clip? (segment: 0:00:00.000 - 0:03:37.240 of this clip)\nOptions:\nA. this clip from 0:00:00.000 to 0:00:02.340\nB. this clip from 0:00:28.970 to 0:00:29.870\nC. this clip from 0:00:29.970 to 0:00:30.980\nD. this clip from 0:01:02.530 to 0:01:05.431\nE. this clip from 0:01:50.030 to 0:01:51.931\n\nQ3. [field_id: loc_7006]\nQuestion: When did the action <close pen> happen in this clip? (segment: 0:01:44.221 - 0:13:23.521 of this clip)\nOptions:\nA. this clip from 0:07:34.201 to 0:07:35.810\nB. this clip from 0:03:57.430 to 0:03:58.371\nC. this clip from 0:03:24.161 to 0:03:25.580\nD. this clip from 0:06:35.911 to 0:06:36.711\nE. this clip from 0:06:20.471 to 0:06:21.461\n\nQ4. [field_id: loc_6116]\nQuestion: When did the action <pick up lid of pressure cooker> happen in this clip? (segment: 0:00:00.000 - 0:03:37.240 of this clip)\nOptions:\nA. this clip from 0:01:45.480 to 0:01:46.340\nB. this clip from 0:02:50.351 to 0:02:52.520\nC. this clip from 0:01:12.140 to 0:01:14.580\nD. this clip from 0:00:45.291 to 0:00:46.520\nE. this clip from 0:01:11.110 to 0:01:12.241\n\nReturn a JSON object with exactly these keys (loc_7384, loc_4857, loc_7006, loc_6116) and one option letter as each value:\n{\n  \"loc_7384\": \"<one letter: A/B/C/D/E>\",\n  \"loc_4857\": \"<one letter: A/B/C/D/E>\",\n  \"loc_7006\": \"<one letter: A/B/C/D/E>\",\n  \"loc_6116\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "2be67450f6162fd4fd2013c433be0d967ad4d81227561f9fddd1b080b869d200"
+}

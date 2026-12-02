@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-011::batch=6",
+  "report_id": "hdepic-dense-011",
+  "condition": "video",
+  "field_ids": [
+    "loc_1576",
+    "loc_624",
+    "loc_8361",
+    "loc_2233"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/c097e0fbaae7455436af8a3485cf5bcdefedecf48111efbc161a8ad235eaaf6c.mp4",
+    "sha256": "afdf52827c81d6d0f20ac913f35a7dddca1c1ec66d0462199b9c890c68f776e0",
+    "frames": 691,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P02/P02-20240211-141313.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 1164.809,
+      "end_s": 1510.089
+    }
+  },
+  "frozen_body_sha256": "7863401450013c6756cfd226db34de74638080526d5f371be94668d77c0091b9",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P02)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_1576]\nQuestion: When did the action <pick up sponge> happen in this clip? (segment: 0:02:03.730 - 0:05:45.280 of this clip)\nOptions:\nA. this clip from 0:02:35.881 to 0:02:36.401\nB. this clip from 0:03:50.331 to 0:03:50.571\nC. this clip from 0:03:59.730 to 0:04:00.321\nD. this clip from 0:02:38.950 to 0:02:39.950\nE. this clip from 0:02:15.310 to 0:02:15.990\n\nQ2. [field_id: loc_624]\nQuestion: When did the action <pick up baking tray> happen in this clip? (segment: 0:00:43.341 - 0:03:04.710 of this clip)\nOptions:\nA. this clip from 0:00:52.520 to 0:00:53.270\nB. this clip from 0:01:30.601 to 0:01:34.460\nC. this clip from 0:01:51.960 to 0:01:53.810\nD. this clip from 0:01:14.161 to 0:01:19.171\nE. this clip from 0:01:34.560 to 0:01:35.560\n\nQ3. [field_id: loc_8361]\nQuestion: When did the action <pick up cardboard insert> happen in this clip? (segment: 0:02:03.730 - 0:05:45.280 of this clip)\nOptions:\nA. this clip from 0:05:07.691 to 0:05:09.020\nB. this clip from 0:04:20.020 to 0:04:20.601\nC. this clip from 0:03:51.980 to 0:03:52.381\nD. this clip from 0:04:31.780 to 0:04:40.260\nE. this clip from 0:04:21.141 to 0:04:21.651\n\nQ4. [field_id: loc_2233]\nQuestion: When did the action <place down drain protector> happen in this clip? (segment: 0:02:03.730 - 0:05:45.280 of this clip)\nOptions:\nA. this clip from 0:03:36.500 to 0:03:38.500\nB. this clip from 0:03:50.020 to 0:03:50.230\nC. this clip from 0:03:41.060 to 0:03:41.770\nD. this clip from 0:03:57.950 to 0:03:58.450\nE. this clip from 0:03:41.530 to 0:03:42.671\n\nReturn a JSON object with exactly these keys (loc_1576, loc_624, loc_8361, loc_2233) and one option letter as each value:\n{\n  \"loc_1576\": \"<one letter: A/B/C/D/E>\",\n  \"loc_624\": \"<one letter: A/B/C/D/E>\",\n  \"loc_8361\": \"<one letter: A/B/C/D/E>\",\n  \"loc_2233\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "4405876f7d3225c5d5be46e2158556dcf54fce9853f52c981a28740306aed940"
+}

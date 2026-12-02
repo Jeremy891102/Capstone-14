@@ -1,0 +1,64 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-053::field=loc_4442",
+  "report_id": "hdepic-dense-053",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_4442"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/a444fb2d47d9587211ebe06b780565cc54b147b24e4ba10810bd2843c57db93e.mp4",
+    "sha256": "86bb6bc64f7574d9c40ee43656b5cb35b253ca05530e37f41fe70f3877766597",
+    "frames": 1167,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P03/P03-20240218-202148.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 261.279,
+      "end_s": 844.769
+    }
+  },
+  "frozen_body_sha256": "ad5ca0561efe83dcda74d498f743b19635b5c9cffae5414b6795b8967a9abb93",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P03)\n\nAnswer all 1 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_4442]\nQuestion: When did the action <put down sponge> happen in this clip? (segment: 0:00:00.000 - 0:07:43.191 of this clip)\nOptions:\nA. this clip from 0:04:45.480 to 0:04:46.331\nB. this clip from 0:05:32.880 to 0:05:35.831\nC. this clip from 0:04:19.860 to 0:04:20.341\nD. this clip from 0:01:17.211 to 0:01:17.750\nE. this clip from 0:01:10.980 to 0:01:11.531\n\nReturn a JSON object with exactly these keys (loc_4442) and one option letter as each value:\n{\n  \"loc_4442\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "9b5b7f98e7a4b06880e0f902ecccf225109d6f2aa3bd7f9a78c145e975a9778b"
+}

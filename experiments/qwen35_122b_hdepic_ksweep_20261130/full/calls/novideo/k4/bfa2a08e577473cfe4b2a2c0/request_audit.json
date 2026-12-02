@@ -1,0 +1,67 @@
+{
+  "model": "qwen35-122b-int4-gate",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "response_format": {
+    "type": "json_object"
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "mm_processor_kwargs": {
+    "max_frames": 100000,
+    "do_sample_frames": false,
+    "cap_pixels_per_frame": false,
+    "size": {
+      "longest_edge": 600000000,
+      "shortest_edge": 4096
+    },
+    "do_resize": false
+  },
+  "call_id": "hdepic-dense-054::batch=3",
+  "report_id": "hdepic-dense-054",
+  "condition": "novideo",
+  "field_ids": [
+    "loc_8577",
+    "loc_4756",
+    "loc_7744",
+    "loc_7633"
+  ],
+  "media": {
+    "path": "/home/nyu-data/Capstone-14/outputs/qwen32b_baseline_20261107/k1/media/8a67625439b22475fba5652af77ef5e1eff50127f7858582b129f924767691a5.mp4",
+    "sha256": "897dffd29d6bab1159936996bca91caced736d6d380cc80d72e28a64be378827",
+    "frames": 1170,
+    "width": 480.0,
+    "height": 480.0,
+    "fps": 2.0,
+    "video": {
+      "video_id": "head_cam",
+      "location": "/home/azureuser/datasets/hd-epic/Videos/P09/P09-20240624-165332.mp4",
+      "is_local": true,
+      "mime_type": "video/mp4",
+      "start_s": 186.669,
+      "end_s": 771.45
+    }
+  },
+  "frozen_body_sha256": "493128e10bca2a2ca3c86f135dc8287d0ee08b08a663957135509b0bebcc3474",
+  "messages_without_video": [
+    {
+      "role": "system",
+      "content": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n"
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Video head_cam; this clip starts at 0 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Task context:\ntask_name: Kitchen cooking session (P09)\n\nAnswer all 4 questions below about the video. For each question choose exactly one option letter.\n\nQ1. [field_id: loc_8577]\nQuestion: When did the action <pick up plate of food> happen in this clip? (segment: 0:00:00.000 - 0:09:44.781 of this clip)\nOptions:\nA. this clip from 0:09:28.561 to 0:09:29.210\nB. this clip from 0:04:37.381 to 0:04:38.160\nC. this clip from 0:09:26.240 to 0:09:28.201\nD. this clip from 0:09:28.250 to 0:09:28.490\nE. this clip from 0:07:52.311 to 0:07:57.480\n\nQ2. [field_id: loc_4756]\nQuestion: When did the action <rinse sponge> happen in this clip? (segment: 0:00:00.000 - 0:09:44.781 of this clip)\nOptions:\nA. this clip from 0:00:00.000 to 0:00:00.601\nB. this clip from 0:09:42.201 to 0:09:42.600\nC. this clip from 0:00:09.500 to 0:00:09.831\nD. this clip from 0:09:41.340 to 0:09:42.100\nE. this clip from 0:09:40.831 to 0:09:41.291\n\nQ3. [field_id: loc_7744]\nQuestion: When did the action <pick up napkin> happen in this clip? (segment: 0:01:05.571 - 0:04:25.241 of this clip)\nOptions:\nA. this clip from 0:01:11.691 to 0:01:12.410\nB. this clip from 0:01:46.881 to 0:01:47.881\nC. this clip from 0:02:26.610 to 0:02:27.301\nD. this clip from 0:01:47.921 to 0:01:48.801\nE. this clip from 0:03:03.871 to 0:03:04.860\n\nQ4. [field_id: loc_7633]\nQuestion: When did the action <pick up fork> happen in this clip? (segment: 0:00:00.000 - 0:09:44.781 of this clip)\nOptions:\nA. this clip from 0:06:16.831 to 0:06:17.291\nB. this clip from 0:00:41.370 to 0:00:42.400\nC. this clip from 0:07:31.000 to 0:07:31.831\nD. this clip from 0:00:34.970 to 0:00:36.361\nE. this clip from 0:03:57.220 to 0:03:57.600\n\nReturn a JSON object with exactly these keys (loc_8577, loc_4756, loc_7744, loc_7633) and one option letter as each value:\n{\n  \"loc_8577\": \"<one letter: A/B/C/D/E>\",\n  \"loc_4756\": \"<one letter: A/B/C/D/E>\",\n  \"loc_7744\": \"<one letter: A/B/C/D/E>\",\n  \"loc_7633\": \"<one letter: A/B/C/D/E>\"\n}\n"
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "54837e461447496fc468c275110123194692e25b59722552c8bc7769ac4bca6f"
+}
