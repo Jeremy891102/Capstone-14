@@ -71,7 +71,7 @@ def main():
  (out/'analysis.json').write_text(json.dumps(output,indent=2,allow_nan=False)+'\n');(out/'raw_index.json').write_text(json.dumps(raw_index,indent=2)+'\n')
  for filename,rs in [('metrics.csv',metrics),('per_step.csv',perstep)]:
   with (out/filename).open('w') as f:
-   w=csv.DictWriter(f,fieldnames=list(rs[0]));w.writeheader();w.writerows(rs)
+   w=csv.DictWriter(f,fieldnames=list(rs[0]),lineterminator="\n");w.writeheader();w.writerows(rs)
  def cell(name,m):
   r=next(r for r in metrics if r['condition']==name and r['metric']==m);return f"{r['value_percent']:.2f} [{r['ci_low']:.2f}, {r['ci_high']:.2f}]"
  def table(headers,rs):return ['| '+' | '.join(headers)+' |','|'+'|'.join(['---']*len(headers))+'|']+['| '+' | '.join(str(x) for x in r)+' |' for r in rs]

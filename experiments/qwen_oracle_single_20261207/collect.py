@@ -2,8 +2,8 @@
 import sys,subprocess,tarfile,hashlib,json
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-stage=sys.argv[1];assert stage in ['pilots','final']
-folders=['32B_pilot','122B_pilot']+(['32B_full','122B_full'] if stage=='final' else [])
+stage=sys.argv[1];assert stage in ['pilots','final','stopped']
+folders=['32B_pilot','122B_pilot']+(['32B_full','122B_full'] if stage!='pilots' else [])
 script='''import sys,tarfile
 from pathlib import Path
 root=Path('/home/nyu-data/qwen_oracle_single_20261207')

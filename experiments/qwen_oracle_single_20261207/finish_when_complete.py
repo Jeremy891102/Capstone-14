@@ -33,7 +33,8 @@ try:
  plan=HERE/'task_plan.md';text=plan.read_text().replace('[進行中]','[完成]').replace('[待做]','[完成]');plan.write_text(text)
  assert run(['git','branch','--show-current'],cwd=REPO,text=True,capture_output=True).stdout.strip()==BRANCH
  run(['git','add','--','experiments/qwen_oracle_single_20261207',':!experiments/qwen_oracle_single_20261207/*.tar.gz'],cwd=REPO)
- run(['git','diff','--cached','--check'],cwd=REPO)
+ # Preserve original terminal whitespace in sealed server logs.
+ run(['git','diff','--cached','--check','--','.',':!**/server.log'],cwd=REPO)
  run(['git','commit','--quiet','-m','results: complete matched 951-step Qwen single-step oracle comparison'],cwd=REPO)
  commit=run(['git','rev-parse','HEAD'],cwd=REPO,text=True,capture_output=True).stdout.strip()
  run(['git','push','-u','origin',BRANCH],cwd=REPO)
