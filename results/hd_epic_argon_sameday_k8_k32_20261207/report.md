@@ -1,4 +1,4 @@
-第 0 步已補齊原影片證據並重建全部 730 個 request body hashes；因原執行時完整 runtime、後端預設／revision 與歷史 wire 封包未保存，等待核定具體沿用版本後才能試跑，目前 0 calls／US$0。
+20-call 同時段試跑全部成功：格式錯誤0、完整body hashes全數一致，未抵扣用量估算US$1.423975；成功結果已保留，現依授權閘門停止，等待是否執行其餘71部影片的確認。
 
 # HD-EPIC Argon 同時段重跑：離線稽核停止報告
 
@@ -22,16 +22,18 @@
 
 以下「相同」指預定 request／快照值與原紀錄相同，並非已送出或已驗證服務端行為；「原 run 無紀錄」範圍限定本次檢視的凍結資料。
 
-### 原 run 與新 run 預定值並排表（已納入遠端補查）
+### 原 run 與新 run 值並排表（已納入遠端補查與核定）
 
-| 條件 | k | 項目 | 原 run | 新 run 預定值 | 判定 |
+歷史證據缺口保留「原 run 無紀錄」，使用者已於2026-12-07接受所列runtime與證據限制並核准20-call試跑；不把核定誤標成歷史證據已補齊。
+
+| 條件 | k | 項目 | 原 run | 新 run 值 | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | video | 8 | model ID / response modelVersion | gemini-4-argon / gemini-4-argon | 相同 ID；回應版本待實測 | 相同 |
 | video | 8 | 不可變模型 revision | 原 run 無紀錄 | 不新增 revision；是否接受無法證明權重固定待確認 | 原 run 無紀錄 |
 | video | 8 | endpoint | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | 相同 |
 | video | 8 | region / API | Global / POST generateContent（非 Batch API） | 原樣沿用 | 相同 |
 | video | 8 | SDK / HTTP client | httpx；未使用 Google SDK | httpx；未使用 Google SDK | 相同 |
-| video | 8 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 待確認：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1 | 原 run 無紀錄 |
+| video | 8 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 已核定：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1 | 原 run 無紀錄 |
 | video | 8 | thinking level | MEDIUM | MEDIUM | 相同 |
 | video | 8 | max output tokens | 32768 | 32768 | 相同 |
 | video | 8 | response MIME type | application/json | application/json | 相同 |
@@ -58,7 +60,7 @@
 | no_video | 8 | endpoint | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | 相同 |
 | no_video | 8 | region / API | Global / POST generateContent（非 Batch API） | 原樣沿用 | 相同 |
 | no_video | 8 | SDK / HTTP client | urllib.request（Python 標準函式庫）；未使用 Google SDK | urllib.request（Python 標準函式庫）；未使用 Google SDK | 相同 |
-| no_video | 8 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 待確認：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件 | 原 run 無紀錄 |
+| no_video | 8 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 已核定：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件 | 原 run 無紀錄 |
 | no_video | 8 | thinking level | MEDIUM | MEDIUM | 相同 |
 | no_video | 8 | max output tokens | 32768 | 32768 | 相同 |
 | no_video | 8 | response MIME type | application/json | application/json | 相同 |
@@ -81,7 +83,7 @@
 | video | 32 | endpoint | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | 相同 |
 | video | 32 | region / API | Global / POST generateContent（非 Batch API） | 原樣沿用 | 相同 |
 | video | 32 | SDK / HTTP client | httpx；未使用 Google SDK | httpx；未使用 Google SDK | 相同 |
-| video | 32 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 待確認：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1 | 原 run 無紀錄 |
+| video | 32 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 已核定：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1 | 原 run 無紀錄 |
 | video | 32 | thinking level | MEDIUM | MEDIUM | 相同 |
 | video | 32 | max output tokens | 32768 | 32768 | 相同 |
 | video | 32 | response MIME type | application/json | application/json | 相同 |
@@ -108,7 +110,7 @@
 | no_video | 32 | endpoint | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent | 相同 |
 | no_video | 32 | region / API | Global / POST generateContent（非 Batch API） | 原樣沿用 | 相同 |
 | no_video | 32 | SDK / HTTP client | urllib.request（Python 標準函式庫）；未使用 Google SDK | urllib.request（Python 標準函式庫）；未使用 Google SDK | 相同 |
-| no_video | 32 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 待確認：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件 | 原 run 無紀錄 |
+| no_video | 32 | HTTP client / Python 版本 | 原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1 | 已核定：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件 | 原 run 無紀錄 |
 | no_video | 32 | thinking level | MEDIUM | MEDIUM | 相同 |
 | no_video | 32 | max output tokens | 32768 | 32768 | 相同 |
 | no_video | 32 | response MIME type | application/json | application/json | 相同 |
@@ -158,15 +160,61 @@
 
 「有 caching」採原 run 實測 cache 命中量（僅原影片 k=8 命中 6,236,085 tokens），不是假設全部 input 可 cache，也不是本次命中保證。新交錯順序可能改變 implicit cache 命中。無 cache 估算 US$68.690824，低於 US$100，但 token 漂移、失敗成本等仍須由正式 runner 逐筆追蹤，估算不等於上限保證。未呼叫 countTokens 或任何模型 API。
 
-## 2. 試跑狀態
+## 2. 試跑結果
 
-未啟動。第 0 步的停止條件已觸發，故本次沒有新增原始回應、延遲、tokens、cache 命中或新舊答案比較。尚未選定兩部影片、未凍結執行順序；不將預期或舊數據填成試跑結果。當停止項目核定後，試跑須每部依序 video k=8 → video k=32 → no-video k=8 → no-video k=32，共 20 calls，且成功結果保留為正式結果。
+試跑完成 20/20 calls、格式有效 20/20；未抵扣費用 US$1.423975。第3步未啟動，成功結果將沿用，不重跑。
+
+
+
+兩部影片 hdepic-dense-035、hdepic-dense-024，seed20261027。每部依序 video k8×4 → video k32×1 → no-video k8×4 → no-video k32×1。全部實際送出完整body hash與預期一致。每個條件×k最多64題；下表僅代表這兩部影片，不能推論73部正式結果或主結論。
+
+### 格式、tokens、費用與延遲
+
+| 序號 | 條件 | k | call_id | input | cached | output | thinking | 未抵扣 US$ | 延遲秒 | implicit cache | 格式 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | video | 8 | hdepic-dense-035::batch=1 | 37266 | 0 | 111 | 588 | 0.163044 | 22.152 | 未命中 | 有效 |
+| 2 | video | 8 | hdepic-dense-035::batch=2 | 37264 | 0 | 110 | 0 | 0.151256 | 18.199 | 未命中 | 有效 |
+| 3 | video | 8 | hdepic-dense-035::batch=3 | 37265 | 0 | 110 | 0 | 0.151260 | 19.771 | 未命中 | 有效 |
+| 4 | video | 8 | hdepic-dense-035::batch=4 | 37257 | 35171 | 109 | 470 | 0.026958 | 16.665 | 命中 | 有效 |
+| 5 | video | 32 | hdepic-dense-035::batch=1 | 43374 | 0 | 419 | 0 | 0.181876 | 10.829 | 未命中 | 有效 |
+| 6 | no_video | 8 | hdepic-dense-035::batch=1 | 2263 | 0 | 111 | 0 | 0.011272 | 4.569 | 未命中 | 有效 |
+| 7 | no_video | 8 | hdepic-dense-035::batch=2 | 2261 | 0 | 110 | 530 | 0.021844 | 9.700 | 未命中 | 有效 |
+| 8 | no_video | 8 | hdepic-dense-035::batch=3 | 2262 | 0 | 110 | 0 | 0.011248 | 3.623 | 未命中 | 有效 |
+| 9 | no_video | 8 | hdepic-dense-035::batch=4 | 2254 | 0 | 109 | 0 | 0.011196 | 3.389 | 未命中 | 有效 |
+| 10 | no_video | 32 | hdepic-dense-035::batch=1 | 8371 | 0 | 419 | 0 | 0.041864 | 7.112 | 未命中 | 有效 |
+| 11 | video | 8 | hdepic-dense-024::batch=1 | 31016 | 0 | 111 | 0 | 0.126284 | 11.685 | 未命中 | 有效 |
+| 12 | video | 8 | hdepic-dense-024::batch=2 | 31015 | 0 | 111 | 0 | 0.126280 | 11.111 | 未命中 | 有效 |
+| 13 | video | 8 | hdepic-dense-024::batch=3 | 31012 | 28923 | 110 | 0 | 0.016341 | 6.658 | 命中 | 有效 |
+| 14 | video | 8 | hdepic-dense-024::batch=4 | 31013 | 0 | 110 | 661 | 0.139472 | 17.415 | 未命中 | 有效 |
+| 15 | video | 32 | hdepic-dense-024::batch=1 | 37122 | 0 | 421 | 0 | 0.156908 | 15.034 | 未命中 | 有效 |
+| 16 | no_video | 8 | hdepic-dense-024::batch=1 | 2261 | 0 | 111 | 0 | 0.011264 | 3.497 | 未命中 | 有效 |
+| 17 | no_video | 8 | hdepic-dense-024::batch=2 | 2260 | 0 | 111 | 0 | 0.011260 | 3.931 | 未命中 | 有效 |
+| 18 | no_video | 8 | hdepic-dense-024::batch=3 | 2257 | 0 | 110 | 0 | 0.011228 | 3.967 | 未命中 | 有效 |
+| 19 | no_video | 8 | hdepic-dense-024::batch=4 | 2258 | 0 | 110 | 0 | 0.011232 | 6.208 | 未命中 | 有效 |
+| 20 | no_video | 32 | hdepic-dense-024::batch=1 | 8367 | 0 | 421 | 0 | 0.041888 | 7.358 | 未命中 | 有效 |
+
+output為可見答案，不含thinking；費用已將兩者加總一次。request未設定explicit cachedContent，故cached tokens>0視為implicit cache命中。
+
+### 與原 run 的逐題比較
+
+| 條件 | k | 題數 | 新準確率 % | 舊準確率 % | 新−舊 pp | 答案一致率 % | 新 thinking tokens | 舊 thinking tokens | 差值 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| no_video | 8 | 64 | 34.375 | 42.188 | -7.812 | 54.688 | 530 | 0 | 530 |
+| no_video | 32 | 64 | 39.062 | 45.312 | -6.250 | 53.125 | 0 | 0 | 0 |
+| video | 8 | 64 | 70.312 | 75.000 | -4.688 | 85.938 | 1719 | 3708 | -1989 |
+| video | 32 | 64 | 65.625 | 65.625 | 0.000 | 84.375 | 0 | 0 | 0 |
+
+相同20個原calls按今日費率推估US$1.208936；本次差US$+0.215038。全730calls按本試跑分條件×k平均成本外推約US$51.975，僅兩部影片，受影片長度、thinking與cache差異影響；不是保證或帳單。原730calls歷史估算未抵扣$44.993701（原cache命中量）／$68.690824（無cache）。
+
+原始回應在calls/*.json；逐題答案、逐call tokens/費用/延遲、執行時間與hash見pilot_per_field.csv、pilot_per_call.csv及pilot_execution_log.csv。正式73影片的bootstrap、漂移CI與rescue分析尚未執行，須完成其餘71部後計算。
 
 ## 3. 正式全跑與分析狀態
 
-未啟動、未授權跨越試跑閘門。即使後續第 0、1、2 步通過，也必須另回報並等你確認後才能開始剩餘 71 部。未產生新 run 的 bootstrap CI、漂移、rescue rate 或主結論比較。舊結果 −10.7 [−13.7, −7.7] pp 僅是對照值，本次無新證據可判定是否改變。
+**依使用者要求停止等待確認：其餘71部影片／710 calls 尚未啟動。** 兩部試跑影片的20個成功calls已計入正式結果，不重跑。完整73影片與730calls的固定順序在execution_order.json，seed20261027；正式階段將從第3部影片開始。
 
-後續分析仍須使用影片層級 bootstrap 10,000 次、seed 20261027、全部條件共用抽樣索引及配對差異；精確重現既有 docs/hd_epic_video_gain.md 與 followups 的 cohort、評分與 rescue 定義。
+截至本輪，未抵扣累計用量估算US$1.4239748，距US$100上限尚有US$98.5760252。依兩部試跑分條件×k均價外推，全730calls約US$51.975、剩餘710calls約US$50.551；只供預算參考，不能保證較長影片或更多thinking/cache變化下的最終成本。預算一律累計本試跑，不因進入第3步重設。
+
+只有兩部影片，尚無完整73影片的新run accuracy、影片增益、配對CI、漂移CI、rescue rate，**不能據此判斷舊的−10.7 [−13.7, −7.7] pp主結論是否改變**。在完成其餘71部後，才依影片層級bootstrap10,000次、seed20261027、全部條件共用索引與配對差異計算正式分析。
 
 ## 交付檔案與驗證
 
@@ -182,6 +230,8 @@
 
 驗證：離線稽核內建 assertions 已通過：原 manifest／runner／adapter hashes、指定無影片分支輸入位元組、730 個 call request／snapshot hashes、四組 cohort、73 個媒體對應、兩條件只差唯一媒體 part、全部原 response modelVersion 與 usage 非負。未改動原結果或既有環境。
 
+
+## 歷史補查紀錄（保留當時停止點；目前狀態以上方第2、3節為準）
 
 ## 2026-12-07 補查：使用者同意繼續後
 
@@ -223,3 +273,14 @@
 第一次只讀程式因沒有獨立ffprobe停止，沒有安裝；改用既有專案metadata檢查方式。第二次尺寸regex誤認codec fourcc為解析度，保存失敗原因並修正為逗點後的尺寸欄，針對實際FFmpeg輸出加入assert自檢。第三次完整驗證通過。兩次失敗均屬稽核程式診斷，沒有發出模型請求或改動影片。
 
 原始只讀程式與結果：remote_readonly_audit.py、remote_readonly_audit_result_attempt3.json。前兩次失敗亦保留結構化紀錄。模型API仍為0 calls，US$0。價格查核與估算不變：未抵扣$44.993701（原cache命中量）／$68.690824（無cache）。
+
+
+## 試跑最終驗證與費用解釋
+
+20筆回應modelVersion均為gemini-4-argon，沒有失敗、重試、格式錯誤或未知成本。從第一個call開始至最後一個完成，共204.731秒（約3.41分鐘）；逐筆開始與結束時間符合凍結序列，未並行，兩條件相鄰執行。
+
+input總數388,418與原相同20calls完全一致；此次cached64,094（原128,262）、可見output3,444（原3,425）、thinking2,249（原3,708）。按今日同一費率比較，cache減少增加US$0.2438384，thinking減少節省US$0.0291800，可見output增加US$0.0003800，合計多US$0.2150384（原相同calls US$1.2089364 → 本次US$1.4239748）。以上為用量估算，API不回傳帳單金額，不計任何抵扣。
+
+獨立以凍結evaluation_only.jsonl重算全部256筆條件×k×題目評分，與pilot_comparison.csv一致；使用Decimal按raw usageMetadata重算費用為US$1.4239748。已從Azure讀回10筆影片開始紀錄，與10筆無影片開始紀錄一併保留於attempts/；10筆影片最終結果的Azure／本機檔案SHA256逐位元組一致。calls/保留20筆原始回應，raw_response_hashes.json記錄回應及檔案hash。全部730個預定wire hashes、原始資料與執行程式freeze的事後核對仍通過。
+
+本輪產出另含：pilot_authorization.json、pilot_manifest_runtime_checked.json（正式執行freeze；pilot_manifest.json為保留的未執行草稿）、pilot_plan.json、execution_order.json、pilot_per_call.csv、pilot_per_field.csv、pilot_comparison.csv、pilot_execution_log.csv、pilot_summary.json、pilot_report.md、pilot_status.json、pilot_events.jsonl、remote_pilot_receipts.json。下一步只等待使用者決定是否授權第3步，沒有任何背景全跑。

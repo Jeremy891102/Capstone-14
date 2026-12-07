@@ -9,3 +9,5 @@
 補查：找到較早 Python3.12.3/httpx0.28.1 證據，但不能證明10/28 runtime。Azure 172.191.169.231 SSH認證遭拒。三份既有evidence archives不含影片。詳見 followup_evidence_20261207.json。
 
 遠端補查通過：73部SHA/bytes原檔全部一致、480×480/2fps/無音軌，365個影片完整wire hash已重建，原runner/plan/CSV hashes全一致。Azure目前Python3.12.3 build11/25、httpx0.28.1；本機Python3.9.6。原runtime完整版本未凍結，具體沿用值已詢問使用者核定。
+
+20-call試跑完成：全部成功／有效／wire hashes一致，input388418（與舊同20calls相同）/cached64094/output3444/thinking2249，gross$1.4239748。兩片收集窗口204.73秒。k8/k32 video新acc70.3125/65.625%、novideo34.375/39.0625%；一致率video85.9375/84.375%、novideo54.6875/53.125%。僅2片不能判主結論。

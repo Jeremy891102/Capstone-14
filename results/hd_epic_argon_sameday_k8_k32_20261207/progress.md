@@ -14,3 +14,5 @@
 2026-12-07：使用者提供SSH登入方式，連線成功（憑證未保存）。遠端只讀驗證通過73影片與365wire hash，重跑完整離線稽核通過730calls。診斷兩次失敗已保存：ffprobe缺少改用既有FFmpeg；fourcc尺寸regex誤認已修正與自檢。沒有安裝、環境更動或模型API。具體runtime值已提問核定；試跑仍0calls/$0。
 
 使用者明確接受具體runtime與證據限制，授權20-call試跑。seed20261027固定完整影片順序，前兩部hdepic-dense-035/024，各video k8×4→video k32×1→novideo k8×4→novideo k32×1。7項付費防護測試由RED（module缺少）到GREEN；完整body/source/runtime/成本閘門離線通過。pilot_manifest_runtime_checked.json為正式freeze；先前pilot_manifest.json保留為未執行草稿。第3步仍未授權。
+
+第2步完成並依要求停止：20/20成功，0失敗/重試/格式錯誤/未知成本。使用者核定runtime已逐call檢查，所有實際wire hashes一致；7項防護測試通過。原始回應與20開始紀錄保存，Azure10筆影片收據逐bytes hash匹配本機。獨立GT評分及Decimal用量估算$1.4239748通過。未啟動第3步，剩71片710calls；成功20calls沿用。報告report.md / pilot_report.md，下一步等使用者確認第3步。

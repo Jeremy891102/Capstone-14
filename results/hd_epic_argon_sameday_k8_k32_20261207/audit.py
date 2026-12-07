@@ -46,6 +46,10 @@ def main():
     remote = json.loads(remote_path.read_text()) if remote_path.exists() and remote_path.stat().st_size else None
     remote_media = {m['report_id']: m for m in remote['media']} if remote else {}
     remote_calls = {(c['k'], c['call_id']): c for c in remote['calls']} if remote else {}
+    authorization_path = OUT / 'pilot_authorization.json'
+    accepted = authorization_path.exists() and json.loads(authorization_path.read_text()).get('original_runtime_backend_defaults_revision_wire_capture_limits_accepted') is True
+    actual = [json.loads(f.read_text()) for f in (OUT / 'calls').glob('*.json')]
+    actual_spend = sum(r.get('usage', {}).get('gross_usd', 0) for r in actual)
     def source(path):
         provenance.append({'path': str(path), 'sha256': sha(path.read_bytes())})
 
@@ -149,6 +153,8 @@ def main():
             client = 'httpx；未使用 Google SDK' if condition == 'video' else 'urllib.request（Python 標準函式庫）；未使用 Google SDK'
             check(condition, k, 'SDK / HTTP client', client, client)
             proposed_runtime = ('待確認：原 Azure .venv；Python ' + remote['python'] + '；httpx ' + remote['packages']['httpx']['version']) if remote and condition == 'video' else '待確認：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件' if remote else '待恢復原環境版本後再決定，不採用本機版本'
+            if accepted:
+                proposed_runtime = proposed_runtime.replace('待確認：', '已核定：')
             check(condition, k, 'HTTP client / Python 版本', '原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1', proposed_runtime, '原 run 無紀錄')
             for item, old in [('thinking level', 'MEDIUM'), ('max output tokens', 32768), ('response MIME type', 'application/json')]:
                 check(condition, k, item, old, old)
@@ -173,6 +179,9 @@ def main():
     assert all_cohorts[0] == all_cohorts[1]
     assert len(hashes) == len(planned) == 730 and len(media) == 73
     assert len(fields) == 4672
+    if accepted:
+        for item in checks:
+            item['user_resolution'] = '2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權' if item['status'] == '原 run 無紀錄' else '沿用原設定／原檔'
     save_csv('alignment_audit.csv', checks)
     save_csv('request_hashes.csv', hashes)
     save_csv('media_audit.csv', list(media.values()))
@@ -183,7 +192,7 @@ def main():
         for r in planned:
             f.write(json.dumps(r, ensure_ascii=False) + '\n')
     total = {key: sum(c[key] for c in costs) for key in costs[0] if key not in ['condition', 'k']}
-    save_json('audit_status.json', dict(status='stopped_before_pilot_missing_historical_evidence', model_api_calls=0, new_spend_usd=0, snapshot_matches=730, calls=730, videos=73, targets_per_condition_k=2336, condition_body_comparison='exactly one inlineData part removed; all other JSON values identical', status_counts=dict(Counter(c['status'] for c in checks)), missing_local_media=sum(not m['local_frozen_path_exists'] for m in media.values()), verified_original_media_on_azure=len(remote_media), reconstructed_video_wire_hashes=len(remote_calls), costs_total=total, phase2_started=False, phase3_authorized=False, proposed_execution_order='NOT_FROZEN: stopped at step 0; no pilot videos selected', source_branch='codex/hd-epic-argon-novideo-20261125'))
+    save_json('audit_status.json', dict(status='pilot_completed_waiting_for_phase3_confirmation' if len(actual) == 20 and all(r['status'] == 'succeeded' for r in actual) else 'stopped_before_pilot_missing_historical_evidence', model_api_calls=len(actual), new_spend_usd=actual_spend, snapshot_matches=730, calls=730, videos=73, targets_per_condition_k=2336, condition_body_comparison='exactly one inlineData part removed; all other JSON values identical', status_counts=dict(Counter(c['status'] for c in checks)), missing_local_media=sum(not m['local_frozen_path_exists'] for m in media.values()), verified_original_media_on_azure=len(remote_media), reconstructed_video_wire_hashes=len(remote_calls), costs_total=total, phase2_started=bool(actual), runtime_limits_accepted=accepted, phase3_authorized=False, proposed_execution_order='execution_order.json; seed20261027; pilot035/024' if accepted else 'NOT_FROZEN: stopped at step 0; no pilot videos selected', source_branch='codex/hd-epic-argon-novideo-20261125'))
     print(json.dumps({'hash_rows': len(hashes), 'media_rows': len(media), 'status_counts': dict(Counter(c['status'] for c in checks)), 'costs': costs, 'total': total}, ensure_ascii=False, indent=2))
 
 

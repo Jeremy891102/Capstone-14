@@ -1,101 +1,101 @@
-condition,k,item,original,proposed,status,evidence
-video,8,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據
-video,8,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,
-video,8,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,
-video,8,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,
-video,8,SDK / HTTP client,httpx；未使用 Google SDK,httpx；未使用 Google SDK,相同,
-video,8,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,"待確認：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1",原 run 無紀錄,
-video,8,thinking level,MEDIUM,MEDIUM,相同,
-video,8,max output tokens,32768,32768,相同,
-video,8,response MIME type,application/json,application/json,相同,
-video,8,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,seed（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,8,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,
-video,8,system / user SHA256、call_id、題目／選項／順序,292 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,
-video,8,完整 request 快照 SHA256,292 筆對上原 input_sha256 與 manifest,292 筆相同（影片為脫敏快照）,相同,
-video,8,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,
-video,8,影片 SHA256／bytes（凍結 manifest）,73 個 SHA256／byte count,完全沿用；見 media_audit.csv,相同,
-video,8,影片檔案可用性（非已知內容差異）,原執行主機可讀且已驗 SHA256,原Azure主機73部原檔全部SHA256/bytes通過，不需複製或重編碼,相同,已只讀驗證原主機
-video,8,影片 fps／height／window／audio,"2 fps / height 480 / 每片 start_s,end_s / 無音訊",原樣沿用；原檔73部SHA/bytes/2fps/480×480/無音軌全部通過,相同,
-video,8,影片完整解析度（width×height）,480×480（SHA相同的原檔已恢復並只讀檢查）,480×480；原 bundled FFmpeg 7.0.2只讀檢查；2fps；無音軌,相同,
-video,8,影片位置／傳送方式,contents[0].parts[1] / inlineData video/mp4 base64,原樣沿用,相同,
-no_video,8,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據
-no_video,8,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,
-no_video,8,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,
-no_video,8,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,
-no_video,8,SDK / HTTP client,urllib.request（Python 標準函式庫）；未使用 Google SDK,urllib.request（Python 標準函式庫）；未使用 Google SDK,相同,
-no_video,8,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,待確認：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件,原 run 無紀錄,
-no_video,8,thinking level,MEDIUM,MEDIUM,相同,
-no_video,8,max output tokens,32768,32768,相同,
-no_video,8,response MIME type,application/json,application/json,相同,
-no_video,8,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,seed（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,8,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,
-no_video,8,system / user SHA256、call_id、題目／選項／順序,292 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,
-no_video,8,完整 request 快照 SHA256,292 筆對上原 input_sha256 與 manifest,292 筆相同（影片為脫敏快照）,相同,
-no_video,8,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,
-no_video,8,影片全部項目,無影片；仍保留兩段原文 text（含 Video head_cam 前綴）,原樣沿用；不刪改前綴,相同,
-video,32,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據
-video,32,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,
-video,32,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,
-video,32,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,
-video,32,SDK / HTTP client,httpx；未使用 Google SDK,httpx；未使用 Google SDK,相同,
-video,32,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,"待確認：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1",原 run 無紀錄,
-video,32,thinking level,MEDIUM,MEDIUM,相同,
-video,32,max output tokens,32768,32768,相同,
-video,32,response MIME type,application/json,application/json,相同,
-video,32,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,seed（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,
-video,32,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,
-video,32,system / user SHA256、call_id、題目／選項／順序,73 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,
-video,32,完整 request 快照 SHA256,73 筆對上原 input_sha256 與 manifest,73 筆相同（影片為脫敏快照）,相同,
-video,32,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,
-video,32,影片 SHA256／bytes（凍結 manifest）,73 個 SHA256／byte count,完全沿用；見 media_audit.csv,相同,
-video,32,影片檔案可用性（非已知內容差異）,原執行主機可讀且已驗 SHA256,原Azure主機73部原檔全部SHA256/bytes通過，不需複製或重編碼,相同,已只讀驗證原主機
-video,32,影片 fps／height／window／audio,"2 fps / height 480 / 每片 start_s,end_s / 無音訊",原樣沿用；原檔73部SHA/bytes/2fps/480×480/無音軌全部通過,相同,
-video,32,影片完整解析度（width×height）,480×480（SHA相同的原檔已恢復並只讀檢查）,480×480；原 bundled FFmpeg 7.0.2只讀檢查；2fps；無音軌,相同,
-video,32,影片位置／傳送方式,contents[0].parts[1] / inlineData video/mp4 base64,原樣沿用,相同,
-no_video,32,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據
-no_video,32,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,
-no_video,32,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,
-no_video,32,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,
-no_video,32,SDK / HTTP client,urllib.request（Python 標準函式庫）；未使用 Google SDK,urllib.request（Python 標準函式庫）；未使用 Google SDK,相同,
-no_video,32,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,待確認：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件,原 run 無紀錄,
-no_video,32,thinking level,MEDIUM,MEDIUM,相同,
-no_video,32,max output tokens,32768,32768,相同,
-no_video,32,response MIME type,application/json,application/json,相同,
-no_video,32,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,seed（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,
-no_video,32,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,
-no_video,32,system / user SHA256、call_id、題目／選項／順序,73 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,
-no_video,32,完整 request 快照 SHA256,73 筆對上原 input_sha256 與 manifest,73 筆相同（影片為脫敏快照）,相同,
-no_video,32,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,
-no_video,32,影片全部項目,無影片；仍保留兩段原文 text（含 Video head_cam 前綴）,原樣沿用；不刪改前綴,相同,
+condition,k,item,original,proposed,status,evidence,user_resolution
+video,8,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據,沿用原設定／原檔
+video,8,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,8,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,,沿用原設定／原檔
+video,8,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,,沿用原設定／原檔
+video,8,SDK / HTTP client,httpx；未使用 Google SDK,httpx；未使用 Google SDK,相同,,沿用原設定／原檔
+video,8,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,"已核定：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1",原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,8,thinking level,MEDIUM,MEDIUM,相同,,沿用原設定／原檔
+video,8,max output tokens,32768,32768,相同,,沿用原設定／原檔
+video,8,response MIME type,application/json,application/json,相同,,沿用原設定／原檔
+video,8,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,seed（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,8,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,8,system / user SHA256、call_id、題目／選項／順序,292 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,,沿用原設定／原檔
+video,8,完整 request 快照 SHA256,292 筆對上原 input_sha256 與 manifest,292 筆相同（影片為脫敏快照）,相同,,沿用原設定／原檔
+video,8,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,8,影片 SHA256／bytes（凍結 manifest）,73 個 SHA256／byte count,完全沿用；見 media_audit.csv,相同,,沿用原設定／原檔
+video,8,影片檔案可用性（非已知內容差異）,原執行主機可讀且已驗 SHA256,原Azure主機73部原檔全部SHA256/bytes通過，不需複製或重編碼,相同,已只讀驗證原主機,沿用原設定／原檔
+video,8,影片 fps／height／window／audio,"2 fps / height 480 / 每片 start_s,end_s / 無音訊",原樣沿用；原檔73部SHA/bytes/2fps/480×480/無音軌全部通過,相同,,沿用原設定／原檔
+video,8,影片完整解析度（width×height）,480×480（SHA相同的原檔已恢復並只讀檢查）,480×480；原 bundled FFmpeg 7.0.2只讀檢查；2fps；無音軌,相同,,沿用原設定／原檔
+video,8,影片位置／傳送方式,contents[0].parts[1] / inlineData video/mp4 base64,原樣沿用,相同,,沿用原設定／原檔
+no_video,8,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據,沿用原設定／原檔
+no_video,8,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,8,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,,沿用原設定／原檔
+no_video,8,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,,沿用原設定／原檔
+no_video,8,SDK / HTTP client,urllib.request（Python 標準函式庫）；未使用 Google SDK,urllib.request（Python 標準函式庫）；未使用 Google SDK,相同,,沿用原設定／原檔
+no_video,8,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,已核定：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,8,thinking level,MEDIUM,MEDIUM,相同,,沿用原設定／原檔
+no_video,8,max output tokens,32768,32768,相同,,沿用原設定／原檔
+no_video,8,response MIME type,application/json,application/json,相同,,沿用原設定／原檔
+no_video,8,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,seed（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,8,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,8,system / user SHA256、call_id、題目／選項／順序,292 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,,沿用原設定／原檔
+no_video,8,完整 request 快照 SHA256,292 筆對上原 input_sha256 與 manifest,292 筆相同（影片為脫敏快照）,相同,,沿用原設定／原檔
+no_video,8,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,8,影片全部項目,無影片；仍保留兩段原文 text（含 Video head_cam 前綴）,原樣沿用；不刪改前綴,相同,,沿用原設定／原檔
+video,32,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據,沿用原設定／原檔
+video,32,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,32,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,,沿用原設定／原檔
+video,32,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,,沿用原設定／原檔
+video,32,SDK / HTTP client,httpx；未使用 Google SDK,httpx；未使用 Google SDK,相同,,沿用原設定／原檔
+video,32,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,"已核定：原 Azure .venv；Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]；httpx 0.28.1",原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,32,thinking level,MEDIUM,MEDIUM,相同,,沿用原設定／原檔
+video,32,max output tokens,32768,32768,相同,,沿用原設定／原檔
+video,32,response MIME type,application/json,application/json,相同,,沿用原設定／原檔
+video,32,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,seed（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+video,32,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,32,system / user SHA256、call_id、題目／選項／順序,73 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,,沿用原設定／原檔
+video,32,完整 request 快照 SHA256,73 筆對上原 input_sha256 與 manifest,73 筆相同（影片為脫敏快照）,相同,,沿用原設定／原檔
+video,32,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+video,32,影片 SHA256／bytes（凍結 manifest）,73 個 SHA256／byte count,完全沿用；見 media_audit.csv,相同,,沿用原設定／原檔
+video,32,影片檔案可用性（非已知內容差異）,原執行主機可讀且已驗 SHA256,原Azure主機73部原檔全部SHA256/bytes通過，不需複製或重編碼,相同,已只讀驗證原主機,沿用原設定／原檔
+video,32,影片 fps／height／window／audio,"2 fps / height 480 / 每片 start_s,end_s / 無音訊",原樣沿用；原檔73部SHA/bytes/2fps/480×480/無音軌全部通過,相同,,沿用原設定／原檔
+video,32,影片完整解析度（width×height）,480×480（SHA相同的原檔已恢復並只讀檢查）,480×480；原 bundled FFmpeg 7.0.2只讀檢查；2fps；無音軌,相同,,沿用原設定／原檔
+video,32,影片位置／傳送方式,contents[0].parts[1] / inlineData video/mp4 base64,原樣沿用,相同,,沿用原設定／原檔
+no_video,32,model ID / response modelVersion,gemini-4-argon / gemini-4-argon,相同 ID；回應版本待實測,相同,每一筆原始回應已核對；無固定 revision 證據,沿用原設定／原檔
+no_video,32,不可變模型 revision,原 run 無紀錄,不新增 revision；是否接受無法證明權重固定待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,32,endpoint,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,https://aiplatform.googleapis.com/v1/projects/663601952811/locations/global/publishers/google/models/gemini-4-argon:generateContent,相同,,沿用原設定／原檔
+no_video,32,region / API,Global / POST generateContent（非 Batch API）,原樣沿用,相同,,沿用原設定／原檔
+no_video,32,SDK / HTTP client,urllib.request（Python 標準函式庫）；未使用 Google SDK,urllib.request（Python 標準函式庫）；未使用 Google SDK,相同,,沿用原設定／原檔
+no_video,32,HTTP client / Python 版本,原 Argon 執行時無凍結紀錄；較早10/16 Azure為Python3.12.3/httpx0.28.1,已核定：原11/25本機 /usr/bin/python3 現為3.9.6；urllib.request；未安裝新套件,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,32,thinking level,MEDIUM,MEDIUM,相同,,沿用原設定／原檔
+no_video,32,max output tokens,32768,32768,相同,,沿用原設定／原檔
+no_video,32,response MIME type,application/json,application/json,相同,,沿用原設定／原檔
+no_video,32,temperature（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,top_p（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,top_k（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,seed（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,candidate count（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,stop sequences（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,response schema（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,safety settings（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,media resolution 參數（request）,省略，原完整 body 可證,省略；不補值,相同,,沿用原設定／原檔
+no_video,32,省略參數的服務端有效預設值,原 run 無紀錄,繼續省略僅能保證 request 相同，不能證明服務端預設未變；待確認,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,32,system / user SHA256、call_id、題目／選項／順序,73 calls 已逐筆核對,逐筆原樣複製；見 request_hashes.csv / proposed_requests.jsonl,相同,,沿用原設定／原檔
+no_video,32,完整 request 快照 SHA256,73 筆對上原 input_sha256 與 manifest,73 筆相同（影片為脫敏快照）,相同,,沿用原設定／原檔
+no_video,32,原實際 HTTP body bytes SHA256,原 run 未保存實際 HTTP bytes hash,730筆完整body hash已重建；原捕捉封包仍無紀錄,原 run 無紀錄,,2026-12-07 已接受歷史證據限制，准20-call試跑；第3步未授權
+no_video,32,影片全部項目,無影片；仍保留兩段原文 text（含 Video head_cam 前綴）,原樣沿用；不刪改前綴,相同,,沿用原設定／原檔
