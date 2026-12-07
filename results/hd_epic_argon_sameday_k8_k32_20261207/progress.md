@@ -10,3 +10,5 @@
 更正檢查紀錄：首次 staged diff --check 發現新 CSV 的 CRLF 被視為 trailing whitespace；已僅將本次輸出 CSV writer 固定 LF，重跑離線稽核。沒有改任何原始 CSV 或數值。
 
 2026-12-07 使用者回覆「可以繼續」，已只讀補查環境與備份；原Azure SSH認證遭拒，遠端命令未執行。已詢問金鑰本機路徑／主機別名或canonical-clips備份路徑，等待必要輸入。未改環境，0模型calls/$0；第2、3步仍未啟動。
+
+2026-12-07：使用者提供SSH登入方式，連線成功（憑證未保存）。遠端只讀驗證通過73影片與365wire hash，重跑完整離線稽核通過730calls。診斷兩次失敗已保存：ffprobe缺少改用既有FFmpeg；fourcc尺寸regex誤認已修正與自檢。沒有安裝、環境更動或模型API。具體runtime值已提問核定；試跑仍0calls/$0。

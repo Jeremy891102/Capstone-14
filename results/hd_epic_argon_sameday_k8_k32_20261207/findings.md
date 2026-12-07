@@ -7,3 +7,5 @@
 已驗證 730 筆快照完全一致、365 對只差影片 part。原 wire hash、runtime 版本、後端預設／revision 及影片 width 證據有缺口。73 個本機凍結路徑皆不存在，未查遠端。價格以 12/7 官方頁重查：4/.2/20；全跑歷史 cache 估算 $44.993701、無 cache $68.690824（均未抵扣）。見 report.md。
 
 補查：找到較早 Python3.12.3/httpx0.28.1 證據，但不能證明10/28 runtime。Azure 172.191.169.231 SSH認證遭拒。三份既有evidence archives不含影片。詳見 followup_evidence_20261207.json。
+
+遠端補查通過：73部SHA/bytes原檔全部一致、480×480/2fps/無音軌，365個影片完整wire hash已重建，原runner/plan/CSV hashes全一致。Azure目前Python3.12.3 build11/25、httpx0.28.1；本機Python3.9.6。原runtime完整版本未凍結，具體沿用值已詢問使用者核定。
