@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "argon": "git bcba0e8b (results/hd_epic_argon_novideo_batching_20261125/paired_per_field.csv, inputs/k*.jsonl, evaluation_only.jsonl, per_call.csv)",
+    "q122": "git 19a3b4a7 (experiments/qwen35_122b_hdepic_ksweep_20261130/per_field.csv, bootstrap_indices.npy)",
+    "q32": "inputs/vm2/qwen32b_accelerated_baseline_20261109/per_field.csv; inputs/vm2/qwen_novideo_hdepic_20261201/out_32b",
+    "q8": "inputs/vm2/qwen8b_baseline_verified_20261105/calls.jsonl.gz; inputs/vm2/qwen_novideo_hdepic_20261201/out_8b",
+    "flash_lite": "results/hd_epic_q40_v1_gemini35_flash_lite_20261020/data (with video); git 330e29e6 results/hd_epic_q40_v1_no_video_20261022 (no video)",
+    "argon_video_tokens": "inputs/local/vertex_argon_full_size{8,32}_20261028/per_call.csv"
+  },
+  "provenance": {
+    "argon": "per-call order: Argon frozen inputs (both conditions use the baseline plan)",
+    "q122": "per-call order: position column of the 122B per_field.csv",
+    "q32": "per-call order: no video = frozen prompts in calls.jsonl.gz; with video = row order of per_field.csv (the no-video run reused these same frozen requests)",
+    "q8": "per-call order: frozen source_request.field_ids (with video) and prompts (no video)",
+    "flash_lite": "per-call order: frozen_requests (with video) and no-video response records"
+  },
+  "order_issues": [],
+  "bootstrap": {
+    "unit": "video",
+    "videos": 73,
+    "draws": 10000,
+    "seed": 20261027,
+    "ci": "percentile 95% (np.quantile)",
+    "indices": "np.random.default_rng(20261027).integers(0, 73, (10000, 73)) over sorted report_ids; identical to the 122B analysis's bootstrap_indices.npy"
+  }
+}

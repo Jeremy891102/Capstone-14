@@ -1,0 +1,9 @@
+scenario,caching,calls,input_tokens,cached_input_tokens,output_tokens_incl_thinking,thinking_tokens,gross_usd,after_50pct_credit_usd
+(a) with video k=8 + k=32,no caching,365,14623533,0,186612,124109,62.23,31.11
+(a) with video k=8 + k=32,as observed in the original runs (k=8 calls 2-4 of a video hit the cache; k=32 none),365,14623533,6236085,186612,124109,38.53,19.26
+(a) with video k=8 + k=32,k=8 and k=32 of a video run back to back; later calls hit at the observed k=8 rate,365,14623533,8314780,186612,124109,30.63,15.32
+(a) with video k=8 + k=32,best case: every later call of a video reads its whole video from cache,365,14623533,10681808,186612,124109,21.64,10.82
+"(b) with and without video, k=8 + k=32",no caching,730,15894806,0,255580,130596,68.69,34.35
+"(b) with and without video, k=8 + k=32",as observed in the original runs (k=8 calls 2-4 of a video hit the cache; k=32 none),730,15894806,6236085,255580,130596,44.99,22.5
+"(b) with and without video, k=8 + k=32",k=8 and k=32 of a video run back to back; later calls hit at the observed k=8 rate,730,15894806,8314780,255580,130596,37.09,18.55
+"(b) with and without video, k=8 + k=32",best case: every later call of a video reads its whole video from cache,730,15894806,10681808,255580,130596,28.1,14.05
