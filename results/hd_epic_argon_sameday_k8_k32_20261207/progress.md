@@ -8,3 +8,5 @@
 交付檢查通過：100列設定、730列hash、來源檔hash仍與稽核時完全相同；全部JSON/CSV可讀；git diff --check 通過。僅本新資料夾有新增檔案。
 
 更正檢查紀錄：首次 staged diff --check 發現新 CSV 的 CRLF 被視為 trailing whitespace；已僅將本次輸出 CSV writer 固定 LF，重跑離線稽核。沒有改任何原始 CSV 或數值。
+
+2026-12-07 使用者回覆「可以繼續」，已只讀補查環境與備份；原Azure SSH認證遭拒，遠端命令未執行。已詢問金鑰本機路徑／主機別名或canonical-clips備份路徑，等待必要輸入。未改環境，0模型calls/$0；第2、3步仍未啟動。

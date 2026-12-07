@@ -181,3 +181,18 @@
 - task_plan.md、findings.md、progress.md：本任務停止點與下一步。
 
 驗證：離線稽核內建 assertions 已通過：原 manifest／runner／adapter hashes、指定無影片分支輸入位元組、730 個 call request／snapshot hashes、四組 cohort、73 個媒體對應、兩條件只差唯一媒體 part、全部原 response modelVersion 與 usage 非負。未改動原結果或既有環境。
+
+
+## 2026-12-07 補查：使用者同意繼續後
+
+繼續範圍為只讀補查原環境與影片，未修改任何舊環境、舊結果或影片，未新增模型 API 呼叫。
+
+- 找到 10/16 Azure setup_receipt：Python 3.12.3；同批 requirements-frozen.txt：httpx 0.28.1、httpcore 1.0.9。較早 E5 baseline snapshot 也記錄 Python 3.12.3。但以上並非 10/28 Argon 實際執行時的完整環境快照，不能把缺口改標為已通過。
+- 本機 /usr/bin/python3 為 3.9.6，沒有 httpx。僅讀取版本，未安裝或修改任何依賴；不能直接把本機環境當成原影片環境。
+- 原主機 azureuser@172.191.169.231 可達；以 BatchMode、StrictHostKeyChecking=yes、UpdateHostKeys=no 嘗試只讀 SSH，回傳 Permission denied (publickey,password)，遠端命令未執行。沒有變更 SSH 設定或 known_hosts。
+- 已檢查 e5_all_v2_20261020、e5_repair_20261019、vertex_argon_full_size8_20261028 的既有 evidence.tar.gz 目錄清單，均沒有 MP4／MOV／MKV，不能從這三份備份取回 canonical clips。
+- 重新搜尋原影片 process.log 與 11/25 無影片 log／call 紀錄，仍未找到實際 runner 的 Python／httpx 版本資訊。
+
+下一個必要輸入：可登入原 Azure 主機的 SSH 金鑰本機路徑／已設定別名，或完整 canonical clips 備份路徑。已向使用者詢問；不要貼私鑰內容。有此資訊後才能繼續只讀驗證 SHA256、byte count、ffprobe 與原 runtime，再重新判定設定閘門。
+
+補查原始證據、檔案 SHA256 與 archive inventory 見 followup_evidence_20261207.json。第 2、3 步仍未啟動，累計費用 US$0。
