@@ -12,3 +12,5 @@
 2026-12-07 使用者回覆「可以繼續」，已只讀補查環境與備份；原Azure SSH認證遭拒，遠端命令未執行。已詢問金鑰本機路徑／主機別名或canonical-clips備份路徑，等待必要輸入。未改環境，0模型calls/$0；第2、3步仍未啟動。
 
 2026-12-07：使用者提供SSH登入方式，連線成功（憑證未保存）。遠端只讀驗證通過73影片與365wire hash，重跑完整離線稽核通過730calls。診斷兩次失敗已保存：ffprobe缺少改用既有FFmpeg；fourcc尺寸regex誤認已修正與自檢。沒有安裝、環境更動或模型API。具體runtime值已提問核定；試跑仍0calls/$0。
+
+使用者明確接受具體runtime與證據限制，授權20-call試跑。seed20261027固定完整影片順序，前兩部hdepic-dense-035/024，各video k8×4→video k32×1→novideo k8×4→novideo k32×1。7項付費防護測試由RED（module缺少）到GREEN；完整body/source/runtime/成本閘門離線通過。pilot_manifest_runtime_checked.json為正式freeze；先前pilot_manifest.json保留為未執行草稿。第3步仍未授權。
