@@ -4,11 +4,12 @@ from pathlib import Path
 import analyze
 
 def main():
- original=analyze.HERE;p=Path(tempfile.mkdtemp(prefix='qwen_oracle_SYNTHETIC_analysis_'));frozen=json.loads((original/'frozen_comparators.json').read_text());(p/'frozen_comparators.json').write_text(json.dumps(frozen));(p/'reuse_audit.json').write_text(json.dumps({'passed':True,'records':[]}));truth={}
+ original=analyze.HERE;p=Path(tempfile.mkdtemp(prefix='qwen_oracle_SYNTHETIC_analysis_'));frozen=json.loads((original/'frozen_comparators.json').read_text());(p/'frozen_comparators.json').write_text(json.dumps(frozen));(p/'legacy_prompt_q1.json').write_text((original/'legacy_prompt_q1.json').read_text());(p/'reuse_audit.json').write_text(json.dumps({'passed':True,'records':[]}));truth={}
  for r in frozen['rows']:truth.setdefault(r['report_id'],{})[r['field_id']]=r['target']
  for model in ['32B','122B']:
   for stage in ['pilot','full']:
    folder=p/'raw'/(model+'_'+stage);folder.mkdir(parents=True);(folder/'summary.json').write_text(json.dumps({'status':'completed'}))
+   if stage=='pilot':(folder/'pilot.json').write_text(json.dumps(dict(format_errors=0,input_tokens_min=42,input_tokens_max=42,latency_mean_s=0,latency_min_s=0,latency_max_s=0,estimated_remaining_s=0)))
   for index,(rid,values) in enumerate(sorted(truth.items())):
    folder=p/'raw'/(model+('_pilot' if index<10 else '_full'))/'responses'/rid;folder.mkdir(parents=True)
    (folder/'response.json').write_text(json.dumps({'choices':[{'message':{'content':json.dumps(values)}}]}));(folder/'request_audit.json').write_text(json.dumps({'source_request':{'report_id':rid},'expected_input_tokens':42}));(folder/'result.json').write_text(json.dumps({'usage':{'prompt_tokens':42},'format_errors':[]}))
