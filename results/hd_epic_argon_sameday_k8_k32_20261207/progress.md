@@ -1,0 +1,10 @@
+# 進度
+
+2026-12-07：建立隔離 worktree 與指定分支，基底 3eee8ad7。模型 API 0 calls，US$0。只讀 runner，未執行 main。
+初次 python3 heredoc 遇到 UTF-8 宣告錯誤，改用明確 /usr/bin/python3 並加編碼宣告；不改環境。
+
+2026-12-07：離線 audit.py assertions 通過；第0步依使用者停止規則暫停，第1步獨立完成官方查價／估算，第2、3步未啟動。0模型calls，$0。下一步：使用者確認缺口處理方案後，才可讀回原環境／原影片證據與重建完整 body；不得直接啟動第3步。
+
+交付檢查通過：100列設定、730列hash、來源檔hash仍與稽核時完全相同；全部JSON/CSV可讀；git diff --check 通過。僅本新資料夾有新增檔案。
+
+更正檢查紀錄：首次 staged diff --check 發現新 CSV 的 CRLF 被視為 trailing whitespace；已僅將本次輸出 CSV writer 固定 LF，重跑離線稽核。沒有改任何原始 CSV 或數值。
