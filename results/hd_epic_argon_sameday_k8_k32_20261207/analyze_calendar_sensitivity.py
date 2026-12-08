@@ -17,7 +17,8 @@ def main():
     assert len(videos) == plan['expected_videos'] == 71
     with (OUT / 'per_field.csv').open(newline='') as f:
         fields = [r for r in csv.DictReader(f) if r['report_id'] in videos]
-    old, full_truth, _ = read_old()
+    old, full_truth, full_videos = read_old()
+    assert set(videos) == set(full_videos) - set(plan['exclude_only_two_retained_pilot_videos'])
     truth = {key: val for key, val in full_truth.items() if key[0] in videos}
     assert len(truth) == plan['expected_targets_per_condition_k'] == 2272
     old = {ck: {key: pred for key, pred in a.items() if key in truth} for ck, a in old.items()}

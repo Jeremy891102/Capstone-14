@@ -40,7 +40,7 @@ def main():
     audit = rows('alignment_audit.csv')
     table(lines, ['條件', 'k', '項目', '原run', '本次沿用值', '判定'],
           [[r['condition'], r['k'], r['item'], r['original'], r['proposed'].replace('回應版本待實測', '回應版本全數實測一致'), r['status']] for r in audit])
-    lines += ['「原run無紀錄」不因使用者接受而改標相同；可驗證值逐項核對。原有影片與無影片的唯一body差異為影片part；原HTTP client／timeout不同則各自沿用：影片900秒、trust_env=False、retries=0、無keepalive，無影片urllib180秒。', '',
+    lines += ['「原run無紀錄」不因使用者接受而改標相同；可驗證值逐項核對。兩條件的JSON值僅差影片part；原HTTP client／timeout與wire序列化方式不同則各自沿用：影片httpx compact JSON、900秒、trust_env=False、retries=0、無keepalive；無影片urllib使用原json.dumps空白／ASCII escaping、180秒。不把兩條件原本不同的wire格式互相統一。', '',
               '## 執行時段、日期與故障紀錄', '',
               f'實際收集日期（America/New_York）：{", ".join(s["collection_dates"])}。整批是否單一曆日：{s["whole_cohort_single_day"]}；每部影片的兩條件是否同一曆日完成：{s["all_video_pairs_same_day"]}。', '',
               '試跑兩部在12/7，依原規則保留；其餘71部在使用者12/8再次授權後執行。因此不能宣稱全部730calls都在同一曆日，但兩條件在各日期使用相同影片與題目，沒有原先「有影片在10月、無影片在11月」的條件與日期混淆。', '',
@@ -52,6 +52,12 @@ def main():
         counts[0] += 1
         counts[1] += int(r['k'])
     table(lines, ['東岸日期', '條件', 'k', 'calls', '題目數'], [[*key, *value] for key, value in sorted(date_counts.items())])
+    secondary_path = OUT / 'same_calendar_day_sensitivity.json'
+    if secondary_path.exists():
+        secondary = json.loads(secondary_path.read_text())
+        lines += ['### 嚴格12/8單日敏感度（預先聲明的次要分析）', '',
+                  '主分析保留全部73部／2,336題不變。此處只看12/8完成的71部／2,272題，old亦限制完全相同71部；使用另一套71影片×10,000共用抽樣索引、seed20261027。此檢查於收集中、尚未檢視完整效果前聲明，見calendar_sensitivity_plan.json。', '',
+                  f'影片增益k8→32變化：old同子集 {ci(*secondary["old_same_subset"], signed=True)} pp；new單日 {ci(*secondary["new_same_day"], signed=True)} pp；new減old同子集 {ci(*secondary["new_minus_old_same_subset"], signed=True)} pp。此結果不取代完整73影片的主結果。', '']
     lines += ['## 準確率與影片增益', '', '單位為百分比／百分點；括號為95% CI。所有條件共用排序73個report_id與同一10,000×73抽樣索引，seed20261027；以影片為群集，np.quantile取2.5%／97.5%。差異由每次共用抽樣的差值計算。', '']
     accuracy = rows('accuracy_and_gain.csv')
     table(lines, ['run', 'k', '有影片準確率 %', '無影片準確率 %', '影片增益 pp'],
