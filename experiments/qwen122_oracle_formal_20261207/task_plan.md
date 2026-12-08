@@ -8,3 +8,5 @@
 4. 驗證、commit/push codex/qwen-oracle-single-20261207。
 
 不啟動32B；不刪檔、不下載權重、不改環境或既有已完成結果。
+
+最終狀態（已驗證）：122B951步、分析、raw/CSV/report、commit/push全部完成；先前SSH中斷為歷史事件，不代表推論失敗。詳細完成證據見completion_verified.json。32B不在本次續跑範圍，仍未完成。
