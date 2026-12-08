@@ -32,7 +32,7 @@ def main():
                '本次影片增益變化顯著轉為正值' if primary[1] > 0 else '本次CI涵蓋0，未重現原本顯著下降的證據')
     lines = [f'配對同時段重跑的k=8→32影片增益變化為 {ci(*primary, signed=True)} pp；{verdict}。', '',
              '# HD-EPIC Argon k=8／32 配對同時段重跑', '',
-             '完整730/730 calls，73影片×32題＝2,336個共同localization targets／條件／k；保留20筆試跑，不重跑。僅使用Vertex Global gemini-4-argon一般線上generateContent，thinkingLevel=MEDIUM。', '',
+             '完整730/730主樣本calls，73影片×32題＝2,336個共同localization targets／條件／k；保留20筆試跑，不重跑。實際740次模型嘗試：739筆成功回應（含時間中斷後整組重收前的9筆），1筆逾時usage未知。僅使用Vertex Global gemini-4-argon一般線上generateContent，thinkingLevel=MEDIUM。', '',
              '## 設定對齊與已核定的證據限制', '',
              '全部實際完整request body hashes均與凍結預期值一致；有／無影片每一對body只差唯一inlineData影片part，system/user全文、題目、選項及順序不變。73部原canonical clips的SHA256與bytes完全一致，均480×480、2fps、無音軌；時間窗口逐片沿用。原始資料、環境與舊結果未修改，沒有刪檔或影片重編碼。', '',
              '原影片採httpx、無影片採urllib.request，新run各自沿用；不為方便統一。使用者已明確接受以下歷史證據限制：原run未凍結完整runtime版本、服務端省略參數的有效預設、不可變模型revision及歷史實際HTTP封包hash。影片完整body hash由相同原bytes與保留的原Azure目前httpx重建；不能誤稱原封包已捕捉。', '',
@@ -52,6 +52,9 @@ def main():
         counts[0] += 1
         counts[1] += int(r['k'])
     table(lines, ['東岸日期', '條件', 'k', 'calls', '題目數'], [[*key, *value] for key, value in sorted(date_counts.items())])
+    lines += ['### 058休眠中斷與完整區塊重收', '',
+              '12/8 12:20:04系統發生Clamshell Sleep；12:20:05開始的058無影片k32原180秒呼叫未收到HTTP回應或usage，wall時間跨休眠至13:10:44。15:26開蓋恢復後覆核。為避免該片兩條件相隔數小時，保留原9筆成功與1筆timeout原檔，另將058全部10個完全相同request重收一次；主樣本固定選擇完整連續的attempt_2，並非依答案或準確率挑選，決策與程式均在新回應前保存。其他成功影片與20筆pilot不重跑。', '',
+              '原058回應位於calls/；重收位於block_retries/hdepic-dense-058/attempt_2/。所有紀錄均保留，原9筆成功費用仍計入總額，逾時費用未知而不當作零；保守預留US$4.849664。原HTTP client／180與900秒timeout、模型與generationConfig完全不變，API呼叫AST與wire hash均核對。收集期間只以caffeinate -i暫時防閒置睡眠，未修改永久電源偏好或既有環境。', '']
     secondary_path = OUT / 'same_calendar_day_sensitivity.json'
     if secondary_path.exists():
         secondary = json.loads(secondary_path.read_text())
@@ -75,19 +78,19 @@ def main():
     table(lines, ['k', '新−舊救回比例 pp（配對95%CI）'], [[r['k'], ci(r['new_minus_old_pp'], r['ci_low'], r['ci_high'], True)] for r in rows('rescue_drift.csv')])
     lines += ['舊救回比例與hd_epic_video_gain_followups逐項重現：k8為60.9355 [57.3902,64.4932]%，k32為53.2003 [50.1362,56.3476]%。舊增益變化及救回CI的重現檢查、與原122B分析抽樣索引完全相同的檢查均已通過，見analysis_baseline_check.json。', '',
               '## Tokens與費用', '',
-              '12/8重讀[Google官方價格頁](https://cloud.google.com/model-garden/pricing)：Standard／Global每百萬tokens input US$4、cached input US$0.20、output含thinking US$20。以下為實測usage按官方價估算，非帳單；不抵扣。可見output與thinking只加總一次，cached為input子集。', '']
+              '12/8重讀[Google官方價格頁](https://cloud.google.com/model-garden/pricing)：Standard／Global每百萬tokens input US$4、cached input US$0.20、output含thinking US$20。以下為739個成功回應的已知usage按官方價估算，非帳單；逾時1筆usage不明，不以零填入其tokens／費用。可見output與thinking只加總一次，cached為input子集。', '']
     actual = rows('cost_actual.csv')
-    table(lines, ['條件', 'k', 'calls', 'input', 'cached', '可見output', 'thinking', '未抵扣 US$'],
-          [[r['condition'], r['k'], r['calls'], r['input_tokens'], r['cached_tokens'], r['output_tokens'], r['thinking_tokens'], f"{float(r['gross_usd']):.6f}"] for r in actual])
+    table(lines, ['條件', 'k', '實際嘗試', '主樣本calls', 'usage未知', 'input已知', 'cached已知', 'output已知', 'thinking已知', '已知 US$', '未知預留 US$'],
+          [[r['condition'], r['k'], r['calls'], r['primary_calls'], r['unknown_usage_attempts'], r['input_tokens'], r['cached_tokens'], r['output_tokens'], r['thinking_tokens'], f"{float(r['gross_usd']):.6f}", f"{float(r['unknown_billing_reserve_usd']):.6f}"] for r in actual])
     original = rows('cost_estimate.csv')
     estimated = sum(float(r['gross_historical_cache_usd']) for r in original)
     no_cache = sum(float(r['gross_no_cache_usd']) for r in original)
     pilot = json.loads((OUT / 'pilot_summary.json').read_text())
-    lines += [f'累計實際用量估算 **US${float(s["gross_usd"]):.6f}**，包含試跑US$1.4239748，未超過US$100上限。無未知計費，格式錯誤{s["format_errors"]}。', '',
-              f'原token估算（沿用原cache命中量）US${estimated:.6f}，假設50%抵扣US${estimated/2:.6f}；無cache US${no_cache:.6f}，假設抵扣US${no_cache/2:.6f}。50%抵扣僅為情境，不代表目前帳戶資格。兩片pilot曾外推全730calls約US${pilot["projected_730_usd_from_pilot"]:.3f}；實際與原cache估算差US${float(s["gross_usd"])-estimated:+.6f}。', '',
+    lines += [f'累計已知未抵扣用量估算 **US${float(s["gross_usd"]):.6f}**（包含試跑US$1.4239748及未選入主樣本的9筆成功回應US${float(s["superseded_gross_usd"]):.6f}）；另有1筆timeout未知費用，預留US${float(s["unknown_billing_reserve_usd"]):.6f}，保守總額上界 **US${float(s["gross_budget_envelope_usd"]):.6f}**，未超過US$100。格式錯誤{s["format_errors"]}；傳輸逾時1次，沒有把未知計費當成零。', '',
+              f'730筆主樣本本身US${float(s["primary_gross_usd"]):.6f}。同範圍的原token估算（沿用原cache命中量）US${estimated:.6f}，假設50%抵扣US${estimated/2:.6f}；無cache US${no_cache:.6f}，假設抵扣US${no_cache/2:.6f}。50%抵扣僅為情境，不代表目前帳戶資格。兩片pilot曾外推全730calls約US${pilot["projected_730_usd_from_pilot"]:.3f}；主樣本費用與原cache估算差US${float(s["primary_gross_usd"])-estimated:+.6f}。額外重收／未知費用另列，不混入此730筆估算比較。', '',
               '## 產出與驗證', '',
               '- per_field.csv：四條件共9,344筆新舊逐題配對、準確性與一致性。',
-              '- per_call.csv：730筆tokens、費用、延遲、日期、implicit cache與實際／預期wire hashes。',
+              '- per_call.csv：730筆主樣本tokens、費用、延遲、日期、implicit cache與實際／預期wire hashes；attempts_per_call.csv保留全部740嘗試與計費範圍。',
               '- accuracy_and_gain.csv、k_changes.csv、drift.csv、gain_change_drift.csv：主結果與新舊配對差。',
               '- rescue_rates.csv、rescue_drift.csv、per_video.csv、bootstrap_indices.npy：救回比例與可重現影片層級統計。',
               '- calls/、attempts/、full_raw_response_hashes.json：原始回應、開始紀錄與hash。',
@@ -95,7 +98,7 @@ def main():
               '- execution_order.json、pilot_execution_log.csv、calendar_audit.csv、full_events.jsonl：固定順序、試跑與實際日期紀錄。',
               '- pilot_report.md、pilot_summary.json、full_authorization_20261208.json：試跑結果與使用者核定紀錄。',
               '- 各manifest、source_provenance.json、artifacts_sha256.json：程式、原資料與產出的完整性證據。', '',
-              '只有本新結果資料夾新增／更新檔案；既有環境、原run結果、原影片與凍結requests未改。所有成功calls恰使用一次；未切換模型、provider、SDK、Batch API或生成參數。']
+              '所有原run結果、原影片、凍結requests與生成環境未改，沒有刪檔。主樣本每個預定case恰使用一次；058因時間中斷而整組重收的舊9成功也完整保留並計費，不宣稱沒有重複嘗試。20筆pilot不重跑；未切換模型、provider、SDK、Batch API或生成參數。']
     before = OUT / 'report_before_completed_full_run_20261208.md'
     if not before.exists():
         with before.open('x') as f:

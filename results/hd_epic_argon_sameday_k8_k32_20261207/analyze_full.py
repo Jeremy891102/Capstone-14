@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 from pilot_common import identity, parse_result, usage
+from collection_ledger import call_path, all_attempt_paths, review, unknown_reserve
 
 OUT = Path(__file__).resolve().parent
 FOLLOWUPS = OUT.parent / 'hd_epic_video_gain_followups_20261207'
@@ -134,15 +135,17 @@ def main():
     by_name = {identity(r): r for r in rows}
     order = json.loads((OUT / 'execution_order.json').read_text())['call_order']
     rows = [by_name[name] for name in order]
-    missing = [identity(r) for r in rows if not (OUT / 'calls' / (identity(r) + '.json')).exists()]
+    missing = [identity(r) for r in rows if not call_path(r).exists()]
     if missing:
         raise ValueError(f'Full analysis requires all 730 calls; {len(missing)} still missing')
     new = {(c, k): {} for c in CONDITIONS for k in KS}
     calls, fields, receipts = [], [], {}
+    primary_paths = set()
     calendar = defaultdict(list)
     exact_total = Decimal(0)
     for sequence, row in enumerate(rows, 1):
-        path = OUT / 'calls' / (identity(row) + '.json')
+        path = call_path(row)
+        primary_paths.add(str(path.relative_to(OUT)))
         r = json.loads(path.read_text())
         assert r['actual_wire_sha256'] == row['proposed_wire_sha256'] == r['expected_wire_sha256']
         assert r['snapshot_sha256'] == row['snapshot_sha256']
@@ -160,7 +163,7 @@ def main():
                     implicit_cache_hit=u['cached_tokens'] > 0, started_unix=r['started_unix'], finished_unix=r['finished_unix'],
                     start_eastern=start.isoformat(), end_eastern=end.isoformat(), date_eastern=start.date().isoformat(),
                     actual_wire_sha256=r['actual_wire_sha256'], expected_wire_sha256=row['proposed_wire_sha256'],
-                    retained_pilot=sequence <= 20)
+                    retained_pilot=sequence <= 20, collection_attempt=r.get('collection_attempt', 1), record_path=str(path.relative_to(OUT)))
         calls.append(call)
         calendar[row['report_id']].append(call)
         for position, fid in enumerate(row['field_ids'], 1):
@@ -171,12 +174,32 @@ def main():
             fields.append(dict(condition=row['condition'], k=row['k'], report_id=key[0], field_id=fid, call_id=row['call_id'], position=position,
                                target=truth[key], prediction=pred, old_prediction=op, correct=int(pred == truth[key]),
                                old_correct=int(op == truth[key]), answer_agrees=int(pred == op), date_eastern=call['date_eastern']))
-        receipts[path.name] = dict(file_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        receipts[str(path.relative_to(OUT))] = dict(file_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                                    raw_response_text_sha256=hashlib.sha256(r['raw_response_text'].encode()).hexdigest(),
                                    actual_wire_sha256=r['actual_wire_sha256'])
     for a in new.values():
         assert set(a) == set(truth)
-    assert exact_total <= Decimal(100), 'Gross cumulative budget exceeded'
+    attempt_rows = []
+    known_total, unknown_count = Decimal(0), 0
+    for path in all_attempt_paths():
+        r = json.loads(path.read_text())
+        u = r.get('usage')
+        cost = None
+        if u is not None:
+            assert usage(r['raw_response']['usageMetadata']) == u
+            cost = (Decimal(u['input_tokens'] - u['cached_tokens']) * 4 + Decimal(u['cached_tokens']) * Decimal('.2') + Decimal(u['output_including_thinking']) * 20) / 1000000
+            known_total += cost
+        else:
+            unknown_count += 1
+        attempt_rows.append(dict(record_path=str(path.relative_to(OUT)), condition=r['condition'], k=r['k'], call_id=r['call_id'],
+                                 report_id=r['report_id'], status=r['status'], primary=str(path.relative_to(OUT)) in primary_paths,
+                                 **{key:(u or {}).get(key) for key in ['input_tokens','cached_tokens','output_tokens','thinking_tokens']},
+                                 gross_usd=float(cost) if cost is not None else None,
+                                 unknown_billing_reserve_usd=unknown_reserve() if cost is None else 0,
+                                 api_latency_s=r['api_latency_s'], actual_wire_sha256=r['actual_wire_sha256']))
+    assert len(attempt_rows) == review()['max_total_model_attempts'] == 740 and unknown_count == 1
+    reserve = Decimal(str(unknown_reserve()))
+    assert known_total + reserve <= Decimal(100), 'Gross cumulative budget envelope exceeded'
     all_metrics = {'old': metrics(old, truth, videos, idx), 'new': metrics(new, truth, videos, idx)}
     accuracy, changes, rescues, drift, rescue_drift = [], [], [], [], []
     for stage, m in all_metrics.items():
@@ -227,11 +250,17 @@ def main():
     costs = []
     for c in CONDITIONS:
         for k in KS:
-            cs = [r for r in calls if r['condition'] == c and r['k'] == k]
-            costs.append(dict(condition=c, k=k, calls=len(cs), **{name:sum(r[name] for r in cs) for name in ['input_tokens','cached_tokens','output_tokens','thinking_tokens','gross_usd','api_latency_s']}))
+            cs = [r for r in attempt_rows if r['condition'] == c and r['k'] == k]
+            costs.append(dict(condition=c, k=k, calls=len(cs), primary_calls=sum(r['primary'] for r in cs),
+                              unknown_usage_attempts=sum(r['gross_usd'] is None for r in cs),
+                              unknown_billing_reserve_usd=sum(r['unknown_billing_reserve_usd'] for r in cs),
+                              **{name:sum(r[name] or 0 for r in cs) for name in ['input_tokens','cached_tokens','output_tokens','thinking_tokens','gross_usd','api_latency_s']}))
     primary = interval(*all_metrics['new']['gain', 'change'])
     summary = dict(completed_calls=730, videos=73, targets_per_condition_k=2336, format_errors=0,
-                   gross_usd=str(exact_total), budget_limit_usd=100, pilot_reused=20, new_calls_after_pilot=710,
+                   gross_usd=str(known_total), primary_gross_usd=str(exact_total), superseded_gross_usd=str(known_total-exact_total),
+                   unknown_usage_attempts=unknown_count, unknown_billing_reserve_usd=str(reserve), gross_budget_envelope_usd=str(known_total+reserve),
+                   model_api_attempts=len(attempt_rows), successful_model_responses=739, block_recollected='hdepic-dense-058',
+                   budget_limit_usd=100, pilot_reused=20, new_primary_cases_after_pilot=710, new_model_attempts_after_pilot=720,
                    bootstrap=dict(unit='video', draws=DRAWS, seed=SEED, indices_file='bootstrap_indices.npy', all_conditions_share_indices=True),
                    old_primary=verified['primary'], new_primary=primary, primary_change_drift=gain_drift,
                    main_conclusion_supported=primary[2] < 0, whole_cohort_single_day=len({c['date_eastern'] for c in calls}) == 1,
@@ -242,6 +271,7 @@ def main():
                        ('rescue_rates.csv', rescues), ('rescue_drift.csv', rescue_drift), ('calendar_audit.csv', calendar_rows), ('cost_actual.csv', costs)]:
         csv_save(name, data)
     csv_save('gain_change_drift.csv', [gain_drift])
+    csv_save('attempts_per_call.csv', attempt_rows)
     (OUT / 'full_raw_response_hashes.json').write_text(json.dumps(receipts, indent=2) + '\n')
     (OUT / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(summary, ensure_ascii=False, indent=2))
