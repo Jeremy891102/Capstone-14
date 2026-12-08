@@ -20,3 +20,7 @@
 2026-12-08：第3步獲使用者授權，新增run_remaining.py，重用原pilot_video_worker與原HTTP傳輸，不改原檔。4項新增防護測試RED→GREEN，連原7項共11 passed；完整cohort/order/實際runtime/730預定body hashes freeze離線通過。12/8官方價不變。預算含pilot$1.4239748，cap100gross。尚未發出本階段API，將於此checkpoint後啟動。
 
 2026-12-08：run_remaining.py --execute-remaining已嘗試，但SSH在認證前Connection refused，新增API0／未知計費0，原20成功完整。已詢問使用者確認原VM/SSH或新IP。full_transport_review_20261208.json記錄0API證據與舊marker hashes；run_remaining_after_network_review.py及新freeze離線通過20 retained/710 pending，可於SSH恢復後直接繼續，不需再授權。未刪改原marker或任何pilot原始檔。
+
+2026-12-08 使用者再次「繼續」，TCP/SSH已恢復。reviewed resume controller離線檢查20 retained/710 pending通過；將沿用既有授權接續，逐call核對原media、source、runtime與wire SHA，預算含pilot。
+
+正式收集已成功接續，最新狀態見full_status.json與full_events.jsonl。離線分析程式與final report產生器已準備；4項統計測試RED→GREEN，舊主結果−10.70205479 [−13.74143836,−7.70547945]、舊rescue k8/32與followups完全重現，bootstrap索引亦與原19a3b4a7矩陣逐元素相同。分析使用既有Anaconda numpy，未修改任何生成環境。
