@@ -66,6 +66,13 @@ retry=j(HIST/'argon_context_full_20261029/retry_history.json')
 b['failed_attempts']='至少'+str(sum('context7=' in r['call_id'] for r in retry))+'（full expansion已列；retained歷史2次未分條件）'
 b['retry_attempts']='至少6；完整數無紀錄'; b['total_attempts']='至少2342'
 for p in ['README.md','design.json','analyze_full.py','summary.json']:record(HIST/'argon_context_full_20261029'/p)
+if (OUT/'h2_time_evidence.json').exists():
+    extra=j(OUT/'h2_time_evidence.json')
+    b['date_evidence']='部分實際時間：8/2336 retained calls 有provider createTime；全run首末仍無紀錄，完成時間僅間接mtime'
+    b['recovered_call_count']=extra['direct_call_records_available']
+    b['first_recovered_call_start_not_full_minimum']=extra['first_observed_start']
+    b['last_recovered_call_finish_not_full_maximum']=extra['last_observed_finish']
+    b['followup_evidence']='h2_time_evidence.json; h2_time_followup.md'
 rows.append(b)
 nds=jl(PUB/'experiment_log.jsonl.gz')
 summary=j(PUB/'summary.json'); failures=summary['archived_failed_attempts']

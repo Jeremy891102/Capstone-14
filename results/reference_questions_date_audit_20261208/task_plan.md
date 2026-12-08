@@ -5,3 +5,5 @@
 3. 完成：report.md、CSV與離線驗證。交付：commit/push analysis/reference-questions-date-audit。
 
 限制：未呼叫模型API、未使用GPU、未重跑、未改既有結果。2026-12-08使用者再次強調只要時間與成本，沒有新增推論授權。
+
+Follow-up完成：H2 recovered retained call日期+mtime/Git/Vertex access查核；確切full-run首末因缺2328筆raw且認證受阻未解，已明標。

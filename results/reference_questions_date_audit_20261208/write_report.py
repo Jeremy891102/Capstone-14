@@ -37,7 +37,7 @@ lines += ['', '## 收集時期判定','',
 '**權重來源、Hub revision、當次本機權重路徑、vLLM 版本、Torch/Transformers 版本與 server 啟動 argv 均無歷史凍結紀錄。** 四格皆同 host=`dennis-juicy`、同 served alias 與 base_url；可證為本地服務，但不足以證明同一份權重與相同環境，所以本次不能無條件寫「本地固定權重，無 API 版本漂移風險」。沒有查得已記錄的 revision/環境差異，也沒有足夠證據排除差異。20261207 oracle 的 vLLM 0.33.0／權重目錄不適用於 11/17 reference，未回填。','',
 '四格 provider 設定相同：adapter_version=2、httpx=0.28.1、imageio_ffmpeg=0.8.1、frame_fps=2、max_height=352、min_height=64、video_token_budget=230000、max_payload_bytes=400000000、media_timeout_s=300；call runner policy 的 concurrency=2、timeout_s=900、max_attempts=3 等實際值逐 run 保留在 `runs.json#launch_settings`（這是 client policy，不是 server 啟動設定）。有影片輸入會依原片 geometry 降至不同 height，並非每次固定 352。','',
 '## 時間戳與證據層級','',
-'H1 及 H3/H4：逐 call 原始檔的 Unix epoch seconds 轉 UTC，第一與最後 **開始**、最大 **完成**分開計算；不是檔名日期。H3/H4 包含 retained subset 的原始時間，未以 expansion 或報告日期取代。H2：只有間接日期，明確缺首末 call。A/Q：使用既有原始 `calls/*.json#attempts[].started_at/ended_at` 查核摘要；每個首末 call 來源檔、run SHA256、原回應版本計數及 request generation 計數在 `prior_call_evidence.json` 和 `runs.json`，來源 commit 為 `0dfd467a`。Qwen 的原有 inventory 另驗證全部四格 attempts 與首 call。','',
+'H1 及 H3/H4：逐 call 原始檔的 Unix epoch seconds 轉 UTC，第一與最後 **開始**、最大 **完成**分開計算；不是檔名日期。H3/H4 包含 retained subset 的原始時間，未以 expansion 或報告日期取代。H2：完整run仍缺首末call；後續補查已恢復8筆retained原call的provider createTime，詳文末更正。A/Q：使用既有原始 `calls/*.json#attempts[].started_at/ended_at` 查核摘要；每個首末 call 來源檔、run SHA256、原回應版本計數及 request generation 計數在 `prior_call_evidence.json` 和 `runs.json`，來源 commit 為 `0dfd467a`。Qwen 的原有 inventory 另驗證全部四格 attempts 與首 call。','',
 '本次沒有把 VM 存檔位置當執行時區，也沒有用目前套件版本回填歷史。`source_hashes.csv` 對本次所讀檔案記錄 SHA256；來源位於其他工作樹或歷史 outputs，保留絕對路徑便於原工作區覆核，並非把這些既有結果複製修改。','',
 '## HD-EPIC 四格重跑估價：只估算，未執行','',
 '查價日期：**2026-12-08 America/New_York**。[Google 官方 Vertex／Agent Platform 價格頁](https://cloud.google.com/model-garden/pricing)（由 `https://cloud.google.com/vertex-ai/generative-ai/pricing` 重新導向）當日 Standard Global Argon，自 2026-12-01 起：輸入 US$4/M、cache read US$0.20/M、輸出含 reasoning US$20/M。未採 11/30 截止的舊價。50% 抵扣是本任務要求的假設情境；沒有確認目前帳戶資格，不能當保證折扣，也不能再疊上 Batch 50% 價。','',
@@ -53,4 +53,4 @@ f"| 有 caching：重播原實測命中量 | {tot['observed_cache_replay_usd']:.
 '既有同日重跑分支的 `pilot_summary.json` 只記錄 20-call pilot、phase3_started=false；這份日期稽核未恢復／擴大任何執行。12/07 pilot 也不能與另一日新收的 reference 四格宣稱「同日」。若要完整同日比較，需把正式 k8/k32 與本次規格的四格納入同一天的新排程；此處費用只含 reference 9,344 calls，不扣掉 pilot，不含 k8/k32，也沒有重算跨實驗共享命中的額外省款。','',
 '## 驗證與可重現','',
 '執行 `python3 results/reference_questions_date_audit_20261208/audit.py` 僅離線讀取既有檔案；程式不 import runner、不具模型或 GPU 呼叫。來源根目錄可用 CAPSTONE_HIST_OUTPUTS、CAPSTONE_WORKSPACE、CAPSTONE_REFERENCE_REPO 指定。再執行同目錄 `write_report.py` 排版。內建 assertions 驗證12格、題目集合、HD原始預測/正確數、Qwen6,112成功attempts、媒體SHA與token範圍；輸出 `verification.json`。完整來源缺口留白／明標，不以假設補值。','']
-(P/'report.md').write_text('\n'.join(lines))
+(P/'report.md').write_text('\n'.join(lines) + ('\n'+(P/'h2_time_followup.md').read_text() if (P/'h2_time_followup.md').exists() else ''))
