@@ -34,3 +34,7 @@
 ## 活躍執行（取代先前SSH阻擋狀態）
 
 SSH已恢復，run_remaining_after_network_review.py --execute-remaining正在原環境串行收集，local exec session_id=79958。最新計數/費用以full_status.json為準；full_events.jsonl含已落盤call journal。不可再啟動另一控制器。若需監看，write_stdin空字串輪詢此session。分析程式analyze_full.py（既有/opt/anaconda3/bin/python3）須待730齊全才跑；--verify-old已通過4項統計測試與舊索引/主結果/rescue重現。完成後build_final_report.py、遠端receipt同步、原資料與hash/費用獨立驗證、更新artifactmanifest、commit/push。
+
+## 休眠逾時覆核與完整區塊重收
+
+舊collector79958已exit1。369成功+1no_video k32 hdepic058逾時（180perf秒、wall3038秒；12:20:04 clamshell sleep證據）。無HTTP/usage，unknown reserve4.849664，known$26.7805812。保留058原9成功+1timeout全部原檔；只重收058完整10call block以恢復同時段配對，不查看效果挑選，試跑035/024仍原樣保留。主分析resolver=collection_ledger.call_path；058轉block_retries/.../attempt_2，其他維持calls/。已知費用須包含舊9成功.8319534，未知reserve另計。新controller run_remaining_after_sleep_timeout.py，worker video_worker_after_timeout.py；原API呼叫AST完全相同，4項ledger測試passed，離線360 primary retained/370 pending。正式unique仍730；總API attempts最終740（739有回應成功+1timeout），後續不得再次自動retry此block。用caffeinate -i限本程序期間防idle sleep，仍須Mac開蓋以保留原本機urllib/Python。

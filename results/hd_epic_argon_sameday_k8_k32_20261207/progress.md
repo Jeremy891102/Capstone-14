@@ -32,3 +32,7 @@
 收集檢查點：309/730成功，gross$22.8668798，closed raw檔由完整journal逐筆驗證、獨立Decimal計價與key掃描通過；收集仍在session79958執行。
 
 預先聲明同日敏感度：主分析73片2336題完全不變；另將12/8固定71片2272題作次要檢查，old也限同71片，10k影片bootstrap seed20261027且新舊全條件共索引。目的處理保留12/7兩片pilot導致整批跨日，不額外呼叫、不重跑、不根據效果挑樣本。尚未查看full-run效果，聲明在收集中。
+
+修正工具輸入失誤：誤在另一新目錄建立內容unused的placeholder；已原內容保留移至本次diagnostics，沒有刪檔、覆蓋任何使用者資料或影響實驗設定。多餘空目錄未刪除。
+
+收集中Mac關蓋休眠導致第370筆urllib180秒timeout，原9個058成功結果/timeout完整保留，不視未知計費為零。按既有人工覆核後單次重試規則，為保持同片連續性改成058整組10call重收（不是挑答案；尚未查看058準確率），其他成功/20pilot不重跑。ledger新schema將superseded9筆cost .8319534仍計費，unknown保守reserve4.849664加至cap100上界。所有原API構造/transport AST與原版一致；原timeout180/900、MEDIUM、max32768及body hashes不變。新4項ledger測試RED→GREEN，離線360保留主樣本/370待收通過。
