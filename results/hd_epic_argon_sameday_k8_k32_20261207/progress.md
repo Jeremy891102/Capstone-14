@@ -28,3 +28,5 @@
 收集檢查點：105/730成功，gross$8.2370082，closed raw檔由完整journal逐筆驗證、獨立Decimal計價與key掃描通過；收集仍在session79958執行。
 
 收集檢查點：208/730成功，gross$15.7680920，closed raw檔由完整journal逐筆驗證、獨立Decimal計價與key掃描通過；收集仍在session79958執行。
+
+收集檢查點：309/730成功，gross$22.8668798，closed raw檔由完整journal逐筆驗證、獨立Decimal計價與key掃描通過；收集仍在session79958執行。
