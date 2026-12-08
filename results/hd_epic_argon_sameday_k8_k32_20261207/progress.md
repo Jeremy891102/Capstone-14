@@ -26,3 +26,5 @@
 正式收集已成功接續，最新狀態見full_status.json與full_events.jsonl。離線分析程式與final report產生器已準備；4項統計測試RED→GREEN，舊主結果−10.70205479 [−13.74143836,−7.70547945]、舊rescue k8/32與followups完全重現，bootstrap索引亦與原19a3b4a7矩陣逐元素相同。分析使用既有Anaconda numpy，未修改任何生成環境。
 
 收集檢查點：105/730成功，gross$8.2370082，closed raw檔由完整journal逐筆驗證、獨立Decimal計價與key掃描通過；收集仍在session79958執行。
+
+收集檢查點：208/730成功，gross$15.7680920，closed raw檔由完整journal逐筆驗證、獨立Decimal計價與key掃描通過；收集仍在session79958執行。
