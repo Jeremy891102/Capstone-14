@@ -23,6 +23,14 @@
 - **temperature=0必須改稱「request/config傳入0」。** Google上述兩個模型頁均寫明自訂temperature/top_p/top_k會被忽略。因此本報告先前的0只證明輸入欄位，不能據此宣稱有效解碼temperature=0。有效內部數值仍無紀錄；現行文件是否完全對應歷史部署需另外的歷史版本證據。
 - Qwen3.5-122B與Qwen3-VL-Instruct不同：前者支援切換，我們的request明寫enable_thinking=false。[Qwen官方模型卡](https://huggingface.co/Qwen/Qwen3.5-122B-A10B#instruct-or-non-thinking-mode)。
 
+## Flash-Lite MEDIUM記憶的adapter追查（2026-12-07）
+
+- Azure上的HD-EPIC remaining-v2 E1/E3與E5 remaining60之snapshot/environment.json及run.sessions[].code均保存package source SHA-256 `da6eec0325d634dd15986d6fd4ff053a117eb717ef94befcf6de8290a0f8e9db`，與現在按snapshot.py定義逐路徑/內容計算的完整套件hash相同。因此這些批次的adapter版本可對回當時執行版。
+- 該版`/home/azureuser/Capstone-14/src/video_report/providers/vertex_gemini.py`只映射temperature/top_p/max_output_tokens/seed與JSON MIME，沒有加入thinkingConfig/thinkingLevel/thinkingBudget。JSONHTTP.post以json=body直接轉送，未再插入thinking。這些批次沒有client端顯式指定MEDIUM；並非僅由YAML缺欄位推定。
+- CC4D `/home/azureuser/cc4d_at/src/video_report/providers/vertex_gemini.py`的adapter檔hash與上述檔案相同，現存實作同樣沒有thinking注入；但完整套件hash為`740922d577cb586992079d52c7beacb53deebe646d70f41cb03757f571b2f781`，當時run則是`2a2f03721acaa1494a148e6edd3b4e871df0d072422352b8362bb59430dc3d2f`，尚不能宣稱完整歷史程式版本已驗證相同。
+- 在Capstone-14/scripts、HD-EPIC baseline outputs及cc4d_at下，靜態查閱1913份.py/.yaml/.yml/.log（每檔上限20MB），沒有thinkingLevel/thinking_level/thinkingConfig/thinking_config/enable_thinking/thinkingBudget/thinking_budget命中。這是有範圍的否定搜尋，不證明所有歷史批次皆無此設定。
+- 明確指定MEDIUM的證據目前在Argon的wire body；Flash-Lite沒有找到相同顯式證據。仍不能排除歷史服務端預設曾為MEDIUM；現行官方MINIMAL預設不是當時call的回傳值。此次僅靜態讀檔與雜湊，沒有執行adapter或呼叫API。
+
 ## 1. Flash-Lite 有沒有開 thinking？
 
 **原始request未指定thinking；現行官方預設為MINIMAL，模型支援可調thinking。** 歷史call的實際生效level未直接回傳，不能當作off。 HD-EPIC 與 CC4D 保留的 generation 沒有 thinkingConfig／enable_thinking；response.reasoning_tokens 為 null 或統計時填入 0，不能證明 thinking 關閉。HD-EPIC 主資料為 temperature 0、max_output_tokens 2048；CC4D 為 temperature 0、4096。
