@@ -42,3 +42,5 @@
 收集檢查點：413/730主樣本成功，known gross$30.5825370+unknown reserve$4.849664；所有423原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
 
 收集檢查點：500/730主樣本成功，known gross$36.9850914+unknown reserve$4.849664；所有510原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
+
+收集檢查點：602/730主樣本成功，known gross$43.9866222+unknown reserve$4.849664；所有612原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
