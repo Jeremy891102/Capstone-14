@@ -6,3 +6,5 @@
 2026-12-08 16:03:19 UTC：attempt2成功啟動唯一857步job，supervisor2974923、server2974929。實際TP4、utilization0.85、allocator override空；376個保留證據檔與原來源hash已在遠端啟動前驗證。16:05:56仍在載入，尚無新回應。read-only傳輸遇SSH中斷可保留每次archive後重試，不重啟推論。
 
 32B本次續跑終態：stopped；raw及報告已回存。未變更既有結果、未刪檔或下載權重。
+
+2026-12-08 16:23:26 UTC四GPU再出allocator OOM；新call92 cc4d-18_101__step12仍有效JSON、tokens76304符合預期，16:23:52停止。已回存並push0971fd1d。新91乾淨+原94=185，剩766；最後OOM raw保留但不採用。四GPU已釋放。未調參、未重試，未執行不完整951分析。額外有效性CSV及stopped_verification.json保存本次核對。
