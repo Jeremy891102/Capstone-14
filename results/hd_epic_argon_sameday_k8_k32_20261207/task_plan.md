@@ -28,3 +28,5 @@
 ## 2026-12-08 正式階段授權
 
 使用者「繼續跑吧」已授權第3步；保留20試跑，只新增71片710calls。現在已晚於午夜，按真實起跑時間記錄，不回填。仍保留12/7與12/8跨日期限制，但每影片兩條件連續同日。full_manifest_20261208.json凍結新控制器，原pilot程式／freeze／raw未改。11項付費防護測試通過，離線判定20 retained/710 pending。官方價12/8再次查證4/.2/20 USD/M。下一步：啟動並監看full_status.json，完成後進行10k配對bootstrap與正式report。
+
+目前外部阻擋：原Azure SSH port22拒絕，正式新calls=0。等待VM/SSH恢復或使用者提供新IP；不要重跑pilot、不要換環境。恢復後先只讀驗證原source/runtime/media，再以run_remaining_after_network_review.py --execute-remaining繼續。

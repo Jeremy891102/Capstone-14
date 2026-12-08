@@ -1,4 +1,4 @@
-20-call 同時段試跑全部成功：格式錯誤0、完整body hashes全數一致，未抵扣用量估算US$1.423975；成功結果已保留，現依授權閘門停止，等待是否執行其餘71部影片的確認。
+20-call試跑成功且保留；第3步已獲授權，但12/8啟動時原Azure SSH在認證前Connection refused，尚無新增模型請求，累計未抵扣用量估算仍US$1.423975。
 
 # HD-EPIC Argon 同時段重跑：離線稽核停止報告
 
@@ -284,3 +284,14 @@ input總數388,418與原相同20calls完全一致；此次cached64,094（原128,
 獨立以凍結evaluation_only.jsonl重算全部256筆條件×k×題目評分，與pilot_comparison.csv一致；使用Decimal按raw usageMetadata重算費用為US$1.4239748。已從Azure讀回10筆影片開始紀錄，與10筆無影片開始紀錄一併保留於attempts/；10筆影片最終結果的Azure／本機檔案SHA256逐位元組一致。calls/保留20筆原始回應，raw_response_hashes.json記錄回應及檔案hash。全部730個預定wire hashes、原始資料與執行程式freeze的事後核對仍通過。
 
 本輪產出另含：pilot_authorization.json、pilot_manifest_runtime_checked.json（正式執行freeze；pilot_manifest.json為保留的未執行草稿）、pilot_plan.json、execution_order.json、pilot_per_call.csv、pilot_per_field.csv、pilot_comparison.csv、pilot_execution_log.csv、pilot_summary.json、pilot_report.md、pilot_status.json、pilot_events.jsonl、remote_pilot_receipts.json。下一步只等待使用者決定是否授權第3步，沒有任何背景全跑。
+
+
+## 2026-12-08 正式階段：外部連線停止點
+
+使用者已授權其餘71部710calls。12/8官方價格再次確認為Standard/Global input4/cache0.2/output含thinking20 USD/M。11項離線防護測試通過，原20筆成功與所有原始資料保留，完整730calls與固定順序／預算累計核對通過。
+
+實際嘗試起跑時（已晚於午夜，按真實時間記錄），SSH等待第一個密碼提示前即回覆port22 Connection refused。其後直接TCP與BatchMode SSH只讀檢查亦拒絕；沒有遠端worker執行、沒有傳入payload、沒有新增模型API或未知計費。已向使用者請求恢復原VM/SSH，或提供重啟後的新IP；不能憑此判斷是VM停止、SSH服務或網路設定問題。
+
+所有失敗連線與開始marker保留。run_remaining_after_network_review.py僅變更新journal marker與freeze證據，AST比對確認API傳輸函式及其他執行邏輯與原full控制器一致；離線仍為20 retained/710 pending。恢復後可沿用本次授權，不需再批准同一階段。
+
+full_status.json為目前狀態；pilot_status.json與pilot_summary.json維持完整的試跑歷史結果。
