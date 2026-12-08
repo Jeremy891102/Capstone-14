@@ -13,9 +13,19 @@
 - `null`、缺欄位、無法連結到指定批次的值一律「無紀錄」。`temperature=0`、`do_sample=false`、reasoning_tokens=0/null 是不同證據；不互相代換。模型 config 的 transformers_version 是模型序列化版本，不能當 runtime 版本。
 - video_token_budget 與 max_model_len 是不同欄位；未將實際 prompt token 數當作預算。無影片條件仍可能保存 fps、processor 等未使用選項，不能據此宣稱送入影片或音訊。
 
+## 官方模型能力與參數語義更正（查核日2026-12-07）
+
+本節區分模型能力、官方預設與歷史request傳入值。原始thinking/temperature欄保留原證據；新增official_model_semantics與paper_*_description供論文表格使用。現行文件不保證歷史服務端預設相同，未以文件補造歷史回傳值。
+
+- **Qwen3-VL-8B/32B-Instruct應標為non-thinking Instruct checkpoint。** 前表只寫「thinking無紀錄」未充分表達模型屬性，現予更正。Instruct與Thinking是分開的後訓練權重；官方Instruct chat template沒有enable_thinking控制分支。因此不是在這個Instruct checkpoint上打開旗標就成為Thinking版。這不代表它不能推理或不能被提示寫出推理文字。[Qwen官方技術報告](https://arxiv.org/html/2511.21631v2)、[8B模型卡](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)、[32B模型卡](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)。
+- **Gemini 3.5 Flash-Lite支援可調thinking，預設MINIMAL。** 可選MINIMAL/LOW/MEDIUM/HIGH；不能寫「不支援thinking」或「disabled」。實驗參數未指定與現行官方預設分開註記。[Google官方模型頁](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite)。
+- **Argon的MEDIUM是預設，不是固定值。** 官方列出LOW/MEDIUM/HIGH；不支援MINIMAL或thinking_budget。HD-EPIC確實指定MEDIUM；CC4D未指定，若引用預設須註明是依官方文件解讀，並非call回應直接證明。[Google官方開發指南](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-argon)。
+- **temperature=0必須改稱「request/config傳入0」。** Google上述兩個模型頁均寫明自訂temperature/top_p/top_k會被忽略。因此本報告先前的0只證明輸入欄位，不能據此宣稱有效解碼temperature=0。有效內部數值仍無紀錄；現行文件是否完全對應歷史部署需另外的歷史版本證據。
+- Qwen3.5-122B與Qwen3-VL-Instruct不同：前者支援切換，我們的request明寫enable_thinking=false。[Qwen官方模型卡](https://huggingface.co/Qwen/Qwen3.5-122B-A10B#instruct-or-non-thinking-mode)。
+
 ## 1. Flash-Lite 有沒有開 thinking？
 
-**無紀錄，無法確認有開或關。** HD-EPIC 與 CC4D 保留的 generation 沒有 thinkingConfig／enable_thinking；response.reasoning_tokens 為 null 或統計時填入 0，不能證明 thinking 關閉。HD-EPIC 主資料為 temperature 0、max_output_tokens 2048；CC4D 為 temperature 0、4096。
+**原始request未指定thinking；現行官方預設為MINIMAL，模型支援可調thinking。** 歷史call的實際生效level未直接回傳，不能當作off。 HD-EPIC 與 CC4D 保留的 generation 沒有 thinkingConfig／enable_thinking；response.reasoning_tokens 為 null 或統計時填入 0，不能證明 thinking 關閉。HD-EPIC 主資料為 temperature 0、max_output_tokens 2048；CC4D 為 temperature 0、4096。
 
 證據：`CAPSTONE/argon_oracle/results/hd_epic_q40_v1_gemini35_flash_lite_20261020/data/all_model_inputs_outputs.jsonl.gz` 的 request.generation、response.usage.reasoning_tokens；`CAPSTONE/argon_oracle/results/cc4d_answer_types_v1_gemini35_flash_lite_20261103/**/run.json` 的 generation。
 
@@ -1197,7 +1207,7 @@
 - 122B 的下載 revision可確認為 `30cd92cba9707a9aba09d1e490ed4b66b78e9606`，但使用本機模型的server未固定revision參數；32B HD-EPIC回應紀錄中的revision為 `0cfaf48183f594c314753d30a4c4974bc75f3ccb`；8B為 `0c351dd01ed87e9c1b53cbc748cba10e6187ff3b`。不能把這些revision無條件套到其他資料集／無影片批次。
 - Qwen3-VL-32B 的API served alias是 `qwen3-vl-32b`；122B是 `qwen35-122b-int4-gate`。它們不構成供應商模型版本字串。CSV仍逐字保存API response.model，並明列alias性質。
 - JSON要求出現在prompt、normalized generation.response_format=json，或真正wire response_format/type、responseMimeType時分別記錄；schema缺失寫無紀錄，不能把prompt列出的key當作API response_schema。
-- 可用於 §2.3：明列各研究批次的生成上限與解碼方式，特別揭露32B混合HF/vLLM。附錄A可引用CSV逐條件日期與來源；不寫「所有模型均temperature=0」或「Flash-Lite thinking disabled」。
+- 可用於 §2.3：明列各研究批次的生成上限與解碼方式，特別揭露32B混合HF/vLLM。附錄A可引用CSV逐條件日期與來源；不寫「所有模型均有效temperature=0」或「Flash-Lite thinking disabled」；Qwen3-VL-Instruct應說明non-thinking checkpoint。
 
 ## 驗證與工作紀錄
 
