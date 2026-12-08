@@ -38,3 +38,5 @@
 收集中Mac關蓋休眠導致第370筆urllib180秒timeout，原9個058成功結果/timeout完整保留，不視未知計費為零。按既有人工覆核後單次重試規則，為保持同片連續性改成058整組10call重收（不是挑答案；尚未查看058準確率），其他成功/20pilot不重跑。ledger新schema將superseded9筆cost .8319534仍計費，unknown保守reserve4.849664加至cap100上界。所有原API構造/transport AST與原版一致；原timeout180/900、MEDIUM、max32768及body hashes不變。新4項ledger測試RED→GREEN，離線360保留主樣本/370待收通過。
 
 收集檢查點：385/730主樣本成功，known gross$28.5473170+unknown reserve$4.849664；所有395原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
+
+收集檢查點：413/730主樣本成功，known gross$30.5825370+unknown reserve$4.849664；所有423原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
