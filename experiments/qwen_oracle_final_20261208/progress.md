@@ -4,3 +4,5 @@
 16:00:54 UTC連線恢復，attempt1在遠端Python語法解析時失敗（embedded字串的\n被展開），因此未執行mkdir、驗證、Popen或GPU工作。原始失敗status/log保留。attempt2改用raw模板並對完整生成腳本ast.parse通過；新starter/finisher使用獨立attempt2 logs/status，仍持久鎖/marker保證單次啟動、原設定及857步。
 
 2026-12-08 16:03:19 UTC：attempt2成功啟動唯一857步job，supervisor2974923、server2974929。實際TP4、utilization0.85、allocator override空；376個保留證據檔與原來源hash已在遠端啟動前驗證。16:05:56仍在載入，尚無新回應。read-only傳輸遇SSH中斷可保留每次archive後重試，不重啟推論。
+
+32B本次續跑終態：stopped；raw及報告已回存。未變更既有結果、未刪檔或下載權重。
