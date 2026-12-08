@@ -13,6 +13,24 @@
 - `null`、缺欄位、無法連結到指定批次的值一律「無紀錄」。`temperature=0`、`do_sample=false`、reasoning_tokens=0/null 是不同證據；不互相代換。模型 config 的 transformers_version 是模型序列化版本，不能當 runtime 版本。
 - video_token_budget 與 max_model_len 是不同欄位；未將實際 prompt token 數當作預算。無影片條件仍可能保存 fps、processor 等未使用選項，不能據此宣稱送入影片或音訊。
 
+## 論文設定摘要表（更新2026-12-07）
+
+| 模型 | 資料集 | Thinking表列 | Temperature：原始傳入／紀錄值 | Max output tokens |
+|---|---|---|---|---|
+| Argon | HD-EPIC | MEDIUM（明確指定） | 未指定 | 32768 |
+| Argon | CC4D | MEDIUM（default；未顯式指定） | 0 | 8192 |
+| Flash-Lite | HD-EPIC | **MINIMAL（default；未顯式指定）** | 有影片0；無影片無紀錄 | 有影片2048；無影片無紀錄 |
+| Flash-Lite | CC4D | **MINIMAL（default；未顯式指定）** | 0 | 4096 |
+| Qwen3.5-122B | HD-EPIC | enable_thinking=false | 0 | 2048 |
+| Qwen3.5-122B | CC4D | enable_thinking=false | 0 | gate3/無影片4096；oracle8192；診斷2048 |
+| Qwen3-VL-32B-Instruct | HD-EPIC | Non-thinking checkpoint | HF：do_sample=false，temperature無紀錄；vLLM：0；無影片無紀錄 | 有影片2048；無影片無紀錄 |
+| Qwen3-VL-32B-Instruct | CC4D | Non-thinking checkpoint | 0 | 早期2048；k32/reference4096；oracle8192 |
+| Qwen3-VL-8B-Instruct | HD-EPIC | Non-thinking checkpoint | 有影片do_sample=false，temperature無紀錄；無影片無紀錄 | 有影片2048；無影片無紀錄 |
+
+- Flash-Lite表列依使用者確認更新為`MINIMAL (default)`，表示request未顯式指定、採官方預設的報告慣例；不是補造歷史call的回傳值。原始CSV thinking欄仍保留缺值，paper_thinking_description給出論文表列。
+- Argon/Flash-Lite的temperature欄是傳入值；現行Google文件指出自訂temperature會被忽略，不能寫成已驗證的有效temperature=0。
+- default依2026-12-07查閱的官方文件；明確指定、模型checkpoint屬性與預設推定分開標記。原始來源與歷史限制見後文。
+
 ## 官方模型能力與參數語義更正（查核日2026-12-07）
 
 本節區分模型能力、官方預設與歷史request傳入值。原始thinking/temperature欄保留原證據；新增official_model_semantics與paper_*_description供論文表格使用。現行文件不保證歷史服務端預設相同，未以文件補造歷史回傳值。
@@ -59,7 +77,7 @@
 
 - Argon × HD-EPIC：已讀 wire 生成設定在主批次各 k 與有／無影片間一致為 MEDIUM、32768，temperature/top_p 皆無紀錄；歷史 OpenRouter 與 Vertex 的 model ID、endpoint、JSON/reasoning 表示不同。時間窗口與影片內容本來就不同，不能當作參數漂移；不能因缺值稱全部設定一致。
 - Argon × CC4D：現有主批次 YAML／oracle 凍結 generation 均 temperature 0、8192、JSON；已直接補齊主批次call時間；thinking明確開關仍未見於所讀run/request，完全一致仍無法驗證。oracle 使用 step 視窗（k=2個欄位），主批次使用 full-report 視窗。
-- Flash-Lite：HD-EPIC 各已記錄 k 生成值為 0／2048，CC4D 各已記錄 k 為 0／4096；thinking、top_p 無紀錄。補查 no-video-control 分支已找到 HD-EPIC E1/E3/E5 的無影片回應；但未封存 wire generation，所以無法確認有／無影片的生成設定完全一致。
+- Flash-Lite：HD-EPIC 各已記錄 k 生成值為 0／2048，CC4D 各已記錄 k 為 0／4096；thinking參數未指定，論文表列MINIMAL（default）；top_p無紀錄。補查 no-video-control 分支已找到 HD-EPIC E1/E3/E5 的無影片回應；但未封存 wire generation，所以無法確認有／無影片的生成設定完全一致。
 - Qwen3-VL-32B × CC4D：2048／4096／8192 已構成生成設定差異；歷史 k32 的 video_token_budget=230000、解析度自適應，oracle 的 step clips 記錄480高。20261207 server 預設 top_p=0.8（request未指定），歷史 top_p 無紀錄；temperature 仍以request的0為準。
 - Qwen3-VL-32B × HD-EPIC：同一結果集合混有 HF 與 vLLM；vLLM 有 temperature=0/top_p=1，HF 不記 temperature；無影片 decoding 設定缺失。不能把差異全部歸因於 k 或是否有影片。
 - Qwen3-VL-8B × HD-EPIC：有影片 max_new_tokens=2048、do_sample=false；placement 等執行條件不同（見逐call config），無影片生成設定缺失，無法證實成對條件一致。
