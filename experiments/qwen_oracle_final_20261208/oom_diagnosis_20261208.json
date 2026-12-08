@@ -1,0 +1,91 @@
+{
+  "diagnosis_status": "hypotheses ranked; no new GPU experiment or setting change",
+  "facts": [
+    {
+      "run": "initial",
+      "report_id": "cc4d-15_29__step11",
+      "input_tokens": 70894,
+      "expected_input_tokens": 70894,
+      "output_tokens": 18,
+      "format_errors": [],
+      "max_input_tokens_in_other_successful_responses": 90424,
+      "max_sampled_KV_usage_percent": 24.6,
+      "allocator_oom_warnings": [
+        "[rank2]:[W1207 21:56:38.597465236 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 2820669440 bytes (free: 2247229440, total: 85125496832).",
+        "[rank3]:[W1207 21:56:38.857124299 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 2820669440 bytes (free: 2247229440, total: 85125496832).",
+        "[rank0]:[W1207 21:56:38.907662324 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2820669440 bytes (free: 2247229440, total: 85125496832).",
+        "[rank1]:[W1207 21:56:38.941359247 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 2820669440 bytes (free: 2247229440, total: 85125496832)."
+      ],
+      "fatal_OutOfMemoryError_count": 0,
+      "response_returned": true
+    },
+    {
+      "run": "continuation",
+      "report_id": "cc4d-18_101__step12",
+      "input_tokens": 76304,
+      "expected_input_tokens": 76304,
+      "output_tokens": 18,
+      "format_errors": [],
+      "max_input_tokens_in_other_successful_responses": 88344,
+      "max_sampled_KV_usage_percent": 14.5,
+      "allocator_oom_warnings": [
+        "[rank3]:[W1208 16:23:26.816299799 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 3036676096 bytes (free: 1502740480, total: 85125496832).",
+        "[rank2]:[W1208 16:23:26.040279236 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 3036676096 bytes (free: 1502740480, total: 85125496832).",
+        "[rank1]:[W1208 16:23:26.241664979 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 3036676096 bytes (free: 1502740480, total: 85125496832).",
+        "[rank0]:[W1208 16:23:26.298515560 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3036676096 bytes (free: 1502740480, total: 85125496832)."
+      ],
+      "fatal_OutOfMemoryError_count": 0,
+      "response_returned": true
+    }
+  ],
+  "fresh_retry_peak_GiB_per_GPU": 52.9207763671875,
+  "weights_GiB_per_GPU": {
+    "32B": 15.89,
+    "122B_GPTQ_Int4": 17.1
+  },
+  "32B_startup_profile_GiB_per_GPU": {
+    "KV_reserved": 22.43,
+    "peak_activation_profile": 28.81,
+    "CUDA_graph_profile": 0.37
+  },
+  "32B_allocator_overrides": null,
+  "122B_allocator": "expandable_segments:True,garbage_collection_threshold:0.75",
+  "122B_runtime_differences": [
+    "gpu_memory_utilization0.60 vs32B0.85",
+    "max_num_seqs1 andmax_num_batched_tokens8192 explicit",
+    "enforce_eager vs32B CUDAgraphs",
+    "GPTQ-Int4 anddifferent KV architecture/capacity"
+  ],
+  "clip_frames_range": [
+    24,
+    998
+  ],
+  "distinct_frame_counts": 255,
+  "ranked_hypotheses": [
+    {
+      "cause": "native allocator retained cache/fragmentation under variable video tensor shapes",
+      "assessment": "best-supported inference; fresh same-input success and late sequence failures support state dependence; not proven without allocator stats"
+    },
+    {
+      "cause": "fixed KV reservation plus dynamic activation/workspace headroom",
+      "assessment": "contributing pressure; observed KV occupancy did not approach full; this is not evidence of token-context overflow"
+    },
+    {
+      "cause": "live tensors/encoder cache retained by vLLM/PyTorch, including possible memory leak",
+      "assessment": "not excluded; no per-request allocated/reserved/snapshot available"
+    }
+  ],
+  "proposed_controlled_next_step": [
+    "Keep model,TP4,prompt,clip,480px,2fps,generation,max context unchanged",
+    "First test allocator flags alreadyused by122B; capture per-worker allocated/reserved/inactive_split_bytes andallocation retry counters after each call",
+    "Replay previously failing sequence, not only one fresh call; ifstillfailing adjustKV reservation after confirming full context capacity",
+    "Do not assume0.60 from122B will fit32B KV architecture; any proposed resource change remains untested"
+  ],
+  "official_sources": [
+    "https://docs.pytorch.org/docs/2.14/notes/cuda.html#memory-management",
+    "https://docs.pytorch.org/docs/2.14/generated/torch.cuda.memory.memory_stats.html",
+    "https://docs.vllm.ai/en/v0.33.0/configuration/conserving_memory/",
+    "https://docs.vllm.ai/en/v0.33.0/configuration/optimization/"
+  ],
+  "no_inference_started_this_analysis": true
+}
