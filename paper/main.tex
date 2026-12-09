@@ -112,6 +112,7 @@
 
 
 \subsection{Data}
+\label{sec:data}
 % Which datasets, why these, and what the questions look like.
 We use two egocentric kitchen video datasets, HD-EPIC~\citep{perrett2025hdepic} and CaptainCook4D
 (CC4D;~\citealp{peddi2024captaincook4d}), because both are annotated in
@@ -534,8 +535,7 @@ Qwen3-VL-32B & $0.44$ & $0.70$ & $0.84$ & $-0.54$ {\scriptsize [$-1.02,-0.09$]} 
 \section{Discussion and Limitations}
 % What should someone who builds with these models do differently after reading this?
 % What can we not claim, and why?
-% TODO:  CC4D selection has 57% of steps done wrong, the full data 32%.
-% What would the results look like at 32%?
+\textbf{CC4D selection.} Our CC4D subset has 57\% of performed steps done wrong, against 32\% over all usable recordings (\cref{sec:data}). Reweighting the accuracy on steps done right and done wrong to 32\%, the baseline of always answering ``done correctly'' rises from 43\% to 68\%, and Argon's accuracy on the yes/no question with the video (67.7\% at $k=8$ [64.3, 70.9]) no longer beats it; Qwen3-VL-32B reaches the baseline only by drifting to ``done correctly'' (59.5\% at $k=8$, 66.6\% at $k=\text{all}$). Balanced accuracy does not depend on the error rate, which is why we report it alongside accuracy.
 % TODO: Still open: clip versus prompt in the oracle test, a second model for the video gain on HD-EPIC,
 % why Qwen's answers collapse.
 
