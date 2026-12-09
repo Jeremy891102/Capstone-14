@@ -5,3 +5,5 @@
 準備時 SSH Connection refused，尚未把「排定」當作 GPU 已啟動；啟動程式必須先通過遠端磁碟／四GPU／SHA檢查。待 launch_events.jsonl 與 job.json 記錄實際狀態。
 
 2026-12-09: source commit61db26d1 pushed. Local finite launcher PID50955 waits for SSH; local collection monitor replaced50956 ->51380 to correct controller proc cmdline path, no GPU job changed. Added regression check; 7 tests and separate synthetic full951 integration check pass. Synthetic files remain outside formal experiment. Actual GPU launch is proven only by job.json; currently no receipt, SSH refused.
+
+2026-12-09T21:56:08Z: User requested proceed with current settings. Verified existing launcher50955 and collector51380 alive, no duplicate process launched. SSH still Connection refused; no remote job receipt and no new GPU inference confirmed.739 small ->7 large ->2 known OOM,203 clean retained. Launcher continues finite connection recovery; disk/GPU/SHA guards must pass before any model start.
