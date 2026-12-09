@@ -429,7 +429,6 @@ without the video, so its accuracy there only reflects how often it abstains.
 
 \subsection{When accuracy changes, what changes in the answers?}
 \label{sec:res_bias}
-% TODO (#10): balanced accuracy pooled over forward and reversed order, with a paired-difference interval, in Table 4.
 % TODO: create app:qwen122b from the Gate 3 audit (branch codex/qwen35-122b-gate3).
 
 \textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', until at $k=\text{all}$ it gives nearly this answer alone, with or without the video. A larger open model, Qwen3.5-122B, gives this answer already at $k=8$. Argon's yes/no answers barely move with $k$, but with the video it answers far fewer questions about steps that were never performed.}
@@ -437,8 +436,9 @@ without the video, so its accuracy there only reflects how often it abstains.
 \begin{table}[t]
 \caption{CC4D answers on the yes/no question ``Was the step done
 correctly?'', in \%, forward and reversed order pooled. ``Yes'' is the share of
-performed steps answered ``done correctly'' (true share: 43.3\%); ``Wrong
-steps'' is accuracy on performed steps done wrong; ``Hallucination'' is the
+performed steps answered ``done correctly'' (true share: 43.3\%); ``Wrong''
+is accuracy on performed steps done wrong; ``Bal.'' (balanced accuracy) is the mean
+of accuracy on steps done right and done wrong; ``Hallucination'' is the
 share of unperformed steps that get an answer other than
 \texttt{not\_visible}. The multi-choice ``What mistakes?'' question follows the
 same pattern: on steps with mistakes, Qwen3-VL-32B's accuracy falls from 11\%
@@ -447,19 +447,20 @@ at $k=8$ to 2\% at $k=\text{all}$.}
 \vskip 0.1in
 \begin{center}
 \begin{small}
-\begin{tabular}{@{}lllccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrcccc@{}}
 \toprule
-Model & Video & $k$ & Yes & Wrong steps & Halluc. \\
+Model & Video & $k$ & Yes & Wrong & Bal. & Halluc. \\
 \midrule
-Argon & with & 8 & 45.1 & 71.0 & 84.4 \\
- & & all & 44.4 & 69.7 & 38.9 \\
- & without & 8 & 40.9 & 56.5 & 93.1 \\
- & & all & 52.0 & 50.2 & 94.6 \\
+Argon & with & 8 & 45.1 & 71.0 & 68.6 & 84.4 \\
+ & & all & 44.4 & 69.7 & 67.2 & 38.9 \\
+ & no & 8 & 40.9 & 56.5 & 50.6 & 93.1 \\
+ & & all & 52.0 & 50.2 & 53.7 & 94.6 \\
 \midrule
-Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 90.7 \\
- & & all & 93.4 & 7.3 & 97.5 \\
- & without & 8 & 64.5 & 23.5 & 85.8 \\
- & & all & 97.1 & 3.7 & 100.0 \\
+Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 53.0 & 90.7 \\
+ & & all & 93.4 & 7.3 & 50.9 & 97.5 \\
+ & no & 8 & 64.5 & 23.5 & 44.7 & 85.8 \\
+ & & all & 97.1 & 3.7 & 50.9 & 100.0 \\
 \bottomrule
 \end{tabular}
 \end{small}
@@ -467,17 +468,16 @@ Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 90.7 \\
 \vskip -0.1in
 \end{table}
 
-\textbf{Qwen.} \Cref{tab:bias} shows Qwen3-VL-32B answering ``done correctly'' for 67\% of performed steps at $k=8$ and 93\% at $k=\text{all}$, against a true share of 43\%. Its accuracy on steps done wrong falls from 35\% to 7\%. Without the video the pattern is the same, so the collapse is not driven by what the model sees.
+\textbf{Qwen.} \Cref{tab:bias} shows Qwen3-VL-32B answering ``done correctly'' for 67\% of performed steps at $k=8$ and 93\% at $k=\text{all}$, against a true share of 43\%. Its accuracy on steps done wrong falls from 35\% to 7\%, and its balanced accuracy from 53.0 to 50.9 ($-2.1$ points [$-4.4, +0.2$]), i.e.\ chance. Without the video the pattern is the same, so the collapse is not driven by what the model sees.
 
 A larger open model does not avoid the collapse. Qwen3.5-122B (GPTQ-Int4, no thinking, forward order only) answers ``done correctly'' for 87.3\% of performed steps at $k=8$ and 88.8\% at $k=\text{all}$, with balanced accuracy of 50.0 and 50.7, i.e.\ chance. We checked that this is not a setup error: the full video reaches the model, the prompts and JSON mode match the Qwen3-VL-32B runs, the vision encoder is not quantized, and the model's step-duration answers track the true durations and change when the video is removed (Appendix~\ref{app:qwen122b}).
 
-\textbf{Argon.} Its share of ``done correctly'' answers stays near the truth with the video (45.1\% at $k=8$, 44.4\% at $k=\text{all}$), and its accuracy on steps done wrong barely moves (71.0\% to 69.7\%). What changes is how it treats unperformed steps: with the video, its hallucination rate falls from 84.4\% at $k=8$ to 38.9\% at $k=\text{all}$, so it answers \texttt{not\_visible} for 61\% of unperformed steps instead of 16\%. Without the video there is no such drop (93.1\% to 94.6\%), and its ``done correctly'' share rises from 40.9\% to 52.0\%. One explanation is that, given the whole report and the video together, Argon can check which recipe steps never appear; we have not tested this.
+\textbf{Argon.} Its share of ``done correctly'' answers stays near the truth with the video (45.1\% at $k=8$, 44.4\% at $k=\text{all}$), and its accuracy on steps done wrong barely moves (71.0\% to 69.7\%; balanced accuracy 68.6 to 67.2, a change of $-1.4$ [$-3.9, +1.0$]). What changes is how it treats unperformed steps: with the video, its hallucination rate falls from 84.4\% at $k=8$ to 38.9\% at $k=\text{all}$, so it answers \texttt{not\_visible} for 61\% of unperformed steps instead of 16\%. Without the video there is no such drop (93.1\% to 94.6\%), and its ``done correctly'' share rises from 40.9\% to 52.0\%. One explanation is that, given the whole report and the video together, Argon can check which recipe steps never appear; we have not tested this.
 
 
 \subsection{Does giving the model the right footage help?}
 \label{sec:res_oracle}
 % TODO: Qwen's oracle rows use an older prompt. Rerun with the same prompt, or say so.
-
 \textbf{No. The gain of oracle clips over $k=8$ comes from the prompt, not the clip, and the prompt changes how often Argon says a step was done correctly, not how well it finds mistakes.}
 
 An oracle call shows the model only the footage of the step it asks about, from 5\,s before the annotated start to 5\,s after the end, and uses a single-step prompt: one step per call and no recipe. To separate these factors we compare four conditions on 300 steps sampled by error group, each differing from its neighbor in one factor (\cref{tab:oracle}; details in Appendix~\ref{app:oracle}).
@@ -507,8 +507,8 @@ Answers ``done correctly'' & 44.3 & 47.0 & 56.3 & 56.3 \\
 \end{center}
 \vskip -0.1in
 \end{table}
-
 Replacing the full video with the clip changes balanced accuracy by $-0.4$ points [$-6.5, +6.2$], and asking one step instead of eight by $-0.3$ [$-4.3, +3.5$]. The one clear change comes with the prompt: the share of ``done correctly'' answers rises by 9.3 points [$+5.1, +13.7$], so accuracy rises on steps done correctly and falls slightly on steps done wrong, for a net $+3.7$ [$-0.8, +8.5$] in balanced accuracy. The single-step prompt also drops the recipe, and on steps whose only error is Order, accuracy falls from 63.6\% to 30.3\% even with the full video.
+
 
 \subsection{What do we see inside the model?}
 \label{sec:res_attention}
@@ -518,16 +518,45 @@ Replacing the full video with the clip changes balanced accuracy by $-0.4$ point
 
 \subsection{How much does one call return?}
 \label{sec:res_yield}
-% TODO: This is the question in the title.
+% This is the question in the title.
 % Correct answers per call against k, with the video and after subtracting the no-video run.
 % Cost per correct answer.
+\textbf{The video adds more correct answers per call as $k$ grows, even though each question gains less from it.} \Cref{tab:yield} multiplies the video gain of \cref{sec:res_video} by the number of questions in a call. On HD-EPIC, Argon's video adds 0.33 correct answers per call at $k=1$, 2.73 at $k=8$ and 7.51 at $k=32$, although the gain per question falls from 34.2 to 23.5 points between $k=8$ and $32$. The same holds for Qwen3.5-122B and Qwen3-VL-32B. Flash-Lite gains little from $k=8$ to $32$ ($0.99$ to $1.14$), and Qwen3-VL-8B's yield at $k=32$ is not distinguishable from zero. On CC4D, Argon's video adds 12.4 answers per call when the whole report is asked at once (53 questions on average). Qwen3-VL-32B is the exception: its yield stops growing after $k=16$ and is negative at $k=\text{all}$ ($-0.54$ [$-1.02,-0.09$]), so one call with the whole report returns fewer correct answers with the video than without it.
+\begin{table}[t]
+\caption{Correct answers per call that the video adds: $k$ times the video gain. HD-EPIC uses the nominal $k$; on CC4D calls hold a variable number of questions, so the value is the total gain divided by the number of calls (53 questions per call at $k=\text{all}$). Brackets are 95\% bootstrap intervals over videos (HD-EPIC) or recordings (CC4D). Flash-Lite was run without the video at $k \in \{1, 8, 32\}$ only.}
+\label{tab:yield}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+HD-EPIC & $k=1$ & $k=8$ & $k=16$ & $k=32$ \\
+\midrule
+Argon & $0.33$ & $2.73$ & $4.79$ & $7.51$ {\scriptsize [$6.56,8.45$]} \\
+Qwen3.5-122B & $0.18$ & $1.47$ & $2.66$ & $4.53$ {\scriptsize [$3.73,5.37$]} \\
+Qwen3-VL-32B & $0.11$ & $0.65$ & $0.97$ & $1.75$ {\scriptsize [$1.03,2.48$]} \\
+Qwen3-VL-8B & $0.06$ & $0.33$ & $0.33$ & $0.49$ {\scriptsize [$-0.27,1.26$]} \\
+Flash-Lite & $0.10$ & $0.99$ & -- & $1.14$ {\scriptsize [$0.48,1.81$]} \\
+\midrule
+CC4D & $k=8$ & $k=16$ & $k=32$ & $k=\text{all}$ \\
+\midrule
+Argon & $2.06$ & $3.36$ & $6.24$ & $12.35$ {\scriptsize [$10.55,14.17$]} \\
+Qwen3-VL-32B & $0.44$ & $0.70$ & $0.84$ & $-0.54$ {\scriptsize [$-1.02,-0.09$]} \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
 
 \section{Discussion and Limitations}
 % What should someone who builds with these models do differently after reading this?
 % What can we not claim, and why?
 % TODO:  CC4D selection has 57% of steps done wrong, the full data 32%.
 % What would the results look like at 32%?
-% TODO: Still open: a second model for the video gain on HD-EPIC,
+% TODO: Still open: clip versus prompt in the oracle test, a second model for the video gain on HD-EPIC,
 % why Qwen's answers collapse.
 
 \section{Conclusion}
@@ -583,7 +612,6 @@ temperature $0$). Qwen3-VL-32B on CC4D runs with a context length of
 
 % TODO: prompt templates (k-sweep, no-video, single-step oracle).
 \section{Additional Results}
-
 \subsection{Oracle clips}
 \label{app:oracle}
 \textbf{All performed steps.} The oracle run covers all 951 performed steps whose annotated start and end are known. On the 753 steps without an Order error, oracle clips with the single-step prompt beat the full video at $k=8$ by 4.2 points in balanced accuracy [$+0.8, +7.4$].
