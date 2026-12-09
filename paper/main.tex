@@ -1,0 +1,637 @@
+%%%%%%%% ICML 2025 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+% hyperref makes hyperlinks in the resulting PDF.
+% If your build breaks (sometimes temporarily if a hyperlink spans a page)
+% please comment out the following usepackage line and replace
+% \usepackage{icml2025} with \usepackage[nohyperref]{icml2025} above.
+\usepackage{hyperref}
+
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+% \usepackage{icml2025}
+
+% If accepted, instead use the following line for the camera-ready submission:
+\usepackage[accepted]{icml2025}
+
+%\usepackage{icml2025}
+
+% For theorems and such
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+\icmltitlerunning{Submission and Formatting Instructions for ICML 2027}
+
+\begin{document}
+
+% TODO: CHANGE TITLE?
+% ALTERNATIVES: 
+% 1) One Video, Many Questions: Stress-Testing Frontier Video-Language Models on Report Filling
+% 2) How Many Questions About a Video Can Frontier Models Answer at Once?
+\twocolumn[
+\icmltitlerunning{How Much Can a Video-Language Model Tell You in One Call?}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+% Order among the three of you: you decide.
+% The author list is locked at the abstract deadline (Jan 14). Order can still change after.
+\icmlauthor{Jeremy Hsu}{equal,nyu}
+\icmlauthor{Desmond Peng}{equal,nyu}
+\icmlauthor{Harvey Yang}{equal,nyu}
+\icmlauthor{Dennis M.~Nenno}{emb}
+\end{icmlauthorlist}
+
+\icmlaffiliation{nyu}{New York University, New York, NY 10003, USA}
+\icmlaffiliation{emb}{Embarcadero Labs, 29 Little West 12th Street, New York, NY 10014, USA}
+
+\icmlcorrespondingauthor{Dennis M.~Nenno}{dennis@embarcaderolabs.com}
+
+% TODO: pick keywords
+\icmlkeywords{video-language models, video question answering, evaluation}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{\icmlEqualContribution}
+
+\begin{abstract}
+% Write this last. One paragraph, 4--6 sentences:
+% the problem, what we did, the main finding with one number, why it matters.
+\end{abstract}
+
+\section{Introduction}
+% What is the problem, in one paragraph a non-expert can follow?
+% Why does it matter, and to whom?
+% What did we do, and what are the two or three things we found?
+% Figure 1: the one figure a reader should remember. Which is it?
+
+\section{Related Work}
+% Which three to five papers come closest? What do they show?
+% What do we do that they do not?
+
+\section{Setup}
+% Enough detail that someone else could rerun it. The rest goes in the appendix.
+
+
+\subsection{Data}
+% Which datasets, why these, and what the questions look like.
+We use two egocentric kitchen video datasets, HD-EPIC~\citep{perrett2025hdepic} and CaptainCook4D
+(CC4D;~\citealp{peddi2024captaincook4d}), because both are annotated in
+detail. HD-EPIC uses a single question format, so changing how many questions share a call does not also change the mix of formats in that call. CC4D annotates steps done wrong and unperformed steps, which lets
+us study answer bias and hallucination. We call one video together with its
+set of questions a \emph{report}. \cref{tab:data} summarizes both datasets
+and the subsets we use.
+
+\textbf{HD-EPIC} comes with a 5-way multiple-choice VQA benchmark. For each video, we take the shortest contiguous window that contains 40 benchmark questions, capped at 15 minutes, and use it as the clip. From each window we draw 32 action temporal localization questions in a seeded random order; the 73 videos with at least 32 such questions form our subset.
+
+\textbf{CC4D} contains recordings of people following recipes, annotated with step boundaries, the dependencies between steps, and the type and description of each error. It has no set of questions, so we write questions from these annotations. For every step, we ask whether it was done correctly (yes/no), which errors it contains (multiple choice over error types, possibly none), and how many seconds it took. For the whole recording, we ask whether the order was violated, how many steps were done, the total duration, and which step took longest. The clip runs from the start of the recording to 5\,s after the last annotated step. 
+
+Some steps are in the recipe but were never performed. We still ask about them; the correct answer is \texttt{not\_visible}, which every question accepts. A concrete answer to a step that was not performed counts as a \emph{hallucination}.
+
+To have enough wrongly performed steps, we keep only recordings with at least 8 performed steps and at least 4 steps done wrong and 4 done correctly. \textbf{This selection raises the share of performed steps done wrong to 57\%, against 32\% over all usable CC4D recordings}, so always answering ``done correctly'' scores only 43\% on our subset.
+
+\begin{table}[t]
+\caption{Datasets and the subsets we use. Clip lengths and questions per
+report are medians with ranges in parentheses. Steps done wrong is the share
+of performed steps.}
+\label{tab:data}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & HD-EPIC & CC4D \\
+\midrule
+Full dataset & 41\,h, 9 kitchens, & 384 recordings, \\
+ & 26K questions & 94.5\,h, 24 recipes \\
+Videos used & 73 & 64 (19 recipes) \\
+Clip (min) & 8.3 (3.4--14.8) & 12.2 (3.9--22.7) \\
+Questions / report & 32 & 53 (31--79) \\
+Formats & 5-way choice & yes/no, seconds, \\
+ & & integer, choice, \\
+ & & multi-choice \\
+Questions from & official VQA & annotations \\
+Steps done wrong & -- & 57\% (540/952) \\
+Unperformed steps & -- & 108 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+
+\subsection{Task and Conditions}
+% What goes into one call, and what comes out?
+\textbf{One call.} Each call contains, in order, a system prompt, one video
+clip, and $k$ questions from the same report, each with its options or answer
+format. The model returns one JSON object that maps each question ID to an
+answer. The video always comes before the questions. Calls are independent:
+no conversation history is kept, and every call sends the same clip again.
+
+\textbf{Questions per call ($k$).} We split a report's questions, in a fixed
+order, into consecutive blocks and answer each block in one call. $k=1$ asks
+one question per call; $k=\text{all}$ asks the whole report at once. On
+HD-EPIC, $k \in \{1, 4, 8, 16, 32\}$, where $k=32$ is the whole report; on
+CC4D, $k \in \{8, 16, 32, \text{all}\}$. Only the grouping changes across $k$:
+the video bytes, prompts, question text, options, question order and
+generation settings are identical and frozen before any call. Each question
+is therefore asked once at every $k$, and results are paired by question.
+
+\textbf{Question order.} On CC4D every $k$ is run in both forward and reversed
+order, so a question at position $p$ in the forward run sits at position
+$k+1-p$ in the reversed run. This measures the effect of position on the same
+question, without mixing in question difficulty.
+
+\textbf{No video.} We rerun every $k$ on both datasets with the video removed
+and the text unchanged. Accuracy with video minus accuracy without it is the
+\emph{video gain}.
+
+\textbf{Reference questions.} Each call answers one target question, alone or
+with the other 7 questions of its $k=8$ block shown as unanswered references,
+with and without video. $D = \Delta^{\text{video}} - \Delta^{\text{no video}}$,
+where $\Delta$ is the accuracy gain from the references; $D>0$ means the
+references help more when the video is present. 
+
+\subsection{Models}
+\label{sec:models}
+
+We evaluate two proprietary and three open models (\cref{tab:models}). The proprietary models are Gemini~4 Argon (\emph{Argon}) and Gemini~3.5 Flash-Lite (\emph{Flash-Lite}), called through Google's Vertex AI online API. The open models are Qwen3-VL-8B-Instruct and Qwen3-VL-32B-Instruct~\citep{qwen3vl}, and Qwen3.5-122B-A10B~\citep{qwen35}, a mixture-of-experts model with 122B parameters, of which 10B are active per token, that we run from its official GPTQ 4-bit checkpoint. The open models run on four A100 80\,GB GPUs with a 262,144-token context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models, which use Hugging Face Transformers.
+
+Argon reasons before answering, at the medium thinking level on both datasets. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs. The Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and we run Qwen3.5-122B with thinking turned off. Every model returns one JSON object, and the open models decode greedily\todo{S2: confirm for the Qwen3-VL no-video runs}. Output limits range from 2,048 to 32,768 tokens depending on the run\todo{S3: confirm no answer hit its token limit}; Appendix~\ref{app:settings} lists every setting by model, dataset and run.
+
+\textbf{Video input.} Videos are sampled at 2 frames per second without audio. The Gemini models receive the clip at 480 pixels high. For the open models we keep every sampled frame: on HD-EPIC frames are 480$\times$480, and on CC4D at most 352 pixels high with a budget of 230,000 video tokens per call. The longest call of each dataset fits in the context window, so no frames are dropped. Video settings are fixed per model and dataset and identical across all values of $k$.
+
+\textbf{Which models on which data.} All five models are run on HD-EPIC at every $k$, with and without the video; Flash-Lite without the video only at $k \in \{1, 8, 32\}$. On CC4D we run Argon and Qwen3-VL-32B at every $k$ in both question orders, and Qwen3.5-122B at $k=8$ and $k=\text{all}$ in forward order only, to test whether a larger open model avoids the collapse in \cref{sec:res_bias}.
+
+\begin{table}[t]
+\caption{Models. ``Thinking'' is the reasoning setting in our runs.}
+\label{tab:models}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Model & Access & Weights & Thinking \\
+\midrule
+Gemini 4 Argon & API & -- & medium \\
+Gemini 3.5 Flash-Lite & API & -- & minimal \\
+Qwen3.5-122B-A10B & vLLM & GPTQ Int4 & off \\
+Qwen3-VL-32B-Instruct & vLLM, HF & BF16 & none \\
+Qwen3-VL-8B-Instruct & HF & BF16 & none \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\subsection{Scoring and Controls}
+\label{sec:scoring}
+% When does an answer count as correct?
+% What do we compare against?
+\textbf{Correctness.} Each question is scored correct or incorrect. Missing answers, malformed answers and unparsable responses count as incorrect and stay in the denominator.
+\cref{tab:scoring} gives the rule for each format.
+\begin{table}[t]
+\caption{When an answer counts as correct.}
+\label{tab:scoring}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}lp{0.58\columnwidth}@{}}
+\toprule
+Format & Correct when \\
+\midrule
+Choice & the option matches \\
+Yes/no & the value matches \\
+Multi-choice & the set of options matches exactly; the empty set means no error \\
+Integer & exactly equal \\
+Seconds & $|\hat{y} - y| \le \max(2\,\text{s},\, 0.25\,y)$ \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\textbf{Unperformed steps.} For a CC4D step that was not performed, only \texttt{not\_visible} is correct. These questions are excluded from accuracy and reported as the \emph{hallucination rate}: the share answered with a concrete answer instead. Answering \texttt{not\_visible} for a performed step counts as incorrect.
+
+\textbf{Baselines.} Chance differs widely across formats (50\% for yes/no, near 0 for an exact multi-choice match), and CC4D answers are unevenly distributed: always answering ``done correctly'' scores 43\% on our subset. Besides raw accuracy we therefore report \emph{normalized accuracy}, $(\text{accuracy} - b)/(1 - b)$ with $b = \max(\text{chance}, \text{majority})$, where the majority baseline always gives the most common answer. Zero matches the baseline and negative values fall below it. For seconds and integer questions, $b$ is the accuracy of always giving the most common value under the same tolerance.
+
+\textbf{Statistics.} All comparisons between conditions are paired by question. 95\% confidence intervals come from a bootstrap that resamples videos (HD-EPIC) or recordings (CC4D), since questions about the same video are correlated. Trends in position and $k$ are estimated with logistic regression, with standard errors clustered by video. For each research question we fix a few primary comparisons in advance and correct them for multiple comparisons with the Holm method; breakdowns by format or position are exploratory.
+
+\section{Results}
+% One subsection per question the paper answers.
+% You choose which questions, and in what order.
+% Start each subsection with the answer in one sentence, then show the evidence.
+%
+% Candidate questions:
+%   What happens to accuracy as more questions share a call?
+%   How much of the accuracy comes from the video?
+%   When accuracy changes, what changes in the answers?
+%   Does giving the model the right footage help?
+%   What do we see inside the model?
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/accuracy_k.png}
+\caption{Accuracy against the number of questions per call ($k$). Left:
+HD-EPIC, four models, the same 2,336 questions at every $k$. Right: CC4D,
+ordinary questions, forward and reversed order pooled. Bands are 95\%
+bootstrap intervals over videos (HD-EPIC) or recordings (CC4D).}
+\label{fig:accuracy_k}
+\end{figure}
+
+\subsection{What happens to accuracy as more questions share a call?}
+\label{sec:res_k}
+% TODO (#9): "Question order does not matter" holds for accuracy, but do the answers themselves change
+% between forward and reversed order? Add per-question answer agreement and a position slope.
+% TODO: redraw Fig. 1 (left) with Qwen3.5-122B as a fifth model, and update its caption ("four models" -> "five models").
+% TODO: Holm p-value for Qwen3.5-122B's k=8->32 drop.
+
+\textbf{On HD-EPIC, accuracy drops from $k=8$ to $32$ for every model. Below $k=8$ the models differ, and only Argon gains clearly from packing questions together. On CC4D, asking the whole report at once costs at most about 2 points relative to $k=8$, a drop that does not survive correction for multiple comparisons.}
+
+\textbf{HD-EPIC.} \cref{fig:accuracy_k} (left) shows the same 2,336 questions
+at every $k$, and \cref{tab:k_diff} gives the paired differences. From $k=8$ to $32$
+all five models drop, by 3.0 to 8.3 points, and every interval excludes zero; the four
+drops tested in advance remain significant after Holm correction
+($p_{\text{Holm}} \le 0.009$; \cref{sec:scoring}). Below $k=8$ the models
+differ. Only Argon improves clearly from $k=1$ to $8$ ($+6.4$ points), and by $k=32$ it is
+back near its one-question level ($+1.2$, interval including zero). The others stay
+roughly flat up to $k=8$; by $k=32$, Flash-Lite and the two Qwen3-VL models end 3--7 points
+below $k=1$, and Qwen3.5-122B 1.5 points below (interval including zero).
+\cref{sec:res_video} shows that Argon's rise from $k=1$ to $8$ comes from the text of the
+prompt rather than from the video.
+
+\begin{table}[t]
+\caption{Paired accuracy differences on HD-EPIC, in points. Column $a-b$ is
+accuracy at $k=a$ minus $k=b$; brackets are 95\% bootstrap intervals over
+videos.}
+\label{tab:k_diff}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & $8-1$ & $32-8$ & $32-1$ \\
+\midrule
+Argon & $+6.4$ & $-5.2$ & $+1.2$ \\
+ & {\scriptsize [$+4.3,+8.4$]} & {\scriptsize [$-7.4,-3.0$]} & {\scriptsize [$-1.2,+3.5$]} \\[2pt]
+Flash-Lite & $+2.0$ & $-8.3$ & $-6.3$ \\
+ & {\scriptsize [$+0.0,+4.0$]} & {\scriptsize [$-11.0,-5.7$]} & {\scriptsize [$-9.0,-3.7$]} \\[2pt]
+Qwen3.5-122B & $+1.8$ & $-3.3$ & $-1.5$ \\
+ & {\scriptsize [$-0.2,+3.7$]} & {\scriptsize [$-4.6,-2.0$]} & {\scriptsize [$-3.5,+0.5$]} \\[2pt]
+Qwen3-VL-32B & $-0.3$ & $-3.0$ & $-3.3$ \\
+ & {\scriptsize [$-2.4,+1.6$]} & {\scriptsize [$-5.0,-1.0$]} & {\scriptsize [$-5.4,-1.2$]} \\[2pt]
+Qwen3-VL-8B & $+0.1$ & $-3.4$ & $-3.3$ \\
+ & {\scriptsize [$-2.2,+2.4$]} & {\scriptsize [$-5.5,-1.2$]} & {\scriptsize [$-5.5,-1.0$]} \\[2pt]
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly, neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not matter either: forward and reversed runs differ by less than 2 points. The two models sit at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/video_gain.png}
+\caption{Video gain (accuracy with the video minus accuracy without it, in points) against the number of questions per call ($k$). Left: HD-EPIC, Argon. Right: CC4D, Argon and Qwen3-VL-32B. The gray line marks zero. Bands are 95\% paired bootstrap intervals over videos (HD-EPIC) or recordings (CC4D).} \label{fig:video_gain}
+\end{figure}
+
+\subsection{How much of the accuracy comes from the video?}
+\label{sec:res_video}
+% TODO: "rely on the video less": the video gain also shrinks when accuracy without the video rises.
+% Check per question: of the questions answered wrong without the video, how many does the video fix at each k?
+% TODO: Say why the other questions carry cues, i.e. the share of wrong options that are another question's correct time range
+% TODO: The runs with and without video were collected on different dates (k=1 spot check: some points apart).
+% Say so, or rerun k=8 and k=32 together.
+% TODO: We also have Flash-Lite without video at k=1, 8 and 32. Does it show the same drop?
+
+\textbf{The gain from $k=1$ to $8$ comes from the text, not the video. Beyond $k=8$, the video fixes fewer of the questions that the text alone gets wrong: on HD-EPIC, all five models lose video gain from $k=8$ to $32$, four of them significantly. When Qwen3-VL-32B is asked the whole report at once, it does no better with the video than without it. Reference questions help or hurt depending on the dataset, but equally with and without the video.}
+
+\begin{table}[t]
+\caption{Video gain on HD-EPIC (accuracy with the video minus accuracy without it, in points), same 2,336 questions at every $k$. The last column is the paired change from $k=8$ to $32$; brackets are 95\% bootstrap intervals over videos. Flash-Lite was run without the video at $k \in \{1, 8, 32\}$ only.}
+\label{tab:video_gain}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & $k=1$ & $k=8$ & $k=32$ & $32-8$ \\
+\midrule
+Argon & $33.5$ & $34.2$ & $23.5$ & $-10.7$ {\scriptsize [$-13.7,-7.7$]} \\
+Flash-Lite & $10.2$ & $12.3$ & $3.6$ & $-8.8$ {\scriptsize [$-11.6,-5.9$]} \\
+Qwen3.5-122B & $18.0$ & $18.3$ & $14.2$ & $-4.2$ {\scriptsize [$-6.8,-1.5$]} \\
+Qwen3-VL-32B & $11.3$ & $8.1$ & $5.5$ & $-2.7$ {\scriptsize [$-5.2,-0.1$]} \\
+Qwen3-VL-8B & $6.0$ & $4.2$ & $1.5$ & $-2.6$ {\scriptsize [$-5.6,+0.3$]} \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracy without the video rises about as much as accuracy with it ($+5.7$ and $+6.4$ points), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks by 10.7 points ($p_{\text{Holm}} < 0.001$). The drop is not specific to Argon: all five models lose video gain over this range, and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with. Flash-Lite shows the cleanest case: its accuracy without the video barely moves ($+0.4$ points from $k=1$ to $32$), so the loss is entirely on the video side.
+
+A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we take the questions a model gets wrong without the video and count how many the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ the rescue rate falls for all five models, with every interval excluding zero. On a fixed set of questions, those answered wrong without the video at $k=1$, it falls by 6.6 points for Argon, 9.3 for Flash-Lite and 2.9 for Qwen3.5-122B; for the two smaller Qwen models the interval touches or includes zero. The share of questions the video turns from right to wrong does not change. As $k$ grows, the video therefore fixes fewer of the questions it could fix at smaller $k$.
+
+Accuracy without the video keeps rising with $k$ (Argon: 26.5\% at $k=1$ to 37.8\% at $k=32$), so the other questions in a call carry cues that work without watching. One cue is elimination: the five options of a question are time ranges in the same video, and a wrong option is often another question's correct range. The share of such wrong options grows from 0\% at $k=1$ to 7\% at $k=8$ and 28.5\% at $k=32$. Argon without the video does avoid them (it picks them at 0.72 to 0.64 times the rate of a random wrong option), but elimination explains little of the rise: questions with no such option gain about as much as those with one (difference about 2 points, interval including zero). The rest of the cue likely comes from the other questions revealing the order of events in the video; we have not tested this.
+
+\textbf{CC4D.} The video gain shrinks with $k$ for both models (\cref{fig:video_gain}, right; Argon $-4.0$ points, $p_{\text{Holm}} = 0.012$; Qwen3-VL-32B $-6.9$, $p_{\text{Holm}} < 0.001$), again mainly because accuracy without the video rises. At $k=\text{all}$, Qwen3-VL-32B does no better with the video than without it.
+
+\textbf{Collection dates.} For Argon on HD-EPIC, the runs with the video were collected in late October and those without it in November. The main comparison, the change in video gain from $k=8$ to $32$, is a difference of differences: within each condition both values of $k$ come from the same run, so a shift between dates cancels unless it depends on $k$. The Flash-Lite runs with and without the video were collected two days apart and show the same drop.
+
+\begin{table}[t]
+\caption{Reference questions. Gain is target accuracy with seven reference
+questions minus target accuracy when asked alone, in points; $D$ is the gain
+with the video minus the gain without it. Brackets are 95\% bootstrap
+intervals over videos or recordings. Qwen3-VL-32B is run without the
+\texttt{not\_visible} option. $D$ can differ from the difference of the
+rounded gains by 0.1.}
+\label{tab:reference}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & HD-EPIC & \multicolumn{2}{c}{CC4D} \\
+\cmidrule(lr){2-2}\cmidrule(l){3-4}
+ & Argon & Argon & Qwen3-VL-32B \\
+\midrule
+Targets & 2,336 & 1,528 & 1,528 \\
+Gain, video & $+7.3$ & $-2.3$ & $+1.4$ \\
+ & {\scriptsize [$+5.6,+9.0$]} & {\scriptsize [$-4.4,-0.2$]} & {\scriptsize [$-0.4,+3.3$]} \\[2pt]
+Gain, no video & $+8.4$ & $-3.3$ & $+0.2$ \\
+ & {\scriptsize [$+6.0,+10.7$]} & {\scriptsize [$-6.3,-0.3$]} & {\scriptsize [$-1.8,+2.2$]} \\[2pt]
+$D$ & $-1.2$ & $+1.0$ & $+1.2$ \\
+ & {\scriptsize [$-4.2,+1.9$]} & {\scriptsize [$-2.4,+4.2$]} & {\scriptsize [$-1.0,+3.6$]} \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\textbf{Reference questions.} \cref{tab:reference} gives the $2\times2$
+experiment. On HD-EPIC, reference questions help both with and without the
+video ($+7.3$ and $+8.4$ points). On CC4D they do not help: Argon drops
+slightly in both conditions and Qwen3-VL-32B stays near zero in both. In all
+three experiments $D$ is close to zero, every interval includes zero, and
+$p_{\text{Holm}} = 1$. Whether reference questions help depends on the
+dataset, but in neither case does it depend on the video, consistent with the
+$k=1$ to $8$ gain on HD-EPIC coming from text. This experiment cannot tell
+whether these textual cues are useful context or leak the answer. For
+Qwen3-VL-32B we use the run without \texttt{not\_visible}: when the option is
+allowed, Qwen answers \texttt{not\_visible} to almost every target asked alone
+without the video, so its accuracy there only reflects how often it abstains.
+
+\subsection{When accuracy changes, what changes in the answers?}
+\label{sec:res_bias}
+% TODO (#10): balanced accuracy pooled over forward and reversed order, with a paired-difference interval, in Table 4.
+% TODO: create app:qwen122b from the Gate 3 audit (branch codex/qwen35-122b-gate3).
+
+\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', until at $k=\text{all}$ it gives nearly this answer alone, with or without the video. A larger open model, Qwen3.5-122B, gives this answer already at $k=8$. Argon's yes/no answers barely move with $k$, but with the video it answers far fewer questions about steps that were never performed.}
+
+\begin{table}[t]
+\caption{CC4D answers on the yes/no question ``Was the step done
+correctly?'', in \%, forward and reversed order pooled. ``Yes'' is the share of
+performed steps answered ``done correctly'' (true share: 43.3\%); ``Wrong
+steps'' is accuracy on performed steps done wrong; ``Hallucination'' is the
+share of unperformed steps that get an answer other than
+\texttt{not\_visible}. The multi-choice ``What mistakes?'' question follows the
+same pattern: on steps with mistakes, Qwen3-VL-32B's accuracy falls from 11\%
+at $k=8$ to 2\% at $k=\text{all}$.}
+\label{tab:bias}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}lllccc@{}}
+\toprule
+Model & Video & $k$ & Yes & Wrong steps & Halluc. \\
+\midrule
+Argon & with & 8 & 45.1 & 71.0 & 84.4 \\
+ & & all & 44.4 & 69.7 & 38.9 \\
+ & without & 8 & 40.9 & 56.5 & 93.1 \\
+ & & all & 52.0 & 50.2 & 94.6 \\
+\midrule
+Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 90.7 \\
+ & & all & 93.4 & 7.3 & 97.5 \\
+ & without & 8 & 64.5 & 23.5 & 85.8 \\
+ & & all & 97.1 & 3.7 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\textbf{Qwen.} \Cref{tab:bias} shows Qwen3-VL-32B answering ``done correctly'' for 67\% of performed steps at $k=8$ and 93\% at $k=\text{all}$, against a true share of 43\%. Its accuracy on steps done wrong falls from 35\% to 7\%. Without the video the pattern is the same, so the collapse is not driven by what the model sees.
+
+A larger open model does not avoid the collapse. Qwen3.5-122B (GPTQ-Int4, no thinking, forward order only) answers ``done correctly'' for 87.3\% of performed steps at $k=8$ and 88.8\% at $k=\text{all}$, with balanced accuracy of 50.0 and 50.7, i.e.\ chance. We checked that this is not a setup error: the full video reaches the model, the prompts and JSON mode match the Qwen3-VL-32B runs, the vision encoder is not quantized, and the model's step-duration answers track the true durations and change when the video is removed (Appendix~\ref{app:qwen122b}).
+
+\textbf{Argon.} Its share of ``done correctly'' answers stays near the truth with the video (45.1\% at $k=8$, 44.4\% at $k=\text{all}$), and its accuracy on steps done wrong barely moves (71.0\% to 69.7\%). What changes is how it treats unperformed steps: with the video, its hallucination rate falls from 84.4\% at $k=8$ to 38.9\% at $k=\text{all}$, so it answers \texttt{not\_visible} for 61\% of unperformed steps instead of 16\%. Without the video there is no such drop (93.1\% to 94.6\%), and its ``done correctly'' share rises from 40.9\% to 52.0\%. One explanation is that, given the whole report and the video together, Argon can check which recipe steps never appear; we have not tested this.
+
+
+\subsection{Does giving the model the right footage help?}
+\label{sec:res_oracle}
+% TODO: Qwen's oracle rows use an older prompt. Rerun with the same prompt, or say so.
+
+\textbf{No. The gain of oracle clips over $k=8$ comes from the prompt, not the clip, and the prompt changes how often Argon says a step was done correctly, not how well it finds mistakes.}
+
+An oracle call shows the model only the footage of the step it asks about, from 5\,s before the annotated start to 5\,s after the end, and uses a single-step prompt: one step per call and no recipe. To separate these factors we compare four conditions on 300 steps sampled by error group, each differing from its neighbor in one factor (\cref{tab:oracle}; details in Appendix~\ref{app:oracle}).
+
+\begin{table}[t]
+\caption{Argon on CC4D, ``Was the step done correctly?'', same 300 steps in every column, in \%. Each column changes one factor from the column to its left. Balanced accuracy is the mean of the accuracy on steps done correctly and on steps done wrong without an Order error.}
+\label{tab:oracle}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Prompt & \multicolumn{2}{c}{original} & \multicolumn{2}{c}{single-step} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Video & full & full & full & clip \\
+Steps per call & 8 & 1 & 1 & 1 \\
+\midrule
+Balanced accuracy & 70.8 & 70.5 & 74.1 & 73.7 \\
+Done correctly ($n=129$) & 67.4 & 70.5 & 80.6 & 79.8 \\
+Done wrong, no Order ($n=108$) & 74.1 & 70.4 & 67.6 & 67.6 \\
+Order error only ($n=33$) & 60.6 & 63.6 & 30.3 & 27.3 \\
+Answers ``done correctly'' & 44.3 & 47.0 & 56.3 & 56.3 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+Replacing the full video with the clip changes balanced accuracy by $-0.4$ points [$-6.5, +6.2$], and asking one step instead of eight by $-0.3$ [$-4.3, +3.5$]. The one clear change comes with the prompt: the share of ``done correctly'' answers rises by 9.3 points [$+5.1, +13.7$], so accuracy rises on steps done correctly and falls slightly on steps done wrong, for a net $+3.7$ [$-0.8, +8.5$] in balanced accuracy. The single-step prompt also drops the recipe, and on steps whose only error is Order, accuracy falls from 63.6\% to 30.3\% even with the full video.
+
+\subsection{What do we see inside the model?}
+\label{sec:res_attention}
+% TODO: Attention on Qwen3-VL-32B: one short paragraph here, tables in the appendix.
+% "Later answers lean on earlier answers" is an observation so far:
+% later answers also have more earlier answers to attend to. Test it, or say so.
+
+\subsection{How much does one call return?}
+\label{sec:res_yield}
+% TODO: This is the question in the title.
+% Correct answers per call against k, with the video and after subtracting the no-video run.
+% Cost per correct answer.
+
+\section{Discussion and Limitations}
+% What should someone who builds with these models do differently after reading this?
+% What can we not claim, and why?
+% TODO:  CC4D selection has 57% of steps done wrong, the full data 32%.
+% What would the results look like at 32%?
+% TODO: Still open: a second model for the video gain on HD-EPIC,
+% why Qwen's answers collapse.
+
+\section{Conclusion}
+
+% Acknowledgements go in the accepted version only.
+
+\section*{Impact Statement}
+% Required. Does not count toward the 8 pages.
+
+% TODO: ICML 2027 also requires an AI disclosure statement.
+% Check the 2027 policy for the wording and where it goes.
+
+% TODO: replace with your own .bib file.
+% BibTeX complains until the first \cite. That is expected.
+\bibliography{example_paper}
+\bibliographystyle{icml2025}
+
+%%%%%%%% APPENDIX (no page limit) %%%%%%%%
+\newpage
+\appendix
+\onecolumn
+
+\section{Prompts and Run Settings}
+\label{app:settings}
+Table~\ref{tab:settings} lists the decoding settings for every model.
+All runs use one call per packed group of $k$ questions; the answer is a
+JSON list parsed with the same script for every model.
+
+\begin{table}[h]
+\caption{Run settings. Max tokens is the output limit per call.}
+\label{tab:settings}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+Model & Dataset & Framework & Thinking & Max tokens \\
+\midrule
+Argon        & HD-EPIC & API  & medium  & 32{,}768 \\
+Argon        & CC4D    & API  & medium  & 8{,}192 \\
+Flash-Lite   & HD-EPIC & API  & minimal & 2{,}048 \\
+Flash-Lite   & CC4D    & API  & minimal & 4{,}096 \\
+Qwen3.5-122B & both    & vLLM (GPTQ Int4) & off & 2{,}048--8{,}192 \\
+Qwen3-VL-32B & HD-EPIC & HF Transformers & none & ?? \\
+Qwen3-VL-32B & CC4D    & vLLM (TP4)      & none & ?? \\
+Qwen3-VL-8B  & HD-EPIC & HF Transformers & none & ?? \\
+\bottomrule
+\end{tabular}
+\end{table}
+\todo{S2: fill max tokens (??) for Qwen3-VL rows in Table~\ref{tab:settings}.}
+Open models decode greedily (HF \texttt{do\_sample=False}; vLLM
+temperature $0$). Qwen3-VL-32B on CC4D runs with a context length of
+262{,}144 tokens. \todo{S3: share of calls cut off by the token limit.}
+
+% TODO: prompt templates (k-sweep, no-video, single-step oracle).
+\section{Additional Results}
+
+\subsection{Oracle clips}
+\label{app:oracle}
+\textbf{All performed steps.} The oracle run covers all 951 performed steps whose annotated start and end are known. On the 753 steps without an Order error, oracle clips with the single-step prompt beat the full video at $k=8$ by 4.2 points in balanced accuracy [$+0.8, +7.4$].
+
+\textbf{Conditions.} The 300 steps of \cref{tab:oracle} are drawn from these 951 in proportion to four groups (done correctly, no Order error, Order error only, Order and other errors), seed 20261202. The $k=8$ column is the forward run of \cref{sec:res_k}. The $k=1$ column asks the same question alone, with the same prompt, recipe and video. The two single-step columns share one prompt, which omits the recipe and lists only the five error types a single step can show (Order and Missing Step are dropped). It asks two questions about the step in one call: whether it was done correctly, and which of the five error types it shows; \cref{tab:oracle} scores only the first. The full-video version replaces ``clip'' by ``video'' and drops the sentence saying the clip starts and ends a few seconds around the step; neither version gives step times. Intervals are 95\% paired bootstrap intervals over 64 recordings, 2,000 draws.
+
+\textbf{Collection dates.} 156 of the 300 $k=1$ answers come from the reference-question run (\cref{sec:res_video}, November); the other 144 were collected on December 9. The difference $k=1$ minus $k=8$ is $-1.1$ and $+0.7$ points in the two parts, both intervals including zero.
+
+\section{Terminology}
+\label{app:terms}
+
+\cref{tab:terms} names the question types by what they ask. Answer formats are
+named separately, as in \cref{tab:scoring}.
+
+\begin{table}[h]
+\caption{Question types.}
+\label{tab:terms}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}llp{0.42\textwidth}l@{}}
+\toprule
+Term & Dataset & What is asked & Format \\
+\midrule
+Action temporal localization & HD-EPIC & Given an action, in which of five time segments does it happen? & Choice \\
+Step error recognition & CC4D & Was the step done correctly? & Yes/no \\
+Error type classification & CC4D & What mistakes were made in the step? & Multi-choice \\
+Step duration estimation & CC4D & How many seconds did the step take? & Seconds \\
+Total duration estimation & CC4D & How many seconds passed from the start of the first step to the end of the last? & Seconds \\
+Step counting & CC4D & How many of the recipe steps were done? & Integer \\
+Order error detection & CC4D & Were any steps done out of the order the recipe requires? & Yes/no \\
+Longest-step identification & CC4D & Which of the listed steps took the longest? & Choice \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\textbf{Temporal localization} asks \emph{when} in the video something happens,
+not \emph{where} an object is. HD-EPIC calls our task Action
+Localisation~\citep{perrett2025hdepic}. Its Fixture Location and Object
+Location questions ask about space, and we do not use them.
+
+\textbf{Unperformed step.} A step that is in the recipe but was never
+performed. A question about such a step is \emph{unanswerable}: the only
+correct answer is \texttt{not\_visible}.
+
+\textbf{Hallucination.} A concrete answer to an unanswerable question.
+
+\end{document}
