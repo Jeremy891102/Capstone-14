@@ -24,7 +24,7 @@ def main():
   time.sleep(30)
  else:raise RuntimeError('No launch receipt after150 checks; no GPU retry')
  job=json.loads((HERE/'job.json').read_text());pid=int(job['pid']);emit('monitoring_existing_controller',pid=pid);missing=0;last_error=None
- script="from pathlib import Path;import json;r=Path('/home/nyu-data/qwen32_smallfirst_20261209');p=Path('/proc/PID/cmdline');alive=p.exists() and b'qwen32_batched_20261209/controller.py' in p.read_bytes();print(json.dumps({'summary':json.loads((r/'summary.json').read_text()) if (r/'summary.json').exists() else None,'alive':alive}))".replace('PID',str(pid))
+ script="from pathlib import Path;import json;r=Path('/home/nyu-data/qwen32_smallfirst_20261209');p=Path('/proc/PID/cmdline');alive=p.exists() and b'qwen32_smallfirst_20261209/controller.py' in p.read_bytes();print(json.dumps({'summary':json.loads((r/'summary.json').read_text()) if (r/'summary.json').exists() else None,'alive':alive}))".replace('PID',str(pid))
  for monitor_attempt in range(1920):
   try:
    p=run(['ssh','-i','/Users/jeremy/.ssh/nyu_data_key','-o','BatchMode=yes','-o','ConnectTimeout=10','nyu-data@132.196.14.114','python3 -'],input=script,text=True,capture_output=True,timeout=30);state=json.loads(p.stdout)
