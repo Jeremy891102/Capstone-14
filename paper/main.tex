@@ -341,14 +341,8 @@ Qwen3-VL-8B & $+0.1$ & $-3.4$ & $-3.3$ \\
 
 \subsection{How much of the accuracy comes from the video?}
 \label{sec:res_video}
-% TODO: "rely on the video less": the video gain also shrinks when accuracy without the video rises.
-% Check per question: of the questions answered wrong without the video, how many does the video fix at each k?
-% TODO: Say why the other questions carry cues, i.e. the share of wrong options that are another question's correct time range
-% TODO: The runs with and without video were collected on different dates (k=1 spot check: some points apart).
-% Say so, or rerun k=8 and k=32 together.
-% TODO: We also have Flash-Lite without video at k=1, 8 and 32. Does it show the same drop?
+\textbf{The gain from $k=1$ to $8$ comes from the text, not the video. Beyond $k=8$, the video fixes fewer of the questions that the text alone gets wrong.}
 
-\textbf{The gain from $k=1$ to $8$ comes from the text, not the video. Beyond $k=8$, the video fixes fewer of the questions that the text alone gets wrong: on HD-EPIC, all five models lose video gain from $k=8$ to $32$, four of them significantly. When Qwen3-VL-32B is asked the whole report at once, it does no better with the video than without it. Reference questions help or hurt depending on the dataset, but equally with and without the video.}
 
 \begin{table}[t]
 \caption{Video gain on HD-EPIC (accuracy with the video minus accuracy without it, in points), same 2,336 questions at every $k$. The last column is the paired change from $k=8$ to $32$; brackets are 95\% bootstrap intervals over videos. Flash-Lite was run without the video at $k \in \{1, 8, 32\}$ only.}
@@ -373,22 +367,21 @@ Qwen3-VL-8B & $6.0$ & $4.2$ & $1.5$ & $-2.6$ {\scriptsize [$-5.6,+0.3$]} \\
 \vskip -0.1in
 \end{table}
 
-\textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracy without the video rises about as much as accuracy with it ($+5.7$ and $+6.4$ points), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks by 10.7 points ($p_{\text{Holm}} < 0.001$), and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with. For Flash-Lite, accuracy without the video barely moves ($+0.4$ points from $k=1$ to $32$), so the loss is entirely on the video side.
+\textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracy without the video rises about as much as accuracy with it ($+5.7$ and $+6.4$ points), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks by 10.7 points ($p_{\text{Holm}} < 0.001$), and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with. For Flash-Lite, accuracy without the video barely moves ($+0.4$ points from $k=1$ to $32$), so the loss is entirely on the video side. The runs with and without the video were collected on different dates, which does not affect the $k=8$ to $32$ comparison (Appendix~\ref{app:dates}).
 
-A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we take the questions a model gets wrong without the video and count how many the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ the rescue rate falls for all five models, with every interval excluding zero. On a fixed set of questions, those answered wrong without the video at $k=1$, it falls by 6.6 points for Argon, 9.3 for Flash-Lite and 2.9 for Qwen3.5-122B; for the two smaller Qwen models the interval touches or includes zero. The share of questions the video turns from right to wrong does not change. As $k$ grows, the video therefore fixes fewer of the questions it could fix at smaller $k$.
+A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we count how many of the questions a model gets wrong without the video the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ it falls for all five models, with every interval excluding zero (on the questions answered wrong without the video at $k=1$, by 6.6 points for Argon), while the share of questions the video turns from right to wrong does not change.
 
-Accuracy without the video keeps rising with $k$ (Argon: 26.5\% at $k=1$ to 37.8\% at $k=32$), so the other questions in a call carry cues that work without watching. One cue is elimination: the five options of a question are time ranges in the same video, and a wrong option is often another question's correct range. The share of such wrong options grows from 0\% at $k=1$ to 7\% at $k=8$ and 28.5\% at $k=32$. Argon without the video does avoid them (it picks them at 0.72 to 0.64 times the rate of a random wrong option), but elimination explains little of the rise: questions with no such option gain about as much as those with one (difference about 2 points, interval including zero). The rest of the cue likely comes from the other questions revealing the order of events in the video; we have not tested this.
+Accuracy without the video keeps rising with $k$ (Argon: 26.5\% at $k=1$ to 37.8\% at $k=32$), so the other questions in a call carry cues that work without watching. One cue is elimination: the five options of a question are time ranges in the same video, and a wrong option is often another question's correct range (0\% of wrong options at $k=1$, 7\% at $k=8$, 28.5\% at $k=32$). Elimination explains little: questions with no such option gain about as much as those with one (difference about 2 points, interval including zero).
 
 \textbf{CC4D.} The video gain shrinks with $k$ for both models (\cref{fig:video_gain}, right; Argon $-4.0$ points, $p_{\text{Holm}} = 0.012$; Qwen3-VL-32B $-6.9$, $p_{\text{Holm}} < 0.001$), again mainly because accuracy without the video rises.
 
-\textbf{Collection dates.} For Argon on HD-EPIC, the runs with the video were collected in late October and those without it in November. The main comparison, the change in video gain from $k=8$ to $32$, is a difference of differences: within each condition both values of $k$ come from the same run, so a shift between dates cancels unless it depends on $k$. The Flash-Lite runs with and without the video were collected two days apart and show the same drop.
 
 \begin{table}[t]
 \caption{Reference questions. Gain is target accuracy with seven reference
 questions minus target accuracy when asked alone, in points; $D$ is the gain
 with the video minus the gain without it. Brackets are 95\% bootstrap
 intervals over videos or recordings. Qwen3-VL-32B is run without the
-\texttt{not\_visible} option. $D$ can differ from the difference of the
+\texttt{not\_visible} option, because when it is allowed Qwen answers it to almost every target asked alone without the video. $D$ can differ from the difference of the
 rounded gains by 0.1.}
 \label{tab:reference}
 \vskip 0.1in
@@ -414,18 +407,8 @@ $D$ & $-1.2$ & $+1.0$ & $+1.2$ \\
 \vskip -0.1in
 \end{table}
 
-\textbf{Reference questions.} \cref{tab:reference} gives the $2\times2$
-experiment. On HD-EPIC, reference questions help both with and without the
-video ($+7.3$ and $+8.4$ points). On CC4D they do not help: Argon drops
-slightly in both conditions and Qwen3-VL-32B stays near zero in both. In all
-three experiments $D$ is close to zero, every interval includes zero, and
-$p_{\text{Holm}} = 1$. Whether reference questions help depends on the
-dataset, but in neither case does it depend on the video, consistent with the
-$k=1$ to $8$ gain on HD-EPIC coming from text. This experiment cannot tell
-whether these textual cues are useful context or leak the answer. For
-Qwen3-VL-32B we use the run without \texttt{not\_visible}: when the option is
-allowed, Qwen answers \texttt{not\_visible} to almost every target asked alone
-without the video, so its accuracy there only reflects how often it abstains.
+\textbf{Reference questions.} \cref{tab:reference} gives the $2\times2$ experiment. Reference questions help on HD-EPIC and not on CC4D, but in all three experiments $D$ is close to zero, every interval includes zero and $p_{\text{Holm}} = 1$: whether they help depends on the dataset, not on the video, consistent with the $k=1$ to $8$ gain on HD-EPIC coming from text. This experiment cannot tell whether these textual cues are useful context or leak the answer.
+
 
 \subsection{When accuracy changes, what changes in the answers?}
 \label{sec:res_bias}
@@ -442,6 +425,7 @@ of accuracy on steps done right and done wrong; ``Hallucination'' is the
 share of unperformed steps that get an answer other than
 \texttt{not\_visible}. The multi-choice ``What mistakes?'' question follows the
 same pattern (see text).}
+
 \label{tab:bias}
 \vskip 0.1in
 \begin{center}
@@ -472,7 +456,6 @@ Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 53.0 & 90.7 \\
 A larger open model does not avoid the collapse. Qwen3.5-122B (GPTQ-Int4, no thinking, forward order only) answers ``done correctly'' for 87.3\% of performed steps at $k=8$ and 88.8\% at $k=\text{all}$, with balanced accuracy of 50.0 and 50.7, i.e.\ chance. We checked that this is not a setup error: the full video reaches the model, the prompts and JSON mode match the Qwen3-VL-32B runs, the vision encoder is not quantized, and the model's step-duration answers track the true durations and change when the video is removed (Appendix~\ref{app:qwen122b}).
 
 \textbf{Argon.} With the video, its answers on performed steps barely change (balanced accuracy 68.6 to 67.2, $-1.4$ [$-3.9, +1.0$]). What changes is how it treats unperformed steps: its hallucination rate falls from 84.4\% to 38.9\%, so at $k=\text{all}$ it answers \texttt{not\_visible} for 61\% of them instead of 16\%. Without the video there is no such drop. One explanation is that, given the whole report and the video together, Argon can check which recipe steps never appear; we have not tested this.
-
 
 \subsection{Does giving the model the right footage help?}
 \label{sec:res_oracle}
@@ -520,8 +503,7 @@ Replacing the full video with the clip changes balanced accuracy by $-0.4$ point
 % This is the question in the title.
 % Correct answers per call against k, with the video and after subtracting the no-video run.
 % Cost per correct answer.
-\textbf{The video adds more correct answers per call as $k$ grows, even though each question gains less from it.} \Cref{tab:yield} multiplies the video gain of \cref{sec:res_video} by the number of questions in a call. On HD-EPIC, Argon's video adds 0.33 correct answers per call at $k=1$ and 7.51 at $k=32$, although the gain per question falls between $k=8$ and $32$; Qwen3.5-122B and Qwen3-VL-32B show the same. Qwen3-VL-32B on CC4D is the exception: its yield stops growing after $k=16$ and is negative at $k=\text{all}$ ($-0.54$ [$-1.02,-0.09$]), so one call with the whole report returns fewer correct answers with the video than without it.
-
+\textbf{The video adds more correct answers per call as $k$ grows, even though each question gains less from it.} \Cref{tab:yield} multiplies the video gain of \cref{sec:res_video} by the number of questions in a call. On HD-EPIC, Argon's video adds 0.33 correct answers per call at $k=1$, 2.73 at $k=8$ and 7.51 at $k=32$, although the gain per question falls from 34.2 to 23.5 points between $k=8$ and $32$. The same holds for Qwen3.5-122B and Qwen3-VL-32B. Flash-Lite gains little from $k=8$ to $32$ ($0.99$ to $1.14$), and Qwen3-VL-8B's yield at $k=32$ is not distinguishable from zero. On CC4D, Argon's video adds 12.4 answers per call when the whole report is asked at once (53 questions on average). Qwen3-VL-32B is the exception: its yield stops growing after $k=16$ and is negative at $k=\text{all}$ ($-0.54$ [$-1.02,-0.09$]), so one call with the whole report returns fewer correct answers with the video than without it.
 \begin{table}[t]
 \caption{Correct answers per call that the video adds: $k$ times the video gain. HD-EPIC uses the nominal $k$; on CC4D calls hold a variable number of questions, so the value is the total gain divided by the number of calls (53 questions per call at $k=\text{all}$). Brackets are 95\% bootstrap intervals over videos (HD-EPIC) or recordings (CC4D). Flash-Lite was run without the video at $k \in \{1, 8, 32\}$ only.}
 \label{tab:yield}
@@ -612,6 +594,10 @@ temperature $0$). Qwen3-VL-32B on CC4D runs with a context length of
 
 % TODO: prompt templates (k-sweep, no-video, single-step oracle).
 \section{Additional Results}
+\subsection{Collection dates}
+\label{app:dates}
+For Argon on HD-EPIC, the runs with the video were collected in late October and those without it in November. The main comparison, the change in video gain from $k=8$ to $32$, is a difference of differences: within each condition both values of $k$ come from the same run, so a shift between dates cancels unless it depends on $k$. The Flash-Lite runs with and without the video were collected two days apart and show the same drop.
+
 \subsection{Oracle clips}
 \label{app:oracle}
 \textbf{All performed steps.} The oracle run covers all 951 performed steps whose annotated start and end are known. On the 753 steps without an Order error, oracle clips with the single-step prompt beat the full video at $k=8$ by 4.2 points in balanced accuracy [$+0.8, +7.4$].
