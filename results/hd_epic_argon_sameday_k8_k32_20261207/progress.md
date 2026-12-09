@@ -44,3 +44,5 @@
 收集檢查點：500/730主樣本成功，known gross$36.9850914+unknown reserve$4.849664；所有510原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
 
 收集檢查點：602/730主樣本成功，known gross$43.9866222+unknown reserve$4.849664；所有612原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
+
+2026-12-09 中斷核對：本機642/730主樣本、651成功回應，known gross US$47.0618050。原1筆usage未知預留$4.849664。004有影片組只收到2/5，另3筆遠端結果未確定，額外保守預留$14.548992，合計費用上界$66.4604610。最後本機回應2026-12-08T16:35:28.611468-05:00；collector程序已不存在／舊host session失效，Azure SSH拒絕連線。原因未證實，不宣稱仍在跑；本次恢復新增API=0。保留所有原檔，先恢復SSH並取回004遠端紀錄，再審核跨日完整配對；不能盲目重送或套用固定71片12/8敏感度計畫。證據interruption_review_20261209.json。
