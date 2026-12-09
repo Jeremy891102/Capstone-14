@@ -289,17 +289,15 @@ bootstrap intervals over videos (HD-EPIC) or recordings (CC4D).}
 % TODO: redraw Fig. 1 (left) with Qwen3.5-122B as a fifth model, and update its caption ("four models" -> "five models").
 % TODO: Holm p-value for Qwen3.5-122B's k=8->32 drop.
 
-\textbf{On HD-EPIC, accuracy drops from $k=8$ to $32$ for every model. Below $k=8$ the models differ, and only Argon gains clearly from packing questions together. On CC4D, asking the whole report at once costs at most about 2 points relative to $k=8$, a drop that does not survive correction for multiple comparisons.}
+\textbf{On HD-EPIC, accuracy drops from $k=8$ to $32$ for every model; on CC4D, asking the whole report at once costs little.}
 
 \textbf{HD-EPIC.} \cref{fig:accuracy_k} (left) shows the same 2,336 questions
 at every $k$, and \cref{tab:k_diff} gives the paired differences. From $k=8$ to $32$
 all five models drop, by 3.0 to 8.3 points, and every interval excludes zero; the four
 drops tested in advance remain significant after Holm correction
 ($p_{\text{Holm}} \le 0.009$; \cref{sec:scoring}). Below $k=8$ the models
-differ. Only Argon improves clearly from $k=1$ to $8$ ($+6.4$ points), and by $k=32$ it is
-back near its one-question level ($+1.2$, interval including zero). The others stay
-roughly flat up to $k=8$; by $k=32$, Flash-Lite and the two Qwen3-VL models end 3--7 points
-below $k=1$, and Qwen3.5-122B 1.5 points below (interval including zero).
+differ: only Argon improves clearly, and by $k=32$ it is back near its one-question
+level; the others stay roughly flat up to $k=8$ and end below it.
 \cref{sec:res_video} shows that Argon's rise from $k=1$ to $8$ comes from the text of the
 prompt rather than from the video.
 
@@ -331,7 +329,7 @@ Qwen3-VL-8B & $+0.1$ & $-3.4$ & $-3.3$ \\
 \end{center}
 \vskip -0.1in
 \end{table}
-\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly, neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not matter either: forward and reversed runs differ by less than 2 points. The two models sit at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
+\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not matter either: forward and reversed runs differ by less than 2 points. The two models sit at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
 
 \begin{figure}[t]
 \centering
@@ -414,7 +412,7 @@ $D$ & $-1.2$ & $+1.0$ & $+1.2$ \\
 \label{sec:res_bias}
 % TODO: create app:qwen122b from the Gate 3 audit (branch codex/qwen35-122b-gate3).
 
-\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', until at $k=\text{all}$ it gives nearly this answer alone, with or without the video. A larger open model, Qwen3.5-122B, gives this answer already at $k=8$. Argon's yes/no answers barely move with $k$, but with the video it answers far fewer questions about steps that were never performed.}
+\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', with or without the video. Argon's yes/no answers barely move, but with the video it answers far fewer questions about steps that were never performed.}
 
 \begin{table}[t]
 \caption{CC4D answers on the yes/no question ``Was the step done
