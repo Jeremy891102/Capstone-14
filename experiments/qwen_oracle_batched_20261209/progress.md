@@ -2,3 +2,5 @@
 17:44:00 UTC啟動controller3009870；17:44:05 batch_01/server3009885啟動。啟動前740個保留證據SHA、來源hash、185+766=951互斥完整、disk/GPU guard均通過。聯合分析5測試與獨立synthetic perfect-answer整合自檢通過；synthetic不混入正式輸出。
 
 本次分批controller終態：stopped；raw/CSV/report已生成並SHA256驗證。原始已完成結果未修改，GPU錯誤沒有自動重試。
+
+2026-12-09 17:58:16 UTC: 第一批第19步再次allocator OOM; cc4d-18_45__step05 input207449=dataset max, output18, format/token mismatch0. 已停止並保存raw; 185+18=203 clean, 746 unrun+2 OOM pending=748 remaining. 最後單步未執行. GPU post-check0MiB/0%. 未調參或自動重試. New validity ledger: stopped_verification.json and results/call_validity.csv.
