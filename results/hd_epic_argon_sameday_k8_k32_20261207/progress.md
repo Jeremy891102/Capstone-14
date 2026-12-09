@@ -46,3 +46,5 @@
 收集檢查點：602/730主樣本成功，known gross$43.9866222+unknown reserve$4.849664；所有612原始attempt檔由journal驗證、Decimal與key掃描通過；收集session2480。
 
 2026-12-09 中斷核對：本機642/730主樣本、651成功回應，known gross US$47.0618050。原1筆usage未知預留$4.849664。004有影片組只收到2/5，另3筆遠端結果未確定，額外保守預留$14.548992，合計費用上界$66.4604610。最後本機回應2026-12-08T16:35:28.611468-05:00；collector程序已不存在／舊host session失效，Azure SSH拒絕連線。原因未證實，不宣稱仍在跑；本次恢復新增API=0。保留所有原檔，先恢復SSH並取回004遠端紀錄，再審核跨日完整配對；不能盲目重送或套用固定71片12/8敏感度計畫。證據interruption_review_20261209.json。
+
+2026-12-09 SSH恢復，只讀回收660個遠端call/start檔（所有既有檔byte完全一致），找回004原另外3個成功回應；無新增API。原004有影片5筆均12/8完成、無影片0，因此在新回應前固定完整10call重收選擇，原5筆成本.4384312保留。主樣本選擇640已完成、90待送（004完整10+其餘8部80），pilot20不重跑；最終預期745attempts=744known+1unknown，14superseded成功成本1.2703846仍計入。8個ledger測試與offline640/90、原model/client AST完全相同檢查passed。使用新controller/worker/ledger與新freeze，舊全部源碼/回應不改。採detached程序避免tool host generation更換結束本機collector，僅程序生命期caffeinate -i。日期限制：主73預期12/7兩片、12/8六十二片、12/9九片；原71片12/8敏感度不可成立，另於看full效果前固定62片1984題作12/8次分析，保留原聲明與修訂。
