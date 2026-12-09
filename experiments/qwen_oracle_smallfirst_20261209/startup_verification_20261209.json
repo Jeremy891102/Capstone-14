@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-09T22:34:44Z",
+  "job": {
+    "pid": 3016799,
+    "output": "/home/nyu-data/qwen32_smallfirst_20261209",
+    "started_utc": "2026-12-09T22:33:41Z",
+    "small_calls": 739,
+    "large_calls": 7,
+    "final_single_calls": [
+      "retry_01",
+      "retry_02"
+    ],
+    "batches": 24
+  },
+  "audit": {
+    "utc": "2026-12-09T22:33:41Z",
+    "source_hashes": {
+      "run_model.py": "da9252c2fb0923c2584ba10a5a9b4cb40e3782a4fca9e87d0ceaf6666dcc7ddd",
+      "workload.json": "1545a9d6f44de886fbef3dde703d09f8ac5345a0cd73eea03b1001bbe0c6e64b",
+      "32B_cpu_counts.json": "c01c3e114b9c29b94102c780588524261be60d21e6110229995d1dfd2563bfbc",
+      "pilot_ids.json": "a1c003a77c889c7ca8d09c1e1742314c9ca09d62d5f307e08bd37c0f9a989b2b",
+      "reuse_audit.json": "d2bbb2fd21563cd2f81bfe82af4fa17f3de216aa1156a685b2bfe809413c8000"
+    },
+    "retained_count": 203,
+    "remaining_count": 748,
+    "main_unrun": 746,
+    "known_oom_retry_last": true,
+    "batch_limit": 50,
+    "gpus_before": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "free_bytes": 318248198144,
+    "inference_flags_changed": false
+  },
+  "events": [
+    "{\"event\": \"server_started\", \"utc\": \"2026-12-09T22:33:46Z\", \"pid\": 3016815}"
+  ],
+  "summary": null,
+  "startup_tail": [
+    "Loading safetensors checkpoint shards: 100% Completed | 14/14 [00:05<00:00,  2.72it/s]",
+    "",
+    "(Worker_TP0 pid=3016885) INFO 12-09 22:34:35 [default_loader.py:506] Loading weights took 5.18 seconds",
+    "(Worker_TP3 pid=3016882) INFO 12-09 22:34:35 [model_runner.py:428] Model loading took 15.89 GiB memory and 7.447203 seconds",
+    "(Worker_TP1 pid=3016883) INFO 12-09 22:34:36 [model_runner.py:428] Model loading took 15.89 GiB memory and 8.016578 seconds",
+    "(Worker_TP2 pid=3016884) INFO 12-09 22:34:36 [model_runner.py:428] Model loading took 15.89 GiB memory and 8.061420 seconds",
+    "(Worker_TP0 pid=3016885) INFO 12-09 22:34:37 [model_runner.py:428] Model loading took 15.89 GiB memory and 9.038249 seconds",
+    "(Worker_TP0 pid=3016885) INFO 12-09 22:34:38 [topk_topp_sampler.py:121] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.",
+    "(EngineCore pid=3016852) INFO 12-09 22:34:38 [utils.py:381] Using LBNHC KV cache layout.",
+    "[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.",
+    "[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.",
+    "[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.",
+    "[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.",
+    "[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (292978 > 262144). Running this sequence through the model will result in indexing errors"
+  ],
+  "error_lines": [],
+  "gpu": "0, 17243, 0\n1, 17243, 0\n2, 17243, 0\n3, 17243, 0\n",
+  "compute": "3016885, VLLM::Worker_TP0\n3016883, VLLM::Worker_TP1\n3016884, VLLM::Worker_TP2\n3016882, VLLM::Worker_TP3\n"
+}
