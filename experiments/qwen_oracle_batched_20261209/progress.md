@@ -4,3 +4,5 @@
 本次分批controller終態：stopped；raw/CSV/report已生成並SHA256驗證。原始已完成結果未修改，GPU錯誤沒有自動重試。
 
 2026-12-09 17:58:16 UTC: 第一批第19步再次allocator OOM; cc4d-18_45__step05 input207449=dataset max, output18, format/token mismatch0. 已停止並保存raw; 185+18=203 clean, 746 unrun+2 OOM pending=748 remaining. 最後單步未執行. GPU post-check0MiB/0%. 未調參或自動重試. New validity ledger: stopped_verification.json and results/call_validity.csv.
+
+2026-12-09 21:08:42 UTC: GPU0-3 all A10080GB; used0MiB/util0%, free81182MiB each, no compute/vLLM processes. Already fully released; no kill/reset/delete needed. All prior32B launches TP4 withCUDA_VISIBLE_DEVICES0,1,2,3. Failed batch also began all4 at0MiB. Historical F100 max97485 vsfull951 max207449; largest207449 call returned finish=stop andvalidJSON/output18 despite allocator OOM warnings. Strict any-OOM-warning guard caused sequence stop; do not describe as fatal engineOOM. FollowupSSH Connection refused; no new GPUlaunch.
