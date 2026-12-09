@@ -1,0 +1,2 @@
+2026-12-09：核對122B951已完成，32B仍停185乾淨+765未跑+1OOM待補；依原始全951任務與本次最後補跑指示接續。765拆成15批50+1批15，最後一個OOM call單獨新server跑；批次間停止自己的server，兩次確認4GPU0MiB/0%、無compute PID後才啟動下一批。TP4/0.85/原allocator不變，OOM/格式>2%/tokens不符仍停，無自動GPU重試。
+17:44:00 UTC啟動controller3009870；17:44:05 batch_01/server3009885啟動。啟動前740個保留證據SHA、來源hash、185+766=951互斥完整、disk/GPU guard均通過。聯合分析5測試與獨立synthetic perfect-answer整合自檢通過；synthetic不混入正式輸出。
