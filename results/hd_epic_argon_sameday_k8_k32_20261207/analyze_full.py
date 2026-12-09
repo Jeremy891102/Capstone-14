@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 from pilot_common import identity, parse_result, usage
-from collection_ledger import call_path, all_attempt_paths, review, unknown_reserve
+from collection_ledger_after_delivery import call_path, all_attempt_paths, review, unknown_reserve
 
 OUT = Path(__file__).resolve().parent
 FOLLOWUPS = OUT.parent / 'hd_epic_video_gain_followups_20261207'
@@ -197,7 +197,7 @@ def main():
                                  gross_usd=float(cost) if cost is not None else None,
                                  unknown_billing_reserve_usd=unknown_reserve() if cost is None else 0,
                                  api_latency_s=r['api_latency_s'], actual_wire_sha256=r['actual_wire_sha256']))
-    assert len(attempt_rows) == review()['max_total_model_attempts'] == 740 and unknown_count == 1
+    assert len(attempt_rows) == review()['max_total_model_attempts'] == 745 and unknown_count == 1
     reserve = Decimal(str(unknown_reserve()))
     assert known_total + reserve <= Decimal(100), 'Gross cumulative budget envelope exceeded'
     all_metrics = {'old': metrics(old, truth, videos, idx), 'new': metrics(new, truth, videos, idx)}
@@ -259,8 +259,8 @@ def main():
     summary = dict(completed_calls=730, videos=73, targets_per_condition_k=2336, format_errors=0,
                    gross_usd=str(known_total), primary_gross_usd=str(exact_total), superseded_gross_usd=str(known_total-exact_total),
                    unknown_usage_attempts=unknown_count, unknown_billing_reserve_usd=str(reserve), gross_budget_envelope_usd=str(known_total+reserve),
-                   model_api_attempts=len(attempt_rows), successful_model_responses=739, block_recollected='hdepic-dense-058',
-                   budget_limit_usd=100, pilot_reused=20, new_primary_cases_after_pilot=710, new_model_attempts_after_pilot=720,
+                   model_api_attempts=len(attempt_rows), successful_model_responses=744, blocks_recollected=['hdepic-dense-058','hdepic-dense-004'],
+                   budget_limit_usd=100, pilot_reused=20, new_primary_cases_after_pilot=710, new_model_attempts_after_pilot=725,
                    bootstrap=dict(unit='video', draws=DRAWS, seed=SEED, indices_file='bootstrap_indices.npy', all_conditions_share_indices=True),
                    old_primary=verified['primary'], new_primary=primary, primary_change_drift=gain_drift,
                    main_conclusion_supported=primary[2] < 0, whole_cohort_single_day=len({c['date_eastern'] for c in calls}) == 1,
