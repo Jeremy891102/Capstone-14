@@ -367,8 +367,7 @@ A shrinking gain alone could mean that the text answers more questions, leaving 
 
 Accuracy without the video keeps rising with $k$ (Argon: 26.5\% at $k=1$ to 37.8\% at $k=32$), so the other questions in a call carry cues that work without watching. One cue is elimination: the five options of a question are time ranges in the same video, and a wrong option is often another question's correct range (0\% of wrong options at $k=1$, 7\% at $k=8$, 28.5\% at $k=32$). Elimination explains little: questions with no such option gain about as much as those with one (difference about 2 points, interval including zero).
 
-\textbf{CC4D.} The video gain shrinks with $k$ for both models (\cref{fig:video_gain}, right; Argon $-4.0$ points, $p_{\text{Holm}} = 0.012$; Qwen3-VL-32B $-6.9$, $p_{\text{Holm}} < 0.001$), again mainly because accuracy without the video rises.
-
+\textbf{CC4D.} The video gain shrinks with $k$ for both models (\cref{fig:video_gain}, right; Argon $-4.0$ points, $p_{\text{Holm}} = 0.012$; Qwen3-VL-32B $-6.9$, $p_{\text{Holm}} < 0.001$), mainly because accuracy without the video rises (by 2.4 and 5.1 points). Unlike on HD-EPIC, Argon's rescue rate barely changes from $k=8$ to $\text{all}$ ($-2.0$ points [$-4.0, +0.1$]). For Qwen3-VL-32B the video changes fewer answers in either direction: the rescue rate falls by 15.2 points and the share the video turns from right to wrong by 17.6 (\cref{tab:rescue}), consistent with its answers collapsing onto one default as $k$ grows (\cref{sec:res_bias}).
 
 \begin{table}[t]
 \caption{Reference questions. Gain is target accuracy with seven reference
@@ -545,7 +544,8 @@ Qwen3-VL-32B & $0.44$ & $0.70$ & $0.84$ & $-0.54$ {\scriptsize [$-1.02,-0.09$]} 
 % TODO: ICML 2027 also requires an AI disclosure statement.
 % Check the 2027 policy for the wording and where it goes.
 
-\bibliography{references}
+% BibTeX complains until the first \cite. That is expected.
+\bibliography{reference}
 \bibliographystyle{icml2025}
 
 %%%%%%%% APPENDIX (no page limit) %%%%%%%%
@@ -649,10 +649,10 @@ $k$ & Input tokens & Seconds & \$ & \$ cached video & Input tokens \\
 
 \subsection{Rescue rates}
 \label{app:rescue}
-\cref{tab:rescue} gives the rescue rates behind \cref{sec:res_video}. The rescue rate is the share of questions answered wrong without the video that are answered right with it, both at the same $k$. Because the questions answered wrong without the video change with $k$, the fixed-set column uses one set for every $k$: the questions answered wrong without the video at $k=1$. The last column is the share of questions answered right without the video that the video turns wrong.
+\cref{tab:rescue} gives the rescue rates behind \cref{sec:res_video}. The rescue rate is the share of questions answered wrong without the video that are answered right with it, both at the same $k$. Because the questions answered wrong without the video change with $k$, the fixed-set column uses one set for every $k$: the questions answered wrong without the video at the smallest $k$ ($k=1$ on HD-EPIC, $k=8$ on CC4D). The last column is the share of questions answered right without the video that the video turns wrong.
 
 \begin{table}[h]
-\caption{Rescue rates on HD-EPIC (\%). Changes are from $k=8$ to $32$, in points; brackets are 95\% bootstrap intervals over videos (10,000 draws). Exploratory (\cref{sec:scoring}).}
+\caption{Rescue rates (\%). Changes are from $k=8$ to the largest $k$ ($32$ on HD-EPIC, all on CC4D), in points; brackets are 95\% bootstrap intervals over videos (HD-EPIC) or recordings (CC4D), 10,000 draws. Exploratory (\cref{sec:scoring}).}
 \label{tab:rescue}
 \centering
 \begin{small}
@@ -660,13 +660,18 @@ $k$ & Input tokens & Seconds & \$ & \$ cached video & Input tokens \\
 \toprule
  & \multicolumn{3}{c}{Rescue rate} & Rescue rate, fixed set & Video turns right to wrong \\
 \cmidrule(lr){2-4}
-Model & $k=8$ & $k=32$ & $32-8$ & $32-8$ & $32-8$ \\
+Model & $k=8$ & largest $k$ & Change & Change & Change \\
 \midrule
+\multicolumn{6}{@{}l}{\emph{HD-EPIC} ($k=8$ to $32$)} \\
 Argon & $60.9$ & $53.2$ & $-7.7$ {\scriptsize [$-10.3,-5.2$]} & $-6.6$ {\scriptsize [$-9.3,-3.9$]} & $+3.5$ {\scriptsize [$-0.8,+7.6$]} \\
 Flash-Lite & $30.6$ & $18.5$ & $-12.1$ {\scriptsize [$-14.9,-9.4$]} & $-9.3$ {\scriptsize [$-12.1,-6.5$]} & $-3.9$ {\scriptsize [$-9.9,+2.2$]} \\
-Qwen3.5-122B & $36.6$ & $32.0$ & $-4.6$ {\scriptsize [$-6.4,-2.8$]} & $-2.9$ {\scriptsize [$-4.6,-1.2$]} & $0.0$ {\scriptsize [$-4.8,+4.7$]} \\
+Qwen3.5-122B & $36.6$ & $32.0$ & $-4.6$ {\scriptsize [$-6.4,-2.8$]} & $-2.9$ {\scriptsize [$-4.6,-1.2$]} & $-0.0$ {\scriptsize [$-4.8,+4.7$]} \\
 Qwen3-VL-32B & $25.2$ & $21.1$ & $-4.1$ {\scriptsize [$-6.1,-2.0$]} & $-1.5$ {\scriptsize [$-3.8,+0.7$]} & $-0.8$ {\scriptsize [$-6.3,+4.9$]} \\
 Qwen3-VL-8B & $23.3$ & $18.2$ & $-5.1$ {\scriptsize [$-7.9,-2.6$]} & $-2.5$ {\scriptsize [$-5.1,+0.0$]} & $-3.3$ {\scriptsize [$-9.3,+2.6$]} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{CC4D} ($k=8$ to all)} \\
+Argon & $55.3$ & $53.3$ & $-2.0$ {\scriptsize [$-4.0,+0.1$]} & $-1.3$ {\scriptsize [$-3.1,+0.5$]} & $+2.2$ {\scriptsize [$-0.7,+5.1$]} \\
+Qwen3-VL-32B & $23.5$ & $8.3$ & $-15.2$ {\scriptsize [$-16.9,-13.4$]} & $-3.6$ {\scriptsize [$-5.5,-1.7$]} & $-17.6$ {\scriptsize [$-21.4,-13.9$]} \\
 \bottomrule
 \end{tabular}
 \end{small}
@@ -686,6 +691,7 @@ To check this directly, we reran Argon on HD-EPIC at $k=8$ and $32$, with and wi
 \textbf{Conditions.} The 300 steps of \cref{tab:oracle} are drawn from these 951 in proportion to four groups (done correctly, no Order error, Order error only, Order and other errors), seed 20261202. The $k=8$ column is the forward run of \cref{sec:res_k}. The $k=1$ column asks the same question alone, with the same prompt, recipe and video. The two single-step columns share one prompt, which omits the recipe and lists only the five error types a single step can show (Order and Missing Step are dropped). It asks two questions about the step in one call: whether it was done correctly, and which of the five error types it shows; \cref{tab:oracle} scores only the first. The full-video version replaces ``clip'' by ``video'' and drops the sentence saying the clip starts and ends a few seconds around the step; neither version gives step times. Intervals are 95\% paired bootstrap intervals over 64 recordings, 2,000 draws.
 
 \textbf{Collection dates.} 156 of the 300 $k=1$ answers come from the reference-question run (\cref{sec:res_video}, November); the other 144 were collected on December 9. The difference $k=1$ minus $k=8$ is $-1.1$ and $+0.7$ points in the two parts, both intervals including zero.
+
 
 \subsection{Qwen3.5-122B setup audit}
 \label{app:qwen122b}
