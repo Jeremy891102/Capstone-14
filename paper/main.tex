@@ -408,7 +408,6 @@ $D$ & $-1.2$ & $+1.0$ & $+1.2$ \\
 
 \subsection{When accuracy changes, what changes in the answers?}
 \label{sec:res_bias}
-% TODO: create app:qwen122b from the Gate 3 audit (branch codex/qwen35-122b-gate3).
 
 \textbf{\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', with or without the video. Argon's yes/no answers barely move, but with the video it answers far fewer questions about steps that were never performed.}
 }
@@ -666,6 +665,18 @@ To check this directly, we reran Argon on HD-EPIC at $k=8$ and $32$, with and wi
 \textbf{Conditions.} The 300 steps of \cref{tab:oracle} are drawn from these 951 in proportion to four groups (done correctly, no Order error, Order error only, Order and other errors), seed 20261202. The $k=8$ column is the forward run of \cref{sec:res_k}. The $k=1$ column asks the same question alone, with the same prompt, recipe and video. The two single-step columns share one prompt, which omits the recipe and lists only the five error types a single step can show (Order and Missing Step are dropped). It asks two questions about the step in one call: whether it was done correctly, and which of the five error types it shows; \cref{tab:oracle} scores only the first. The full-video version replaces ``clip'' by ``video'' and drops the sentence saying the clip starts and ends a few seconds around the step; neither version gives step times. Intervals are 95\% paired bootstrap intervals over 64 recordings, 2,000 draws.
 
 \textbf{Collection dates.} 156 of the 300 $k=1$ answers come from the reference-question run (\cref{sec:res_video}, November); the other 144 were collected on December 9. The difference $k=1$ minus $k=8$ is $-1.1$ and $+0.7$ points in the two parts, both intervals including zero.
+
+\subsection{Qwen3.5-122B setup audit}
+\label{app:qwen122b}
+Qwen3.5-122B answers ``done correctly'' for almost every performed step on CC4D (\cref{sec:res_bias}). Before reading this as a property of the model, we checked whether the setup could produce it. All checks use the runs of \cref{sec:res_bias}: 951 performed steps, forward order, $k=8$ and $k=\text{all}$.
+
+\textbf{The full video reaches the model.} For the same call at $k=8$ and $k=\text{all}$, the system and user text are identical (temperature 0, at most 4,096 output tokens, JSON-object mode, no extra schema or stop tokens), and match the Qwen3-VL-32B runs. Rebuilding the inputs offline with the model's own processor reproduces the input token counts logged by the server exactly (239,015 and 243,069 tokens). The processor keeps every sampled frame (for example 2,068 frames, 227,480 video tokens) with its timestamp; no frames are cut. No call ran out of memory.
+
+\textbf{The vision encoder is not quantized.} The checkpoint is GPTQ 4-bit (group size 128). Reading the stored data types from every weight file shows that only the language-model expert layers are 4-bit; the vision encoder, the vision-to-language projector, attention, the shared expert, the embeddings and the output layer are stored in BF16. We did not run an unquantized 122B, so an effect of quantizing the language model cannot be ruled out.
+
+\textbf{The answers use the video.} The step-duration answers track the true durations (Spearman correlation 0.60 at $k=8$ and 0.50 at $k=\text{all}$ for single steps, 0.91 and 0.60 for total time), though 46--55\% of single-step answers are exactly 10 seconds. On five recordings chosen in advance (shortest, longest, lowest and highest error rate, median length; 37 calls at $k=8$), we removed only the video. 89 of 94 duration answers change, and the share of performed steps answered ``done correctly'' falls from 97.6\% to 83.3\%. The model's answers therefore depend on the video, but its yes/no answers lean towards ``done correctly'' with or without it.
+
+\textbf{Format.} All 516 calls returned valid JSON; 1 of the 64 calls at $k=\text{all}$ added one extra key; no required key was missing.
 
 \section{Terminology}
 \label{app:terms}
