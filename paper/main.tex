@@ -493,9 +493,9 @@ Replacing the full video with the clip changes balanced accuracy by $-0.4$ point
 
 \subsection{What do we see inside the model?}
 \label{sec:res_attention}
-% TODO: Attention on Qwen3-VL-32B: one short paragraph here, tables in the appendix.
-% "Later answers lean on earlier answers" is an observation so far:
-% later answers also have more earlier answers to attend to. Test it, or say so.
+To see where Qwen3-VL-32B looks while it answers, we feed a finished call (the same prompt, clip and saved response) through the model once more and record, for every answer token, the share of its attention that falls on four kinds of tokens: the video, everything before the video (system prompt, where the attention sink sits), the rest of the prompt, and the answers already written. We average over heads and layers. We use the 5,678 answers of the 54 CC4D recordings of up to 17 minutes, asked in one call ($k=\text{all}$) in both orders (Appendix~\ref{app:attention}).
+
+\textbf{Later answers put more of their attention on the answers already written (20\% at positions 1--3, 30\% from position 32), and this is not just because there are more of them.} The earlier answers are under 0.1\% of the context, yet they receive a fifth of the attention from the first positions on, and the share grows far more slowly than the number of earlier tokens: ten times as many earlier-answer tokens raise it by about 23\% (elasticity 0.09 [0.09, 0.10], estimated within each question, \cref{tab:attention_norm}). The probe shows where attention goes, not that the model copies its earlier answers.
 
 \subsection{How much does one call return?}
 \label{sec:res_yield}
@@ -593,6 +593,34 @@ temperature $0$). Qwen3-VL-32B on CC4D runs with a context length of
 
 % TODO: prompt templates (k-sweep, no-video, single-step oracle).
 \section{Additional Results}
+\subsection{Attention probe}
+\label{app:attention}
+\textbf{Method.} We run one forward pass of Qwen3-VL-32B in Hugging Face Transformers over the frozen prompt, the clip and the saved response of each $k=\text{all}$ call, and compute attention only for the rows of the answer tokens. The prompt rebuilt this way has the same number of tokens as the one vLLM recorded for every call. For each answer we keep, per layer and averaged over heads, the share of attention on the video, on the tokens before the video, on the rest of the prompt and on earlier response tokens. Recordings longer than 17 minutes are left out because their resolution is reduced.
+
+\textbf{Earlier answers.} \Cref{tab:attention_norm} compares the share of attention on earlier answers with the share they would receive if attention were spread evenly over all tokens, which is the number of earlier-answer tokens divided by the prompt length plus those tokens. The first answer of a call has no earlier answers and is dropped. The number of earlier-answer tokens counts the answers only, not the JSON around them. The elasticity is the slope of the log share on the log number of earlier-answer tokens, with a fixed effect per question (the same question is asked forward and reversed, so at two values of the token count); intervals are 95\% bootstrap intervals over recordings, 1,000 draws. An elasticity of 1 would mean the share grows in proportion to the number of tokens.
+
+\begin{table}[t]
+\caption{Attention on earlier answers, Qwen3-VL-32B, CC4D, $k=\text{all}$, forward and reversed order pooled (5,570 answers). ``Share'' is the mean share of an answer's attention on the answers already written; ``Even'' is the share if attention were spread evenly over all tokens. The elasticity of the share with respect to the number of earlier-answer tokens is $0.09$ [$0.09, 0.10$].}
+\label{tab:attention_norm}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Position in call & Answers & Share (\%) & Even (\%) \\
+\midrule
+1--3 & 324 & 20.3 & 0.00 \\
+4--7 & 432 & 25.4 & 0.01 \\
+8--15 & 864 & 27.8 & 0.01 \\
+16--31 & 1,724 & 29.6 & 0.02 \\
+32--79 & 2,226 & 30.3 & 0.04 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
 \subsection{Collection dates}
 \label{app:dates}
 For Argon on HD-EPIC, the runs with the video were collected in late October and those without it in November. The main comparison, the change in video gain from $k=8$ to $32$, is a difference of differences: within each condition both values of $k$ come from the same run, so a shift between dates cancels unless it depends on $k$. The Flash-Lite runs with and without the video were collected two days apart and show the same drop.
