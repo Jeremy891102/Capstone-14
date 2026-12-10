@@ -288,6 +288,11 @@ class Boot:
         return float(point), float(lo), float(hi)
 
 
+def pval(draws):
+    """Two-sided bootstrap p, as in results/paper_holm_k.py: 2 * min(P(d <= 0), P(d >= 0))."""
+    return float(min(1.0, 2 * min((draws <= 0).mean(), (draws >= 0).mean())))
+
+
 def fmt(t, signed=False, d=1):
     p, lo, hi = t
     s = "+" if signed else ""
@@ -344,7 +349,8 @@ def main():
                 row = dict(model=NAMES[m], change=f"k={a}->{b}")
                 for c in ("video", "novideo", "gain"):
                     t = Boot.ci(acc[m, c, b] - acc[m, c, a], draws[m, c, b] - draws[m, c, a])
-                    row.update({f"{c}_pp": t[0], f"{c}_ci_low": t[1], f"{c}_ci_high": t[2]})
+                    row.update({f"{c}_pp": t[0], f"{c}_ci_low": t[1], f"{c}_ci_high": t[2],
+                                f"{c}_p": pval(draws[m, c, b] - draws[m, c, a])})
                 change_rows.append(row)
     write_csv("k_changes.csv", change_rows)
     check = reproduce_doc(acc, draws)
@@ -385,7 +391,8 @@ def main():
                 for name in ("rescue", "rescue_fixed_k1_set", "video_hurts"):
                     (pa, da), (pb, db) = rescue_draws[m, name, a], rescue_draws[m, name, b]
                     t = Boot.ci(pb - pa, db - da)
-                    row.update({f"{name}_pp": t[0], f"{name}_ci_low": t[1], f"{name}_ci_high": t[2]})
+                    row.update({f"{name}_pp": t[0], f"{name}_ci_low": t[1], f"{name}_ci_high": t[2],
+                                f"{name}_p": pval(db - da)})
                 rescue_change.append(row)
     write_csv("rescue_rate_changes.csv", rescue_change)
 
