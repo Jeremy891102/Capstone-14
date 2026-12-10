@@ -67,6 +67,7 @@
 % 2) How Many Questions About a Video Can Frontier Models Answer at Once?
 \twocolumn[
 \icmltitlerunning{How Much Can a Video-Language Model Tell You in One Call?}
+\icmltitle{How Much Can a Video-Language Model Tell You in One Call?}
 
 \icmlsetsymbol{equal}{*}
 
@@ -198,7 +199,7 @@ references help more when the video is present.
 
 We evaluate two proprietary and three open models (\cref{tab:models}). The proprietary models are Gemini~4 Argon (\emph{Argon}) and Gemini~3.5 Flash-Lite (\emph{Flash-Lite}), called through Google's Vertex AI online API. The open models are Qwen3-VL-8B-Instruct and Qwen3-VL-32B-Instruct~\citep{qwen3vl}, and Qwen3.5-122B-A10B~\citep{qwen35}, a mixture-of-experts model with 122B parameters, of which 10B are active per token, that we run from its official GPTQ 4-bit checkpoint. The open models run on four A100 80\,GB GPUs with a 262,144-token context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models, which use Hugging Face Transformers.
 
-Argon reasons before answering, at the medium thinking level on both datasets. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs. The Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and we run Qwen3.5-122B with thinking turned off. Every model returns one JSON object, and the open models decode greedily\todo{S2: confirm for the Qwen3-VL no-video runs}. Output limits range from 2,048 to 32,768 tokens depending on the run\todo{S3: confirm no answer hit its token limit}; Appendix~\ref{app:settings} lists every setting by model, dataset and run.
+Argon reasons before answering, at the medium thinking level on both datasets. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs. The Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and we run Qwen3.5-122B with thinking turned off. Every model returns one JSON object. The open models decode greedily, with and without the video; Flash-Lite uses temperature $0$ and Argon the API default. Output limits range from 2,048 to 32,768 tokens depending on the run, and no retained answer reached its limit; Appendix~\ref{app:settings} lists every setting by model, dataset and run.
 
 \textbf{Video input.} Videos are sampled at 2 frames per second without audio. The Gemini models receive the clip at 480 pixels high. For the open models we keep every sampled frame: on HD-EPIC frames are 480$\times$480, and on CC4D at most 352 pixels high with a budget of 230,000 video tokens per call. The longest call of each dataset fits in the context window, so no frames are dropped. Video settings are fixed per model and dataset and identical across all values of $k$.
 
@@ -285,6 +286,7 @@ bootstrap intervals over videos (HD-EPIC) or recordings (CC4D).}
 
 \subsection{What happens to accuracy as more questions share a call?}
 \label{sec:res_k}
+
 % TODO: redraw Fig. 1 (left) with Qwen3.5-122B as a fifth model, and update its caption ("four models" -> "five models").
 % TODO: Holm p-value for Qwen3.5-122B's k=8->32 drop.
 
@@ -328,7 +330,8 @@ Qwen3-VL-8B & $+0.1$ & $-3.4$ & $-3.3$ \\
 \end{center}
 \vskip -0.1in
 \end{table}
-\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not change accuracy: forward and reversed runs differ by less than 2 points, and position in the call has only a small effect. Comparing each question with itself in the two orders (conditional logistic regression, $k=8$ to all pooled), the odds of a correct answer change by a factor of 0.95 [0.90, 1.00] per doubling of the distance from the end of the call for Argon (later questions slightly better) and 1.10 [1.02, 1.18] for Qwen3-VL-32B (earlier questions slightly better). Individual answers do change, though. With the video, Argon is right or wrong in both orders for 82\% of questions at $k=8$ and 75\% at $k=\text{all}$ (Cohen's $\kappa$ 0.61 and 0.48); without it, for only 64--65\% ($\kappa$ about 0.2). We did not rerun any order twice, so we cannot say how much of this is order and how much sampling noise. The two models sit at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
+\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not change accuracy: forward and reversed runs differ by less than 2 points, and position in the call has only a small effect. Comparing each question with itself in the two orders (conditional logistic regression, $k=8$ to all pooled), the odds of a correct answer change by a factor of 0.95 [0.90, 1.00] per doubling of the distance from the end of the call for Argon (later questions slightly better) and 1.10 [1.02, 1.18] for Qwen3-VL-32B (earlier questions slightly better). However, individual answers do change. With the video, Argon is right or wrong in both orders for 82\% of questions at $k=8$ and 75\% at $k=\text{all}$ (Cohen's $\kappa$ 0.61 and 0.48); without it, for only 64--65\% ($\kappa$ about 0.2).  The two models are at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
+
 
 
 \begin{figure}[t]
@@ -365,7 +368,7 @@ Qwen3-VL-8B & $6.0$ & $4.2$ & $1.5$ & $-2.6$ {\scriptsize [$-5.6,+0.3$]} \\
 \vskip -0.1in
 \end{table}
 
-\textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracy without the video rises about as much as accuracy with it ($+5.7$ and $+6.4$ points), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks by 10.7 points ($p_{\text{Holm}} < 0.001$), and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with. For Flash-Lite, accuracy without the video barely moves ($+0.4$ points from $k=1$ to $32$), so the loss is entirely on the video side. The runs with and without the video were collected on different dates, which does not affect the $k=8$ to $32$ comparison (Appendix~\ref{app:dates}).
+\textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracy without the video rises about as much as accuracy with it ($+5.7$ and $+6.4$ points), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks by 10.7 points ($p_{\text{Holm}} < 0.001$), and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with. For Flash-Lite, accuracy without the video barely moves ($+0.4$ points from $k=1$ to $32$), so the loss is entirely on the video side. The runs with and without the video were collected on different dates; rerunning Argon at $k=8$ and $32$ with both conditions of each video on the same day gives the same drop ($-7.6$ points [$-10.7, -4.4$]; Appendix~\ref{app:dates}).
 
 A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we count how many of the questions a model gets wrong without the video the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ it falls for all five models, with every interval excluding zero (on the questions answered wrong without the video at $k=1$, by 6.6 points for Argon), while the share of questions the video turns from right to wrong does not change.
 
@@ -458,8 +461,7 @@ A larger open model does not avoid the collapse. Qwen3.5-122B (GPTQ-Int4, no thi
 
 \subsection{Does giving the model the right footage help?}
 \label{sec:res_oracle}
-% TODO: Qwen's oracle rows use an older prompt. Rerun with the same prompt, or say so.
-\textbf{No. The gain of oracle clips over $k=8$ comes from the prompt, not the clip, and the prompt changes how often Argon says a step was done correctly, not how well it finds mistakes.}
+\textbf{No. The gain of oracle clips over $k=8$ comes from the prompt, not the clip, and the prompt changes how often Argon says a step was done correctly, not how well it finds mistakes. The two open models stay close to chance with or without oracle clips.}
 
 An oracle call shows the model only the footage of the step it asks about, from 5\,s before the annotated start to 5\,s after the end, and uses a single-step prompt: one step per call and no recipe. To separate these factors we compare four conditions on 300 steps sampled by error group, each differing from its neighbor in one factor (\cref{tab:oracle}; details in Appendix~\ref{app:oracle}).
 
@@ -490,6 +492,7 @@ Answers ``done correctly'' & 44.3 & 47.0 & 56.3 & 56.3 \\
 \end{table}
 Replacing the full video with the clip changes balanced accuracy by $-0.4$ points [$-6.5, +6.2$], and asking one step instead of eight by $-0.3$ [$-4.3, +3.5$]. The one clear change comes with the prompt: the share of ``done correctly'' answers rises by 9.3 points [$+5.1, +13.7$], so accuracy rises on steps done correctly and falls slightly on steps done wrong, for a net $+3.7$ [$-0.8, +8.5$] in balanced accuracy. The single-step prompt also drops the recipe, and on steps whose only error is Order, accuracy falls from 63.6\% to 30.3\% even with the full video.
 
+\textbf{Open models.} Neither open model recovers with oracle clips and the single-step prompt. On all 951 performed steps, Qwen3.5-122B reaches a balanced accuracy of 54.0\% [52.1, 56.1], up from 50.0\% at $k=8$ and 50.7\% at $k=\text{all}$ ($+4.1$ [$+1.3, +7.1$] and $+3.3$ [$+1.1, +5.8$]). Qwen3-VL-32B reaches 53.4\% [50.7, 56.0], and neither of its differences from $k=8$ and $k=\text{all}$ excludes zero. Argon reaches 70.0\% [67.0, 72.8] on the same steps and prompt. Both open models still lean towards ``done correctly'' (91\% and 72\% of steps), and on the error types neither beats always answering no error (exact match 54.7\% and 51.6\%, against 54.2\%).
 
 \subsection{What do we see inside the model?}
 \label{sec:res_attention}
@@ -499,9 +502,7 @@ To see where Qwen3-VL-32B looks while it answers, we feed a finished call (the s
 
 \subsection{How much does one call return?}
 \label{sec:res_yield}
-% This is the question in the title.
-% Correct answers per call against k, with the video and after subtracting the no-video run.
-% Cost per correct answer.
+
 \textbf{The video adds more correct answers per call as $k$ grows, even though each question gains less from it.} \Cref{tab:yield} multiplies the video gain of \cref{sec:res_video} by the number of questions in a call. On HD-EPIC, Argon's video adds 0.33 correct answers per call at $k=1$, 2.73 at $k=8$ and 7.51 at $k=32$, although the gain per question falls from 34.2 to 23.5 points between $k=8$ and $32$. The same holds for Qwen3.5-122B and Qwen3-VL-32B. Flash-Lite gains little from $k=8$ to $32$ ($0.99$ to $1.14$), and Qwen3-VL-8B's yield at $k=32$ is not distinguishable from zero. On CC4D, Argon's video adds 12.4 answers per call when the whole report is asked at once (53 questions on average). Qwen3-VL-32B is the exception: its yield stops growing after $k=16$ and is negative at $k=\text{all}$ ($-0.54$ [$-1.02,-0.09$]), so one call with the whole report returns fewer correct answers with the video than without it.
 \begin{table}[t]
 \caption{Correct answers per call that the video adds: $k$ times the video gain. HD-EPIC uses the nominal $k$; on CC4D calls hold a variable number of questions, so the value is the total gain divided by the number of calls (53 questions per call at $k=\text{all}$). Brackets are 95\% bootstrap intervals over videos (HD-EPIC) or recordings (CC4D). Flash-Lite was run without the video at $k \in \{1, 8, 32\}$ only.}
@@ -537,8 +538,10 @@ Qwen3-VL-32B & $0.44$ & $0.70$ & $0.84$ & $-0.54$ {\scriptsize [$-1.02,-0.09$]} 
 % What can we not claim, and why?
 \textbf{CC4D selection.} Our CC4D subset has 57\% of performed steps done wrong, against 32\% over all usable recordings (\cref{sec:data}). Reweighting the accuracy on steps done right and done wrong to 32\%, the baseline of always answering ``done correctly'' rises from 43\% to 68\%, and Argon's accuracy on the yes/no question with the video (67.7\% at $k=8$ [64.3, 70.9]) no longer beats it; Qwen3-VL-32B reaches the baseline only by drifting to ``done correctly'' (59.5\% at $k=8$, 66.6\% at $k=\text{all}$). Balanced accuracy does not depend on the error rate, which is why we report it alongside accuracy.
 
-% TODO: Still open: clip versus prompt in the oracle test, a second model for the video gain on HD-EPIC,
-% why Qwen's answers collapse.
+\textbf{Cost.} Larger $k$ is cheaper per correct answer, mostly because the video is sent once per call. If every call after the first of a video read it from the cache, Argon's cost per correct answer at $k=1$ would be 3 times that at $k=32$ instead of 19 times (\cref{tab:cost}, estimated from token counts), so cost alone is not a reason to ask a whole report at once.
+
+
+% TODO: Still open: why Qwen's answers collapse.
 
 \section{Conclusion}
 
@@ -564,7 +567,7 @@ Qwen3-VL-32B & $0.44$ & $0.70$ & $0.84$ & $-0.54$ {\scriptsize [$-1.02,-0.09$]} 
 \label{app:settings}
 Table~\ref{tab:settings} lists the decoding settings for every model.
 All runs use one call per packed group of $k$ questions; the answer is a
-JSON list parsed with the same script for every model.
+JSON object parsed with the same script for every model.
 
 \begin{table}[h]
 \caption{Run settings. Max tokens is the output limit per call.}
@@ -580,16 +583,20 @@ Argon        & CC4D    & API  & medium  & 8{,}192 \\
 Flash-Lite   & HD-EPIC & API  & minimal & 2{,}048 \\
 Flash-Lite   & CC4D    & API  & minimal & 4{,}096 \\
 Qwen3.5-122B & both    & vLLM (GPTQ Int4) & off & 2{,}048--8{,}192 \\
-Qwen3-VL-32B & HD-EPIC & HF Transformers & none & ?? \\
+Qwen3-VL-32B & HD-EPIC & HF Transformers & none & 2{,}048 \\
 Qwen3-VL-32B & CC4D    & vLLM (TP4)      & none & ?? \\
-Qwen3-VL-8B  & HD-EPIC & HF Transformers & none & ?? \\
+Qwen3-VL-8B  & HD-EPIC & HF Transformers & none & 2{,}048 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\todo{S2: fill max tokens (??) for Qwen3-VL rows in Table~\ref{tab:settings}.}
-Open models decode greedily (HF \texttt{do\_sample=False}; vLLM
-temperature $0$). Qwen3-VL-32B on CC4D runs with a context length of
-262{,}144 tokens. \todo{S3: share of calls cut off by the token limit.}
+% TODO: max tokens for Qwen3-VL-32B on CC4D (not covered by the S2 check).
+Open models decode greedily (temperature $0$, top-$p$ $1$, fixed seed),
+with and without the video. Flash-Lite uses temperature $0$; Argon leaves
+the temperature at the API default. Qwen3-VL-32B on CC4D runs with a
+context length of 262{,}144 tokens. No retained response reached the
+output limit: every response with a recorded finish reason ended
+normally, and the remaining Qwen3-VL responses end with the
+end-of-sequence token below 2{,}048 tokens.
 
 % TODO: prompt templates (k-sweep, no-video, single-step oracle).
 \section{Additional Results}
@@ -621,9 +628,41 @@ Position in call & Answers & Share (\%) & Even (\%) \\
 \vskip -0.1in
 \end{table}
 
+\subsection{Tokens, time and cost}
+\label{app:cost}
+\Cref{tab:cost} gives what a question costs on HD-EPIC against $k$, for the same 2,336 questions as in the main text, with the video. Argon's cost uses list prices of \$4, \$0.2 and \$20 per million uncached input, cached input and output tokens (output includes reasoning tokens), without the 50\% credit; prices were not re-checked in December. Time is the sum of the latencies of the API calls, not elapsed time, because calls ran in parallel. The two Qwen3-VL models are self-hosted and have no price; they use the same frames, so their input is the same, and we leave out their times because the runs used different GPU setups. The last cost column assumes that the video of a report is read from the cache in every call after the first. It is an estimate from token counts, not a run: the video of a report has about 36,000 tokens, the provider's own caching reused it for 25--55\% of input tokens at $k \le 16$ and for none at $k=32$, where each video has one call.
+
+\begin{table}[t]
+\caption{Tokens, time and cost per question on HD-EPIC, with the video. Cost is dollars per correct answer; ``cached video'' reads the video from the cache after the first call of each report.}
+\label{tab:cost}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Argon} & Qwen3-VL \\
+\cmidrule(lr){2-5}\cmidrule(l){6-6}
+$k$ & Input tokens & Seconds & \$ & \$ cached video & Input tokens \\
+\midrule
+1 & 37,066 & 11.9 & 0.188 & 0.029 & 121,332 \\
+4 & 9,457 & 3.7 & 0.048 & 0.015 & 30,517 \\
+8 & 4,855 & 2.4 & 0.016 & 0.011 & 15,381 \\
+16 & 2,555 & 1.2 & 0.012 & 0.010 & 7,813 \\
+32 & 1,405 & 0.6 & 0.010 & 0.010 & 4,030 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
 \subsection{Collection dates}
 \label{app:dates}
 For Argon on HD-EPIC, the runs with the video were collected in late October and those without it in November. The main comparison, the change in video gain from $k=8$ to $32$, is a difference of differences: within each condition both values of $k$ come from the same run, so a shift between dates cancels unless it depends on $k$. The Flash-Lite runs with and without the video were collected two days apart and show the same drop.
+
+
+To check this directly, we reran Argon on HD-EPIC at $k=8$ and $32$, with and without the video, running both conditions of each video on the same day (December 7--9). The change in video gain from $k=8$ to $32$ is $-7.6$ points [$-10.7, -4.4$], against $-10.7$ [$-13.7, -7.7$] in the original runs; restricting to the 62 videos run on a single day gives the same direction. \cref{tab:video_gain} reports the original runs, so that all five models come from the same pipeline.
 
 \subsection{Oracle clips}
 \label{app:oracle}
