@@ -441,7 +441,7 @@ Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 53.0 & 90.7 \\
  & & all & 93.4 & 7.3 & 50.9 & 97.5 \\
  & no & 8 & 64.5 & 23.5 & 44.7 & 85.8 \\
  & & all & 97.1 & 3.7 & 50.9 & 100.0 \\
-\midrule
+ \midrule
 Qwen3.5-122B & with & 8 & 87.3 & 11.9 & 50.0 & 89.8 \\
  & & all & 88.7 & 11.9 & 50.7 & 98.1 \\
 \bottomrule
@@ -457,11 +457,23 @@ A larger open model does not avoid the collapse. Qwen3.5-122B (GPTQ-Int4, no thi
 
 \textbf{Argon.} With the video, its answers on performed steps barely change (balanced accuracy 68.6 to 67.2, $-1.4$ [$-3.9, +1.0$]). What changes is how it treats unperformed steps: its hallucination rate falls from 84.4\% to 38.9\%, so at $k=\text{all}$ it answers \texttt{not\_visible} for 61\% of them instead of 16\%. Without the video there is no such drop (93.1\% to 94.6\%; \cref{tab:bias}). The video is the same at every $k$; what changes is that at $k=\text{all}$ Argon sees every step of the recipe, and one explanation is that it can then check which steps never appear in the video. We have not tested this.
 
+\subsection{What do we see inside the model?}
+\label{sec:res_attention}
+To see where Qwen3-VL-32B looks while it answers, we feed a finished call (the same prompt, clip and saved response) through the model once more and record, for every answer token, the share of its attention that falls on four kinds of tokens: the video, everything before the video (system prompt, where the attention sink sits), the rest of the prompt, and the answers already written. We average over heads and layers. We use the 5,678 answers of the 54 CC4D recordings of up to 17 minutes, asked in one call ($k=\text{all}$) in both orders (Appendix~\ref{app:attention}).
+
+\textbf{Later answers put more of their attention on the answers already written (20\% at positions 1--3, 30\% from position 32), and this is not just because there are more of them.} The earlier answers are under 0.1\% of the context, yet they receive a fifth of the attention from the first positions on, and the share grows far more slowly than the number of earlier tokens: ten times as many earlier-answer tokens raise it by about 23\% (elasticity 0.09 [0.09, 0.10], estimated within each question, \cref{tab:attention_norm}). The probe shows where attention goes, not that the model copies its earlier answers.
+
+\textbf{Asking everything at once lowers the attention on the video, but restoring it does not restore accuracy.} In the last quarter of the layers, where most attention on the video sits, the video receives 60.4\% of the attention that goes to the video and the prompt text at $k=8$, and 47.2\% at $k=\text{all}$ ($-13.1$ points [$-15.6, -10.3$]; same 184 questions at the same positions, the first eight of 23 recordings of up to 11 minutes). Scaling up the attention on the video in these layers while the answers are generated raises the share to 69\%, above the $k=8$ level, yet accuracy changes by $-0.6$ to $+0.2$ points with every interval including zero, about as much as a control that scales up the attention on the prompt text instead (\cref{tab:intervene}). The lower accuracy at $k=\text{all}$ does not come from looking less at the video.
+
 \subsection{Does giving the model the right footage help?}
 \label{sec:res_oracle}
-\textbf{No. The gain of oracle clips over $k=8$ comes from the prompt, not the clip, and the prompt changes how often Argon says a step was done correctly, not how well it finds mistakes. The two open models stay close to chance with or without oracle clips.}
+\textbf{No. Even when shown only the footage of the step, the open models stay close to chance, so their errors do not come from looking in the wrong part of the video. For Argon, the gain of oracle clips over $k=8$ comes from the prompt, not the clip, and the prompt changes how often Argon says a step was done correctly, not how well it finds mistakes.}
 
-An oracle call shows the model only the footage of the step it asks about, from 5\,s before the annotated start to 5\,s after the end, and uses a single-step prompt: one step per call and no recipe. To separate these factors we compare four conditions on 300 steps sampled by error group, each differing from its neighbor in one factor (\cref{tab:oracle}; details in Appendix~\ref{app:oracle}).
+An oracle call shows the model only the footage of the step it asks about, from 5\,s before the annotated start to 5\,s after the end, and uses a single-step prompt: one step per call and no recipe.
+
+\textbf{Open models.} \Cref{sec:res_attention} showed that raising Qwen3-VL-32B's attention on the video does not raise its accuracy; giving it only the right footage does not either. On all 951 performed steps, Qwen3-VL-32B reaches a balanced accuracy of 53.4\% [50.7, 56.0], and neither of its differences from $k=8$ and $k=\text{all}$ excludes zero. Qwen3.5-122B reaches 54.0\% [52.1, 56.1], up from 50.0\% at $k=8$ and 50.7\% at $k=\text{all}$ ($+4.1$ [$+1.3, +7.1$] and $+3.3$ [$+1.1, +5.8$]), still close to chance. Argon reaches 70.0\% [67.0, 72.8] on the same steps and prompt. Both open models still lean towards ``done correctly'' (91\% and 72\% of steps), and on the error types neither beats always answering no error (exact match 54.7\% and 51.6\%, against 54.2\%).
+
+\textbf{Argon.} The oracle condition changes three things at once: the footage, the number of steps per call and the prompt. To separate them we compare four conditions on 300 steps sampled by error group, each differing from its neighbor in one factor (\cref{tab:oracle}; details in Appendix~\ref{app:oracle}).
 
 \begin{table}[t]
 \caption{Argon on CC4D, ``Was the step done correctly?'', same 300 steps in every column, in \%. Each column changes one factor from the column to its left. Balanced accuracy is the mean of the accuracy on steps done correctly and on steps done wrong without an Order error.}
@@ -489,16 +501,6 @@ Answers ``done correctly'' & 44.3 & 47.0 & 56.3 & 56.3 \\
 \vskip -0.1in
 \end{table}
 Replacing the full video with the clip changes balanced accuracy by $-0.4$ points [$-6.5, +6.2$], and asking one step instead of eight by $-0.3$ [$-4.3, +3.5$]. The one clear change comes with the prompt: the share of ``done correctly'' answers rises by 9.3 points [$+5.1, +13.7$], so accuracy rises on steps done correctly and falls slightly on steps done wrong, for a net $+3.7$ [$-0.8, +8.5$] in balanced accuracy. The single-step prompt also drops the recipe, and on steps whose only error is Order, accuracy falls from 63.6\% to 30.3\% even with the full video.
-
-\textbf{Open models.} Neither open model recovers with oracle clips and the single-step prompt. On all 951 performed steps, Qwen3.5-122B reaches a balanced accuracy of 54.0\% [52.1, 56.1], up from 50.0\% at $k=8$ and 50.7\% at $k=\text{all}$ ($+4.1$ [$+1.3, +7.1$] and $+3.3$ [$+1.1, +5.8$]). Qwen3-VL-32B reaches 53.4\% [50.7, 56.0], and neither of its differences from $k=8$ and $k=\text{all}$ excludes zero. Argon reaches 70.0\% [67.0, 72.8] on the same steps and prompt. Both open models still lean towards ``done correctly'' (91\% and 72\% of steps), and on the error types neither beats always answering no error (exact match 54.7\% and 51.6\%, against 54.2\%).
-
-\subsection{What do we see inside the model?}
-\label{sec:res_attention}
-To see where Qwen3-VL-32B looks while it answers, we feed a finished call (the same prompt, clip and saved response) through the model once more and record, for every answer token, the share of its attention that falls on four kinds of tokens: the video, everything before the video (system prompt, where the attention sink sits), the rest of the prompt, and the answers already written. We average over heads and layers. We use the 5,678 answers of the 54 CC4D recordings of up to 17 minutes, asked in one call ($k=\text{all}$) in both orders (Appendix~\ref{app:attention}).
-
-\textbf{Later answers put more of their attention on the answers already written (20\% at positions 1--3, 30\% from position 32), and this is not just because there are more of them.} The earlier answers are under 0.1\% of the context, yet they receive a fifth of the attention from the first positions on, and the share grows far more slowly than the number of earlier tokens: ten times as many earlier-answer tokens raise it by about 23\% (elasticity 0.09 [0.09, 0.10], estimated within each question, \cref{tab:attention_norm}). The probe shows where attention goes, not that the model copies its earlier answers.
-
-\textbf{Asking everything at once lowers the attention on the video, but restoring it does not restore accuracy.} In the last quarter of the layers, where most attention on the video sits, the video receives 60.4\% of the attention that goes to the video and the prompt text at $k=8$, and 47.2\% at $k=\text{all}$ ($-13.1$ points [$-15.6, -10.3$]; same 184 questions at the same positions, the first eight of 23 recordings of up to 11 minutes). Scaling up the attention on the video in these layers while the answers are generated raises the share to 69\%, above the $k=8$ level, yet accuracy changes by $-0.6$ to $+0.2$ points with every interval including zero, about as much as a control that scales up the attention on the prompt text instead (\cref{tab:intervene}). The lower accuracy at $k=\text{all}$ does not come from looking less at the video.
 
 \subsection{How much does one call return?}
 \label{sec:res_yield}
