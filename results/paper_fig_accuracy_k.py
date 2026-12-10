@@ -1,8 +1,10 @@
 """Paper Figure 1: accuracy against questions per call (k), HD-EPIC (left) and CC4D (right).
 
-Usage: python results/paper_fig_accuracy_k.py PER_FIELD_CSV
-PER_FIELD_CSV is results/hd_epic_q40_v1_four_model_baseline_20261110/per_field.csv on branch
-docs/hd-epic-four-model-baseline-20261110. Writes paper/figs/accuracy_k.pdf.
+Usage: python results/paper_fig_accuracy_k.py BASELINE_CSV QWEN122B_CSV
+BASELINE_CSV is results/hd_epic_q40_v1_four_model_baseline_20261110/per_field.csv on branch
+docs/hd-epic-four-model-baseline-20261110; QWEN122B_CSV is
+experiments/qwen35_122b_hdepic_ksweep_20261130/per_field.csv on branch
+codex/qwen35-122b-hdepic-ksweep (with-video rows only are used). Writes paper/figs/accuracy_k.pdf.
 95% intervals: bootstrap over videos (HD-EPIC) or recordings (CC4D), 10,000 draws, percentile.
 """
 
@@ -24,6 +26,7 @@ DRAWS = 10000
 # Fixed per model across panels; validated with the dataviz palette checker (light surface).
 STYLE = {
     "argon": ("Gemini 4 Argon", "#2a78d6", "o"),
+    "qwen35_122b": ("Qwen3.5-122B", "#8a4fd0", "v"),
     "lite": ("Gemini 3.5 Flash-Lite", "#eb6834", "s"),
     "qwen32b": ("Qwen3-VL-32B", "#1baf7a", "^"),
     "qwen8b": ("Qwen3-VL-8B", "#eda100", "D"),
@@ -45,8 +48,9 @@ def boot(unit, correct, rng):
     return 100 * s.sum() / n.sum(), *(100 * np.percentile(b, [2.5, 97.5]))
 
 
-def hd_epic(path, rng):
-    rows = list(csv.DictReader(open(path)))
+def hd_epic(paths, rng):
+    rows = [r for p in paths for r in csv.DictReader(open(p))
+            if r.get("condition", "video") == "video"]
     cohort = {(r["report_id"], r["field_id"]) for r in rows if r["batch_size"] == "4"}
     out = {}
     for m in STYLE:
@@ -88,20 +92,20 @@ def panel(ax, data, models, ks, xs, title):
     ax.tick_params(colors=MUTED, labelcolor=INK, labelsize=7)
 
 
-def main(path):
+def main(paths):
     rng = np.random.default_rng(20261126)
-    hd, cc = hd_epic(path, rng), cc4d(rng)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 2.0), sharey=True,
+    hd, cc = hd_epic(paths, rng), cc4d(rng)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 2.2), sharey=True,
                                gridspec_kw={"wspace": 0.12})
     a.set_ylim(20, 72)  # shared scale so levels compare across datasets
-    panel(a, hd, ["argon", "lite", "qwen32b", "qwen8b"], ["1", "4", "8", "16", "32"],
+    panel(a, hd, ["argon", "qwen35_122b", "lite", "qwen32b", "qwen8b"], ["1", "4", "8", "16", "32"],
           [0, 2, 3, 4, 5], "HD-EPIC")
     panel(b, cc, ["argon", "qwen32b"], ["8", "16", "32", "all"], [0, 1, 2, 3],
           "CC4D")
     a.set_ylabel("Accuracy (%)", fontsize=8, color=INK)
     fig.legend(*a.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False,
                fontsize=7, handlelength=2.2, bbox_to_anchor=(0.5, 1.0))
-    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.205, top=0.71)
+    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.19, top=0.67)
     OUT.parent.mkdir(exist_ok=True)
     fig.savefig(OUT)
     fig.savefig(OUT.with_suffix(".png"), dpi=200)
@@ -111,4 +115,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1:])
