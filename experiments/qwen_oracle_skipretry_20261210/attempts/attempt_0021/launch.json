@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/home/nyu-data/envs/vllm-cc4d/bin/vllm",
+    "serve",
+    "/home/nyu-data/models/Qwen3-VL-32B-Instruct",
+    "--served-model-name",
+    "qwen3-vl-32b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8023",
+    "--tensor-parallel-size",
+    "4",
+    "--max-model-len",
+    "262144",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--limit-mm-per-prompt",
+    "{\"image\": 0, \"video\": 4}",
+    "--media-io-kwargs",
+    "{\"video\": {\"video_backend\": \"opencv\", \"fps\": 2, \"num_frames\": -1}}",
+    "--mm-processor-kwargs",
+    "{\"max_frames\": 100000, \"size\": {\"longest_edge\": 600000000, \"shortest_edge\": 4096}}"
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+    "VLLM_CACHE_ROOT": "/home/nyu-data/qwen32_skipretry_20261210/attempt_0021/vllm_cache",
+    "TRITON_CACHE_DIR": "/home/nyu-data/qwen32_skipretry_20261210/attempt_0021/triton_cache",
+    "HF_HOME": "/home/nyu-data/qwen32_skipretry_20261210/attempt_0021/hf_cache"
+  },
+  "reused_reports": []
+}

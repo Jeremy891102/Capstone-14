@@ -1,0 +1,54 @@
+{
+  "model": "qwen3-vl-32b",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "response_format": {
+    "type": "json_object"
+  },
+  "source_request": {
+    "call_id": "cc4d-21_28__step11::batch=1",
+    "field_ids": [
+      "step11_correct",
+      "step11_error_types"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 8192,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "gemini-4-argon",
+    "report_id": "cc4d-21_28__step11",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "You are shown a short video clip of one step of a recipe. The clip starts a few seconds before the step and ends a few seconds after it. Judge only what is visible in the clip.\n\ntask_name: Blender Banana Pancakes\nstep: Cook for 1 min or until the tops start to bubble\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs the step in a shorter or longer duration than prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than prescribed.\n\nAnswer all 2 questions below about the clip.\n\nQ1. [field_id: step11_correct]\nQuestion: Was the step \"Cook for 1 min or until the tops start to bubble\" performed correctly in this clip?\n\nQ2. [field_id: step11_error_types]\nQuestion: Which of these kinds of mistakes, if any, are visible in how the step \"Cook for 1 min or until the tops start to bubble\" was performed? Answer [] if the step was performed correctly.\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\n\nReturn exactly one JSON object with these keys: step11_correct, step11_error_types.\nFor a performed-correctly question, return the JSON boolean true or false.\nFor a mistake-types question, return a JSON list containing the applicable option letters A-E; return [] when none apply.\nIf the clip does not provide enough visual evidence to answer a question, return the bare JSON string \"not_visible\" for that question, never a list containing it.\nDo not include explanations or additional keys.\n",
+    "videos": [
+      {
+        "end_s": 501.303,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/21_28.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 382.117,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/home/nyu-data/qwen_oracle_single_20261207/clips/cc4d-21_28__step11.mp4",
+    "sha256": "69921cb42022f9bf4108ddd1071ab87f7338df18d5bb4a1c8ec5706a2f6ac4fe",
+    "argon_base64_sha256": "f35ed425b4a24c15be0f43a5b3a15f18d4c3412ad4bc4bde62b7da265133edc6",
+    "frames": 240,
+    "height": 480,
+    "width": 854,
+    "fps": 2.0,
+    "source": "/home/nyu-data/datasets/captaincook4d/gopro_360p/21_28.mp4",
+    "time_range": {
+      "start": 382.117,
+      "end": 501.303,
+      "unit": "seconds",
+      "reference": "video_start"
+    }
+  },
+  "expected_input_tokens": 50151
+}

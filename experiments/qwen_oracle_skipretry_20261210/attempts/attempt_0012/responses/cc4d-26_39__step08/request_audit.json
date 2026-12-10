@@ -1,0 +1,53 @@
+{
+  "model": "qwen3-vl-32b",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "response_format": {
+    "type": "json_object"
+  },
+  "source_request": {
+    "call_id": "cc4d-26_39__step08::batch=1",
+    "field_ids": [
+      "step08_correct"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 8192,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "gemini-4-argon",
+    "report_id": "cc4d-26_39__step08",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "You are shown a short video clip of one step of a recipe. The clip starts a few seconds before the step and ends a few seconds after it. Judge only what is visible in the clip.\n\ntask_name: Mug Cake\nstep: Microwave the mug and batter on high power for 60 seconds. Check if the cake is done by inserting and toothpick into the center of the cake and then removing it. If wet batter clings to the toothpick, microwave for an additional 5 seconds. If the toothpick comes out clean, continue\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs the step in a shorter or longer duration than prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than prescribed.\n\nAnswer all 1 questions below about the clip.\n\nQ1. [field_id: step08_correct]\nQuestion: Was the step \"Microwave the mug and batter on high power for 60 seconds. Check if the cake is done by inserting and toothpick into the center of the cake and then removing it. If wet batter clings to the toothpick, microwave for an additional 5 seconds. If the toothpick comes out clean, continue\" performed correctly in this clip?\n\nReturn exactly one JSON object with these keys: step08_correct.\nFor a performed-correctly question, return the JSON boolean true or false.\nFor a mistake-types question, return a JSON list containing the applicable option letters A-E; return [] when none apply.\nIf the clip does not provide enough visual evidence to answer a question, return the bare JSON string \"not_visible\" for that question, never a list containing it.\nDo not include explanations or additional keys.\n",
+    "videos": [
+      {
+        "end_s": 495.972,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/26_39.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 320.478,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/home/nyu-data/qwen_oracle_single_20261207/clips/cc4d-26_39__step08.mp4",
+    "sha256": "62e46f53592de2fd2f5e4e2ade1eb3bb1879611194b33c4a7ce1985165a687bb",
+    "argon_base64_sha256": "711a9aa789b2dd2d7f0bde1193b3764ac6f7ff9ed10f3063e9065bc7b4dedb1d",
+    "frames": 353,
+    "height": 480,
+    "width": 854,
+    "fps": 2.0,
+    "source": "/home/nyu-data/datasets/captaincook4d/gopro_360p/26_39.mp4",
+    "time_range": {
+      "start": 320.478,
+      "end": 495.972,
+      "unit": "seconds",
+      "reference": "video_start"
+    }
+  },
+  "expected_input_tokens": 73822
+}

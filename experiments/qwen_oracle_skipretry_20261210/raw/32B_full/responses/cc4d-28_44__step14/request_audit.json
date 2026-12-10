@@ -1,0 +1,54 @@
+{
+  "model": "qwen3-vl-32b",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "response_format": {
+    "type": "json_object"
+  },
+  "source_request": {
+    "call_id": "cc4d-28_44__step14::batch=1",
+    "field_ids": [
+      "step14_correct",
+      "step14_error_types"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 8192,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "gemini-4-argon",
+    "report_id": "cc4d-28_44__step14",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "You are shown a short video clip of one step of a recipe. The clip starts a few seconds before the step and ends a few seconds after it. Judge only what is visible in the clip.\n\ntask_name: Spicy Tuna Avocado Wraps\nstep: Roll up the lettuce wraps\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs the step in a shorter or longer duration than prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than prescribed.\n\nAnswer all 2 questions below about the clip.\n\nQ1. [field_id: step14_correct]\nQuestion: Was the step \"Roll up the lettuce wraps\" performed correctly in this clip?\n\nQ2. [field_id: step14_error_types]\nQuestion: Which of these kinds of mistakes, if any, are visible in how the step \"Roll up the lettuce wraps\" was performed? Answer [] if the step was performed correctly.\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\n\nReturn exactly one JSON object with these keys: step14_correct, step14_error_types.\nFor a performed-correctly question, return the JSON boolean true or false.\nFor a mistake-types question, return a JSON list containing the applicable option letters A-E; return [] when none apply.\nIf the clip does not provide enough visual evidence to answer a question, return the bare JSON string \"not_visible\" for that question, never a list containing it.\nDo not include explanations or additional keys.\n",
+    "videos": [
+      {
+        "end_s": 817.508,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/28_44.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 794.15,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/home/nyu-data/qwen_oracle_single_20261207/clips/cc4d-28_44__step14.mp4",
+    "sha256": "dabae9f2b81579e856b28f813fef719a424b053f5d5ae6c5219d6527b4b30bd4",
+    "argon_base64_sha256": "c996486e3c9a8303b3a52bb1ca5794f3ed9cd901d3dfe7b5cfe2cde4d460f77f",
+    "frames": 41,
+    "height": 480,
+    "width": 854,
+    "fps": 2.0,
+    "source": "/home/nyu-data/datasets/captaincook4d/gopro_360p/28_44.mp4",
+    "time_range": {
+      "start": 794.15,
+      "end": 817.508,
+      "unit": "seconds",
+      "reference": "video_start"
+    }
+  },
+  "expected_input_tokens": 9128
+}

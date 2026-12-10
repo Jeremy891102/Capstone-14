@@ -9,3 +9,5 @@
 2026-12-10T06:48:43Z: SSH recovered. Existing finite launcher started controller3086771 at06:48:13UTC/01:48:13EST after checking2600 retained fileSHA,sourceSHA,316362571776 free bytes and4GPU0MiB/0%/no compute PID. New quarantine/continue/final-singleton-retry controller active;650 retained,298 unrun+3knownOOM. Original inference flags unchanged; no duplicate job. Startup snapshot saved; no new completion claimed.
 
 2026-12-10T06:52:58Z: User requested last failed call be attached for one retry. Verified cc4d-26_46__step10/21146tokens already in original3 known_oom_ids and excluded from unrun first pass; original request/prompt and clipSHA match. Existing controller will run it once as isolated_retry with fresh server after first pass; no duplicate retry or job added. Current firstattempt warming up, fourGPU74401MiB/100%, no new response yet.
+
+2026-12-10T13:59:36Z: Controller terminal completed; clean951/951; evidence SHA verified. All original results preserved.

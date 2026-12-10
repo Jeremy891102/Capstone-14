@@ -1,0 +1,54 @@
+{
+  "model": "qwen3-vl-32b",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "response_format": {
+    "type": "json_object"
+  },
+  "source_request": {
+    "call_id": "cc4d-26_29__step04::batch=1",
+    "field_ids": [
+      "step04_correct",
+      "step04_error_types"
+    ],
+    "fps": 2.0,
+    "generation": {
+      "max_output_tokens": 8192,
+      "response_format": "json",
+      "seed": null,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "model": "gemini-4-argon",
+    "report_id": "cc4d-26_29__step04",
+    "system": "You answer questions about the provided video.\n\nBase your answers on the provided evidence.\nFollow the answer type and allowed values specified for each field.\n\nReturn exactly one valid JSON object using the requested field IDs as keys.\nDo not include markdown or additional keys.\n",
+    "user": "You are shown a short video clip of one step of a recipe. The clip starts a few seconds before the step and ends a few seconds after it. Judge only what is visible in the clip.\n\ntask_name: Mug Cake\nstep: Allow to cool until it is no longer hot to the touch\nerror_definitions: - Preparation: the participant uses soiled or wrong ingredients, or uses different tools.\n- Measurement: the participant uses wrongly measured ingredients.\n- Technique: the participant performs the required action incorrectly, leading to a wrong outcome than expected.\n- Timing: the participant performs the step in a shorter or longer duration than prescribed (e.g. microwaving for a different time than the prescribed 30 seconds).\n- Temperature: the participant sets a higher or lower power level in the microwave or on a stove than prescribed.\n\nAnswer all 2 questions below about the clip.\n\nQ1. [field_id: step04_correct]\nQuestion: Was the step \"Allow to cool until it is no longer hot to the touch\" performed correctly in this clip?\n\nQ2. [field_id: step04_error_types]\nQuestion: Which of these kinds of mistakes, if any, are visible in how the step \"Allow to cool until it is no longer hot to the touch\" was performed? Answer [] if the step was performed correctly.\nOptions:\nA. Preparation\nB. Measurement\nC. Technique\nD. Timing\nE. Temperature\n\nReturn exactly one JSON object with these keys: step04_correct, step04_error_types.\nFor a performed-correctly question, return the JSON boolean true or false.\nFor a mistake-types question, return a JSON list containing the applicable option letters A-E; return [] when none apply.\nIf the clip does not provide enough visual evidence to answer a question, return the bare JSON string \"not_visible\" for that question, never a list containing it.\nDo not include explanations or additional keys.\n",
+    "videos": [
+      {
+        "end_s": 622.909,
+        "is_local": true,
+        "location": "/home/nyu-data/datasets/captaincook4d/gopro_360p/26_29.mp4",
+        "mime_type": "video/mp4",
+        "start_s": 582.339,
+        "video_id": "gopro"
+      }
+    ]
+  },
+  "media": {
+    "path": "/home/nyu-data/open_model_gates_20261125/reliability_audit_20261129/F_clips/cc4d-26_29__step04.mp4",
+    "sha256": "904c61bacc42d1a63eb86ee102fe50b108da7b9cbea91009b17f66e220bef4ed",
+    "argon_base64_sha256": "98ed045ce33386f59fdcd6ee2dc60f0643c556772b56dfe6f90efebb35e861d2",
+    "frames": 83,
+    "height": 480,
+    "width": 854,
+    "fps": 2.0,
+    "source": "/home/nyu-data/datasets/captaincook4d/gopro_360p/26_29.mp4",
+    "time_range": {
+      "start": 582.339,
+      "end": 622.909,
+      "unit": "seconds",
+      "reference": "video_start"
+    }
+  },
+  "expected_input_tokens": 17837
+}
