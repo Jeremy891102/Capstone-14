@@ -326,7 +326,7 @@ Qwen3-VL-8B & $+0.1$ & $-3.4$ & $-3.3$ \\
 \end{center}
 \vskip -0.1in
 \end{table}
-\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not change accuracy: forward and reversed runs differ by less than 2 points, and position in the call has only a small effect. Comparing each question with itself in the two orders (conditional logistic regression, $k=8$ to all pooled), the odds of a correct answer change by a factor of 0.95 [0.90, 1.00] per doubling of the distance from the end of the call for Argon (later questions slightly better) and 1.10 [1.02, 1.18] for Qwen3-VL-32B (earlier questions slightly better). However, individual answers do change. With the video, Argon is right or wrong in both orders for 82\% of questions at $k=8$ and 75\% at $k=\text{all}$ (Cohen's $\kappa$ 0.61 and 0.48); without it, for only 64--65\% ($\kappa$ about 0.2).  The two models are at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
+\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not change accuracy: forward and reversed runs differ by less than 2 points, and position in the call has only a small effect. Comparing each question with itself in the two orders (conditional logistic regression, $k=8$ to all pooled), the odds of a correct answer change by a factor of 0.95 [0.90, 1.00] per doubling of the distance from the end of the call for Argon (later questions slightly better) and 1.10 [1.02, 1.18] for Qwen3-VL-32B (earlier questions slightly better). However, individual answers do change. With the video, Argon is right or wrong in both orders for 82\% of questions at $k=8$ and 75\% at $k=\text{all}$ (Cohen's $\kappa$ 0.61 and 0.48); without it, for only 64--65\% ($\kappa$ about 0.2). The two models are at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
 
 \subsection{How much of the accuracy comes from the video?}
 \label{sec:res_video}
@@ -366,9 +366,9 @@ Qwen3-VL-32B & $5.9$ & $3.2$ & $-1.0$ & $-6.9$ {\scriptsize [$-8.5,-5.2$]} & $<0
 \vskip -0.1in
 \end{table}
 
-\textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracy with and without the video rise by about the same amount (\cref{tab:video_novideo}), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks for every model, by 10.7 points for Argon ($p_{\text{Holm}} < 0.001$), and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with. \Cref{tab:video_novideo} shows which side moves. For the other four models, accuracy without the video stays between 21\% and 25\% at every $k$, so their loss is on the video side; for Argon both sides move, accuracy with the video falling by 5.2 points and accuracy without it rising by 5.5. The runs with and without the video were collected on different dates; rerunning Argon at $k=8$ and $32$ with both conditions of each video on the same day gives a drop of similar size (Appendix~\ref{app:dates}).
+\textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracies with and without the video rise by about the same amount (\cref{tab:video_novideo}), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks for every model, by 10.7 points for Argon ($p_{\text{Holm}} < 0.001$), and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with. \Cref{tab:video_novideo} shows which side moves. For the other four models, accuracy without the video stays between 21\% and 25\% at every $k$, so their loss is on the video side; for Argon both sides move, accuracy with the video falling by 5.2 points and accuracy without it rising by 5.5. The runs with and without the video were collected on different dates; rerunning Argon at $k=8$ and $32$ with both conditions of each video on the same day gives a drop of similar size (Appendix~\ref{app:dates}).
 
-A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we count how many of the questions a model gets wrong without the video the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ it falls for all five models, with every interval excluding zero (\cref{tab:rescue}; exploratory). It also falls for Argon on a fixed set of questions, those answered wrong without the video at $k=1$, while the share of questions the video turns from right to wrong does not change.
+A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we count, among the questions a model gets wrong without the video, the share that the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ it falls for all five models, with every interval excluding zero (\cref{tab:rescue}; exploratory). It also falls for Argon on a fixed set of questions, those answered wrong without the video at $k=1$, while the share of questions the video turns from right to wrong does not change.
 
 
 Argon's accuracy without the video keeps rising up to $k=32$ (\cref{tab:video_novideo}), so the other questions in a call carry cues that work without watching. One cue is elimination: the five options of a question are time ranges in the same video, and as $k$ grows, more of the wrong options are the correct range of another question in the call: 0\% of wrong options at $k=1$, 7\% at $k=8$ and 28.5\% at $k=32$. Elimination explains little: without the video, accuracy rises with $k$ about as much on questions with no such option as on questions with one (difference about 2 points, interval including zero).
@@ -441,7 +441,7 @@ Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 53.0 & 90.7 \\
  & & all & 93.4 & 7.3 & 50.9 & 97.5 \\
  & no & 8 & 64.5 & 23.5 & 44.7 & 85.8 \\
  & & all & 97.1 & 3.7 & 50.9 & 100.0 \\
- \midrule
+\midrule
 Qwen3.5-122B & with & 8 & 87.3 & 11.9 & 50.0 & 89.8 \\
  & & all & 88.7 & 11.9 & 50.7 & 98.1 \\
 \bottomrule
@@ -471,7 +471,7 @@ To see where Qwen3-VL-32B looks while it answers, we feed a finished call (the s
 
 An oracle call shows the model only the footage of the step it asks about, from 5\,s before the annotated start to 5\,s after the end, and uses a single-step prompt: one step per call and no recipe.
 
-\textbf{Open models.} \Cref{sec:res_attention} showed that raising Qwen3-VL-32B's attention on the video does not raise its accuracy; giving it only the right footage does not either. On all 951 performed steps, Qwen3-VL-32B reaches a balanced accuracy of 53.4\% [50.7, 56.0], and neither of its differences from $k=8$ and $k=\text{all}$ excludes zero. Qwen3.5-122B reaches 54.0\% [52.1, 56.1], up from 50.0\% at $k=8$ and 50.7\% at $k=\text{all}$ ($+4.1$ [$+1.3, +7.1$] and $+3.3$ [$+1.1, +5.8$]), still close to chance. Argon reaches 70.0\% [67.0, 72.8] on the same steps and prompt. Both open models still lean towards ``done correctly'' (91\% and 72\% of steps), and on the error types neither beats always answering no error (exact match 54.7\% and 51.6\%, against 54.2\%).
+\textbf{Open models.} \Cref{sec:res_attention} showed that raising Qwen3-VL-32B's attention on the video does not raise its accuracy; giving it only the right footage does not either. On all 951 performed steps, Qwen3-VL-32B reaches a balanced accuracy of 53.4\% [50.7, 56.0], and neither of its differences from $k=8$ and $k=\text{all}$ excludes zero. Qwen3.5-122B reaches 54.0\% [52.1, 56.1], up from 50.0\% at $k=8$ and 50.7\% at $k=\text{all}$ ($+4.1$ [$+1.3, +7.1$] and $+3.3$ [$+1.1, +5.8$]), still close to chance. Argon reaches 70.0\% [67.0, 72.8] on the same steps and prompt. Both open models still lean towards ``done correctly'' (72\% of steps for Qwen3-VL-32B, 91\% for Qwen3.5-122B), and on the error types neither beats always answering no error (exact match 51.6\% and 54.7\%, against 54.2\%).
 
 \textbf{Argon.} The oracle condition changes three things at once: the footage, the number of steps per call and the prompt. To separate them we compare four conditions on 300 steps sampled by error group, each differing from its neighbor in one factor (\cref{tab:oracle}; details in Appendix~\ref{app:oracle}).
 
@@ -556,7 +556,7 @@ Qwen3-VL-32B & $0.44$ & $0.70$ & $0.84$ & $-0.54$ {\scriptsize [$-1.02,-0.09$]} 
 % Check the 2027 policy for the wording and where it goes.
 
 % BibTeX complains until the first \cite. That is expected.
-\bibliography{reference}
+\bibliography{references}
 \bibliographystyle{icml2025}
 
 %%%%%%%% APPENDIX (no page limit) %%%%%%%%
@@ -585,12 +585,11 @@ Flash-Lite   & HD-EPIC & API  & minimal & 2{,}048 \\
 Flash-Lite   & CC4D    & API  & minimal & 4{,}096 \\
 Qwen3.5-122B & both    & vLLM (GPTQ Int4) & off & 2{,}048--8{,}192 \\
 Qwen3-VL-32B & HD-EPIC & HF Transformers & none & 2{,}048 \\
-Qwen3-VL-32B & CC4D    & vLLM (TP4)      & none & ?? \\
+Qwen3-VL-32B & CC4D    & vLLM (TP4)      & none & 4{,}096 \\
 Qwen3-VL-8B  & HD-EPIC & HF Transformers & none & 2{,}048 \\
 \bottomrule
 \end{tabular}
 \end{table}
-% TODO: max tokens for Qwen3-VL-32B on CC4D (not covered by the S2 check).
 Open models decode greedily (temperature $0$, top-$p$ $1$, fixed seed), with and without the video. Flash-Lite uses temperature $0$; Argon leaves the temperature at the API default. No retained response reached the output limit: every response with a recorded finish reason ended normally, and the remaining Qwen3-VL responses end with the end-of-sequence token below 2{,}048 tokens.
 
 The open models run on four A100 80\,GB GPUs with a 262{,}144-token context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models, which use Hugging Face Transformers. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs; the Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and Qwen3.5-122B runs with thinking turned off.
@@ -656,7 +655,7 @@ $k=8$ (vLLM, reference) & 35.6 & $+2.3$ {\scriptsize [$-0.2, +4.7$]} & -- & -- \
 
 \subsection{Tokens, time and cost}
 \label{app:cost}
-\Cref{tab:cost} gives what a question costs on HD-EPIC against $k$, for the same 2,336 questions as in the main text, with the video. Argon's cost uses list prices of \$4, \$0.2 and \$20 per million uncached input, cached input and output tokens (output includes reasoning tokens), without the 50\% credit; prices were not re-checked in December. Time is the sum of the latencies of the API calls, not elapsed time, because calls ran in parallel. The two Qwen3-VL models are self-hosted and have no price; they use the same frames, so their input is the same, and we leave out their times because the runs used different GPU setups. The last cost column assumes that the video of a report is read from the cache in every call after the first. It is an estimate from token counts, not a run: the video of a report has about 36,000 tokens, the provider's own caching reused it for 25--55\% of input tokens at $k \le 16$ and for none at $k=32$, where each video has one call.
+\Cref{tab:cost} gives what a question costs on HD-EPIC against $k$, for the same 2,336 questions as in the main text, with the video. Argon's cost uses list prices of \$4, \$0.2 and \$20 per million uncached input, cached input and output tokens (output includes reasoning tokens), without the 50\% credit; prices were not re-checked in December. Time is the sum of the latencies of the API calls, not elapsed time, because calls ran in parallel. The two Qwen3-VL models are self-hosted and have no price; they use the same frames, so their input is the same, and we leave out their times because the runs used different GPU setups. The last cost column assumes that the video of a report is read from the cache in every call after the first. It is an estimate from token counts, not a run: the video of a report has about 36,000 tokens, and the provider's own caching reused it for 25--55\% of input tokens at $k \le 16$ and for none at $k=32$, where each video has one call.
 
 \begin{table}[t]
 \caption{Tokens, time and cost per question on HD-EPIC, with the video. Cost is dollars per correct answer; ``cached video'' reads the video from the cache after the first call of each report.}
@@ -756,7 +755,7 @@ To check this directly, we reran Argon on HD-EPIC at $k=8$ and $32$, with and wi
 
 \textbf{Conditions.} The 300 steps of \cref{tab:oracle} are drawn from these 951 in proportion to four groups (done correctly, no Order error, Order error only, Order and other errors), seed 20261202. The $k=8$ column is the forward run of \cref{sec:res_k}. The $k=1$ column asks the same question alone, with the same prompt, recipe and video. The two single-step columns share one prompt, which omits the recipe and lists only the five error types a single step can show (Order and Missing Step are dropped). It asks two questions about the step in one call: whether it was done correctly, and which of the five error types it shows; \cref{tab:oracle} scores only the first. The full-video version replaces ``clip'' by ``video'' and drops the sentence saying the clip starts and ends a few seconds around the step; neither version gives step times. Intervals are 95\% paired bootstrap intervals over 64 recordings, 2,000 draws.
 
-\textbf{Collection dates.} 156 of the 300 $k=1$ answers come from the reference-question run (\cref{sec:res_video}, November); the other 144 were collected on December 9. The difference $k=1$ minus $k=8$ is $-1.1$ and $+0.7$ points in the two parts, both intervals including zero.
+\textbf{Collection dates.} Of the 300 $k=1$ answers, 156 come from the reference-question run (\cref{sec:res_video}, November); the other 144 were collected on December 9. The difference $k=1$ minus $k=8$ is $-1.1$ and $+0.7$ points in the two parts, both intervals including zero.
 
 
 \subsection{Qwen3.5-122B setup audit}
@@ -767,7 +766,7 @@ Qwen3.5-122B answers ``done correctly'' for almost every performed step on CC4D 
 
 \textbf{The vision encoder is not quantized.} The checkpoint is GPTQ 4-bit (group size 128). Reading the stored data types from every weight file shows that only the language-model expert layers are 4-bit; the vision encoder, the vision-to-language projector, attention, the shared expert, the embeddings and the output layer are stored in BF16. We did not run an unquantized 122B, so an effect of quantizing the language model cannot be ruled out.
 
-\textbf{The answers use the video.} The step-duration answers track the true durations (Spearman correlation 0.60 at $k=8$ and 0.50 at $k=\text{all}$ for single steps, 0.91 and 0.60 for total time), though 46--55\% of single-step answers are exactly 10 seconds. On five recordings chosen in advance (shortest, longest, lowest and highest error rate, median length; 37 calls at $k=8$), we removed only the video. 89 of 94 duration answers change, and the share of performed steps answered ``done correctly'' falls from 97.6\% to 83.3\%. The model's answers therefore depend on the video, but its yes/no answers lean towards ``done correctly'' with or without it.
+\textbf{The answers use the video.} The step-duration answers track the true durations (Spearman correlation 0.60 at $k=8$ and 0.50 at $k=\text{all}$ for single steps, 0.91 and 0.60 for total time), though 46--55\% of single-step answers are exactly 10 seconds. On five recordings chosen in advance (shortest, longest, lowest and highest error rate, median length; 37 calls at $k=8$), we removed only the video. Of 94 duration answers, 89 change, and the share of performed steps answered ``done correctly'' falls from 97.6\% to 83.3\%. The model's answers therefore depend on the video, but its yes/no answers lean towards ``done correctly'' with or without it.
 
 \textbf{Format.} All 516 calls returned valid JSON; 1 of the 64 calls at $k=\text{all}$ added one extra key; no required key was missing.
 
