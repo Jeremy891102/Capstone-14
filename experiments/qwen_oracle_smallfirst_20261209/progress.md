@@ -11,3 +11,5 @@
 2026-12-09T22:34:44Z: SSH recovered; existing finite launcher started controller3016799 at22:33:41UTC (17:33:41EST), first batch small_01/server3016815 at22:33:46UTC. Remote launch guard verified812 retained evidence files + source hashes,203+748=951,318248198144 free bytes,4GPU0MiB/0% and no compute PID. TP4/0.85 flags unchanged. Collector51380 monitoring controller. Startup checkpoint saved; model not yet declared ready and no new response counted.
 
 2026-12-09 18:38:42EST (23:38:42UTC): first5 small batches completed250 new clean calls; retained203 +250 =453/951 clean,498 remain (489 small+7 large+2 knownOOM). Current small_06 server warming up since23:34:18UTC, all4 GPU74401MiB/100%. All250 formats valid/input tokens match (5810..13682); OOM lines0 across6 launched batches. small_01/04 EngineDeadError/Traceback only after deliberate SIGTERM shutdown; surrounding shutdown log saved in checkpoint, not inference/OOM failure. Controller and local collector remain active; no launch/inference setting changed.
+
+本次分批controller終態：stopped；raw/CSV/report已生成並SHA256驗證。原始已完成結果未修改，GPU錯誤沒有自動重試。
