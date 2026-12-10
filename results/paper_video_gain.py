@@ -4,7 +4,8 @@ Usage: python results/paper_video_gain.py HD_NOVIDEO_CSV HD_REFERENCE_CSV
   HD_NOVIDEO_CSV:   results/hd_epic_argon_novideo_batching_20261125/paired_per_field.csv
   HD_REFERENCE_CSV: results/hd_epic_argon_reference_video_control_20261112/full73/paired_predictions.csv
   (both on branch codex/hd-epic-argon-novideo-20261125)
-Writes paper/figs/video_gain.pdf. Question-weighted, paired, bootstrap over videos or recordings
+Writes paper/figs/video_gain.pdf (HD-EPIC curves for all five models from
+results/paper_yield/hd_accuracy_and_gain.csv). Question-weighted, paired, bootstrap over videos or recordings
 (10,000 draws). Holm family (7 tests): change in video gain (HD-EPIC 8-1, 32-8; CC4D all-8 for
 Argon and Qwen3-VL-32B) and D for the three reference experiments.
 """
@@ -102,44 +103,75 @@ def reference(hd_path, rng):
     return table, tests
 
 
-def figure(hd, cc):
-    """Video gain (with minus without video) against k; the gap between the two accuracies."""
+HD_CSV = ROOT / "results/paper_yield/hd_accuracy_and_gain.csv"
+HD_NAMES = {"Argon": "argon", "Qwen3.5-122B": "qwen35_122b", "Gemini 3.5 Flash-Lite": "lite",
+            "Qwen3-VL-32B": "qwen32b", "Qwen3-VL-8B": "qwen8b"}
+HD_X = {"1": 0, "4": 2, "8": 3, "16": 4, "32": 5}
+
+
+def hd_all_models():
+    """HD-EPIC, five models: {model: {k: ((video), (no video), (gain))}}, each (value, lo, hi)."""
+    out = {}
+    for r in csv.DictReader(open(HD_CSV)):
+        t = lambda c: tuple(float(r[f"{c}_{s}"]) for s in ("pct", "ci_low", "ci_high"))  # noqa: E731
+        out.setdefault(HD_NAMES[r["model"]], {})[r["k"]] = (t("video"), t("novideo"), t("gain"))
+    return out
+
+
+def _style(ax, ks, xs, title):
+    ax.set_xticks(xs, ks)
+    ax.set_xlabel("Questions per call ($k$)", fontsize=8, color=INK)
+    ax.set_title(title, fontsize=9, color=INK, loc="left")
+    ax.grid(axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color(MUTED)
+    ax.tick_params(colors=MUTED, labelcolor=INK, labelsize=7)
+
+
+def _series(cc):
+    """(panel, model, ks, xs, rows) with rows[i] = (video, no video, gain) at ks[i]."""
+    hd = hd_all_models()
+    for m in ("argon", "qwen35_122b", "lite", "qwen32b", "qwen8b"):
+        ks = sorted(hd[m], key=int)
+        yield 0, m, ks, [HD_X[k] for k in ks], [hd[m][k] for k in ks]
+    ks = ["8", "16", "32", "all"]
+    for m in ("argon", "qwen32b"):
+        yield 1, m, ks, [0, 1, 2, 3], [cc[m, k] for k in ks]
+
+
+def figure(cc):
+    """Figure 2: video gain against k."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, (a, b) = plt.subplots(1, 2, figsize=FIGSIZE, sharey=True, gridspec_kw={"wspace": 0.12})
-    a.set_ylim(-5, 40)
-    for ax, models, ks, xs, title, get in (
-        (a, ["argon"], ["1", "4", "8", "16", "32"], [0, 2, 3, 4, 5], "HD-EPIC (Argon)",
-         lambda m, k: hd[k][2]),
-        (b, ["argon", "qwen32b"], ["8", "16", "32", "all"], [0, 1, 2, 3], "CC4D",
-         lambda m, k: cc[m, k][2]),
-    ):
+    titles = ("HD-EPIC", "CC4D")
+    ticks = ((["1", "4", "8", "16", "32"], [0, 2, 3, 4, 5]), (["8", "16", "32", "all"], [0, 1, 2, 3]))
+    legend = dict(loc="upper center", ncol=3, frameon=False, fontsize=7, handlelength=1.4,
+                  columnspacing=0.8, bbox_to_anchor=(0.53, 1.0))
+
+    fig, axes = plt.subplots(1, 2, figsize=FIGSIZE, sharey=True, gridspec_kw={"wspace": 0.12})
+    axes[0].set_ylim(-5, 40)
+    for ax in axes:
         ax.axhline(0, color=MUTED, linewidth=0.8)
-        for m in models:
-            name, color, marker = STYLE[m]
-            y = np.array([get(m, k) for k in ks])
-            ax.fill_between(xs, y[:, 1], y[:, 2], color=color, alpha=0.15, linewidth=0)
-            ax.plot(xs, y[:, 0], color=color, marker=marker, markersize=5, linewidth=1.5,
-                    markeredgecolor="white", markeredgewidth=0.8, label=name)
-        ax.set_xticks(xs, ks)
-        ax.set_xlabel("Questions per call ($k$)", fontsize=8, color=INK)
-        ax.set_title(title, fontsize=9, color=INK, loc="left")
-        ax.grid(axis="y", color=GRID, linewidth=0.6)
-        ax.set_axisbelow(True)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
-        for s in ("left", "bottom"):
-            ax.spines[s].set_color(MUTED)
-        ax.tick_params(colors=MUTED, labelcolor=INK, labelsize=7)
-    a.set_ylabel("Video gain (points)", fontsize=8, color=INK)
-    fig.legend(*b.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, fontsize=7,
-               handlelength=2.2, bbox_to_anchor=(0.5, 1.0))
+    for i, m, ks, xs, rows in _series(cc):
+        name, color, marker = STYLE[m]
+        y = np.array([r[2] for r in rows])
+        axes[i].fill_between(xs, y[:, 1], y[:, 2], color=color, alpha=0.12, linewidth=0)
+        axes[i].plot(xs, y[:, 0], color=color, marker=marker, markersize=4, linewidth=1.3,
+                     markeredgecolor="white", markeredgewidth=0.6, label=name)
+    for ax, title, (ks, xs) in zip(axes, titles, ticks):
+        _style(ax, ks, xs, title)
+    axes[0].set_ylabel("Video gain (points)", fontsize=8, color=INK)
+    fig.legend(*axes[0].get_legend_handles_labels(), **legend)
     fig.subplots_adjust(**MARGINS)
     fig.savefig(OUT)
     fig.savefig(OUT.with_suffix(".png"), dpi=200)
+
 
 
 def main(hd_nv, hd_ref):
@@ -161,7 +193,7 @@ def main(hd_nv, hd_ref):
     print(f"\n{'comparison':38} {'diff':>6} {'95% CI':>16} {'p':>7} {'p_holm':>7}")
     for (name, d, lo, hi, p), a in zip(tests, adj):
         print(f"{name:38} {d:+6.1f} [{lo:+5.1f}, {hi:+5.1f}] {p:7.4f} {a:7.4f}")
-    figure(hd, cc)
+    figure(cc)
 
 
 if __name__ == "__main__":
