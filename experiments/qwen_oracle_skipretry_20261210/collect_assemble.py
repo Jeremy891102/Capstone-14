@@ -43,11 +43,12 @@ def partial_report(summary):
                      'format_errors': json.dumps(d.get('format_errors')),
                      'request_failed': (folder / 'request_error.json').exists()})
     (HERE / 'results').mkdir(exist_ok=True)
-    if rows:
-        with (HERE / 'results/call_validity.csv').open('x') as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
-            w.writeheader()
-            w.writerows(rows)
+    fields = ['attempt', 'report_id', 'adopted', 'input_tokens',
+              'expected_input_tokens', 'format_errors', 'request_failed']
+    with (HERE / 'results/call_validity.csv').open('x') as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
     plan = json.loads((HERE / 'plan.json').read_text())
     missing = sorted((set(plan['unrun_ids']) | set(plan['known_oom_ids'])) - set(adopted),
                      key=lambda rid: (plan['input_tokens'][rid], rid))
