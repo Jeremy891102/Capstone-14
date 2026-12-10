@@ -489,6 +489,8 @@ To see where Qwen3-VL-32B looks while it answers, we feed a finished call (the s
 
 \textbf{Later answers put more of their attention on the answers already written (20\% at positions 1--3, 30\% from position 32), and this is not just because there are more of them.} The earlier answers are under 0.1\% of the context, yet they receive a fifth of the attention from the first positions on, and the share grows far more slowly than the number of earlier tokens: ten times as many earlier-answer tokens raise it by about 23\% (elasticity 0.09 [0.09, 0.10], estimated within each question, \cref{tab:attention_norm}). The probe shows where attention goes, not that the model copies its earlier answers.
 
+\textbf{Asking everything at once lowers the attention on the video, but restoring it does not restore accuracy.} In the last quarter of the layers, where most attention on the video sits, the video receives 60.4\% of the attention that goes to the video and the prompt text at $k=8$, and 47.2\% at $k=\text{all}$ ($-13.1$ points [$-15.6, -10.3$]; same 184 questions at the same positions, the first eight of 23 recordings of up to 11 minutes). Scaling up the attention on the video in these layers while the answers are generated raises the share to 69\%, above the $k=8$ level, yet accuracy changes by $-0.6$ to $+0.2$ points with every interval including zero, about as much as a control that scales up the attention on the prompt text instead (\cref{tab:intervene}). The lower accuracy at $k=\text{all}$ does not come from looking less at the video.
+
 \subsection{How much does one call return?}
 \label{sec:res_yield}
 
@@ -605,6 +607,35 @@ Position in call & Answers & Share (\%) & Even (\%) \\
 8--15 & 864 & 27.8 & 0.01 \\
 16--31 & 1,724 & 29.6 & 0.02 \\
 32--79 & 2,226 & 30.3 & 0.04 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\textbf{$k=8$ against $k=\text{all}$.} Both calls of the comparison come from the same recordings in forward order. To hold position fixed, we compare each of the first eight questions of a report with itself, at the same position in the $k=8$ and the $k=\text{all}$ call. The share is attention on the video divided by attention on the video and the rest of the prompt, which leaves out the attention sink and earlier answers (both change with position), averaged over the last quarter of the layers. Restricting to the 112 of these questions with the same answer at both $k$ gives a gap of 12.4 points [9.2, 15.3].
+
+\textbf{Intervention.} We regenerate the $k=\text{all}$ answers of all 54 recordings (forward order) in Hugging Face Transformers. The prompt is prefilled once, and the answer is decoded once per condition from the same cache. For generated tokens only, we add $\log\alpha$ to the attention scores on the target keys before the softmax. The baseline is this same code path with $\alpha=1$; its accuracy matches the vLLM run (33.4\% against 33.5\%). All outputs parse, and their length does not change.
+
+\begin{table}[t]
+\caption{Scaling up attention while Qwen3-VL-32B answers, CC4D, $k=\text{all}$, forward order, 2,557 ordinary questions of 54 recordings. ``Late'' is the last quarter of the layers. Brackets are 95\% bootstrap intervals over recordings. Video share as defined above, in the late layers.}
+\label{tab:intervene}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Acc. (\%) & Minus base (pts) & Video share (\%) & Answers changed (\%) \\
+\midrule
+Base ($\alpha=1$) & 33.4 & -- & 49.6 & -- \\
+Video, late, $\alpha=1.5$ & 33.6 & $+0.2$ {\scriptsize [$-0.1, +0.6$]} & 57.6 & 3.2 \\
+Video, late, $\alpha=2$ & 33.0 & $-0.4$ {\scriptsize [$-1.2, +0.2$]} & 62.8 & 4.7 \\
+Video, late, $\alpha=3$ & 32.7 & $-0.6$ {\scriptsize [$-1.6, +0.1$]} & 69.4 & 6.0 \\
+Video, all layers, $\alpha=2$ & 33.3 & $0.0$ {\scriptsize [$-0.6, +0.5$]} & 62.5 & 7.4 \\
+Prompt text, late, $\alpha=2$ & 33.0 & $-0.4$ {\scriptsize [$-0.7, 0.0$]} & 36.0 & 4.4 \\
+\midrule
+$k=8$ (vLLM, reference) & 35.6 & $+2.3$ {\scriptsize [$-0.2, +4.7$]} & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{small}
