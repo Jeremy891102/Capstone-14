@@ -259,7 +259,7 @@ Seconds & $|\hat{y} - y| \le \max(2\,\text{s},\, 0.25\,y)$ \\
 
 \textbf{Baselines.} Chance differs widely across formats (50\% for yes/no, near 0 for an exact multi-choice match), and CC4D answers are unevenly distributed: always answering ``done correctly'' scores 43\% on our subset. Besides raw accuracy we therefore report \emph{normalized accuracy}, $(\text{accuracy} - b)/(1 - b)$ with $b = \max(\text{chance}, \text{majority})$, where the majority baseline always gives the most common answer. Zero matches the baseline and negative values fall below it. For seconds and integer questions, $b$ is the accuracy of always giving the most common value under the same tolerance.
 
-\textbf{Statistics.} All comparisons between conditions are paired by question. 95\% confidence intervals come from a bootstrap that resamples videos (HD-EPIC) or recordings (CC4D), since questions about the same video are correlated. Trends in position and $k$ are estimated with logistic regression, with standard errors clustered by video. For each research question we fix a few primary comparisons in advance and correct them for multiple comparisons with the Holm method; breakdowns by format or position are exploratory.
+\textbf{Statistics.} All comparisons between conditions are paired by question. 95\% confidence intervals come from a bootstrap that resamples videos (HD-EPIC) or recordings (CC4D), since questions about the same video are correlated. Trends in $k$ are estimated with logistic regression, with standard errors clustered by video; position is estimated by conditional logistic regression on the two orders of each question, with a bootstrap over recordings. For each research question we fix a few primary comparisons in advance and correct them for multiple comparisons with the Holm method; breakdowns by format or position are exploratory.
 
 \section{Results}
 % One subsection per question the paper answers.
@@ -285,8 +285,6 @@ bootstrap intervals over videos (HD-EPIC) or recordings (CC4D).}
 
 \subsection{What happens to accuracy as more questions share a call?}
 \label{sec:res_k}
-% TODO (#9): "Question order does not matter" holds for accuracy, but do the answers themselves change
-% between forward and reversed order? Add per-question answer agreement and a position slope.
 % TODO: redraw Fig. 1 (left) with Qwen3.5-122B as a fifth model, and update its caption ("four models" -> "five models").
 % TODO: Holm p-value for Qwen3.5-122B's k=8->32 drop.
 
@@ -330,7 +328,8 @@ Qwen3-VL-8B & $+0.1$ & $-3.4$ & $-3.3$ \\
 \end{center}
 \vskip -0.1in
 \end{table}
-\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not matter either: forward and reversed runs differ by less than 2 points. The two models sit at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
+\textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not change accuracy: forward and reversed runs differ by less than 2 points, and position in the call has only a small effect. Comparing each question with itself in the two orders (conditional logistic regression, $k=8$ to all pooled), the odds of a correct answer change by a factor of 0.95 [0.90, 1.00] per doubling of the distance from the end of the call for Argon (later questions slightly better) and 1.10 [1.02, 1.18] for Qwen3-VL-32B (earlier questions slightly better). Individual answers do change, though. With the video, Argon is right or wrong in both orders for 82\% of questions at $k=8$ and 75\% at $k=\text{all}$ (Cohen's $\kappa$ 0.61 and 0.48); without it, for only 64--65\% ($\kappa$ about 0.2). We did not rerun any order twice, so we cannot say how much of this is order and how much sampling noise. The two models sit at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
+
 
 \begin{figure}[t]
 \centering
@@ -413,7 +412,8 @@ $D$ & $-1.2$ & $+1.0$ & $+1.2$ \\
 \label{sec:res_bias}
 % TODO: create app:qwen122b from the Gate 3 audit (branch codex/qwen35-122b-gate3).
 
-\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', with or without the video. Argon's yes/no answers barely move, but with the video it answers far fewer questions about steps that were never performed.}
+\textbf{\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', with or without the video. Argon's yes/no answers barely move, but with the video it answers far fewer questions about steps that were never performed.}
+}
 
 \begin{table}[t]
 \caption{CC4D answers on the yes/no question ``Was the step done
@@ -536,6 +536,7 @@ Qwen3-VL-32B & $0.44$ & $0.70$ & $0.84$ & $-0.54$ {\scriptsize [$-1.02,-0.09$]} 
 % What should someone who builds with these models do differently after reading this?
 % What can we not claim, and why?
 \textbf{CC4D selection.} Our CC4D subset has 57\% of performed steps done wrong, against 32\% over all usable recordings (\cref{sec:data}). Reweighting the accuracy on steps done right and done wrong to 32\%, the baseline of always answering ``done correctly'' rises from 43\% to 68\%, and Argon's accuracy on the yes/no question with the video (67.7\% at $k=8$ [64.3, 70.9]) no longer beats it; Qwen3-VL-32B reaches the baseline only by drifting to ``done correctly'' (59.5\% at $k=8$, 66.6\% at $k=\text{all}$). Balanced accuracy does not depend on the error rate, which is why we report it alongside accuracy.
+
 % TODO: Still open: clip versus prompt in the oracle test, a second model for the video gain on HD-EPIC,
 % why Qwen's answers collapse.
 
