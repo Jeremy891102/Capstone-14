@@ -195,9 +195,7 @@ references help more when the video is present.
 \subsection{Models}
 \label{sec:models}
 
-We evaluate two proprietary and three open models (\cref{tab:models}). The proprietary models are Gemini~4 Argon (\emph{Argon}) and Gemini~3.5 Flash-Lite (\emph{Flash-Lite}), called through Google's Vertex AI online API. The open models are Qwen3-VL-8B-Instruct and Qwen3-VL-32B-Instruct~\citep{qwen3vl}, and Qwen3.5-122B-A10B~\citep{qwen35}, a mixture-of-experts model with 122B parameters, of which 10B are active per token, that we run from its official GPTQ 4-bit checkpoint. The open models run on four A100 80\,GB GPUs with a 262,144-token context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models, which use Hugging Face Transformers.
-
-Argon reasons before answering, at the medium thinking level on both datasets. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs. The Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and we run Qwen3.5-122B with thinking turned off. Every model returns one JSON object. The open models decode greedily, with and without the video; Flash-Lite uses temperature $0$ and Argon the API default. Output limits range from 2,048 to 32,768 tokens depending on the run, and no retained answer reached its limit; Appendix~\ref{app:settings} lists every setting by model, dataset and run.
+We evaluate two proprietary and three open models (\cref{tab:models}): Gemini~4 Argon (\emph{Argon}) and Gemini~3.5 Flash-Lite (\emph{Flash-Lite}), called through Google's Vertex AI API, and Qwen3-VL-8B-Instruct, Qwen3-VL-32B-Instruct~\citep{qwen3vl} and Qwen3.5-122B-A10B~\citep{qwen35}, a mixture-of-experts model with 122B parameters (10B active per token) that we run from its official GPTQ 4-bit checkpoint. Argon reasons before answering, at the medium thinking level; the other models answer without reasoning. Every model returns one JSON object. Appendix~\ref{app:settings} lists decoding settings, output limits and hardware for every model, dataset and run.
 
 \textbf{Video input.} Videos are sampled at 2 frames per second without audio. The Gemini models receive the clip at 480 pixels high. For the open models we keep every sampled frame: on HD-EPIC frames are 480$\times$480, and on CC4D at most 352 pixels high with a budget of 230,000 video tokens per call. The resolution is lower on CC4D because its clips are longer (\cref{tab:data}) and every frame of the longest call must fit in the context window; it is a limit of the setup, not of the dataset. The longest call of each dataset fits, so no frames are dropped. Video settings are fixed per model and dataset and identical across all values of $k$, so comparisons across $k$ are unaffected, but the open models' results on the two datasets are not directly comparable.
 
@@ -586,11 +584,17 @@ Qwen3-VL-8B  & HD-EPIC & HF Transformers & none & 2{,}048 \\
 % TODO: max tokens for Qwen3-VL-32B on CC4D (not covered by the S2 check).
 Open models decode greedily (temperature $0$, top-$p$ $1$, fixed seed),
 with and without the video. Flash-Lite uses temperature $0$; Argon leaves
-the temperature at the API default. Qwen3-VL-32B on CC4D runs with a
-context length of 262{,}144 tokens. No retained response reached the
+the temperature at the API default. No retained response reached the
 output limit: every response with a recorded finish reason ended
 normally, and the remaining Qwen3-VL responses end with the
 end-of-sequence token below 2{,}048 tokens.
+
+The open models run on four A100 80\,GB GPUs with a 262{,}144-token
+context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models,
+which use Hugging Face Transformers. Flash-Lite runs at its default
+minimal thinking level, at which it produced no reasoning tokens in our
+runs; the Qwen3-VL models are instruction-tuned checkpoints without a
+reasoning mode, and Qwen3.5-122B runs with thinking turned off.
 
 % TODO: prompt templates (k-sweep, no-video, single-step oracle).
 \section{Additional Results}
