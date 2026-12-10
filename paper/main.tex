@@ -326,18 +326,15 @@ Qwen3-VL-8B & $+0.1$ & $-3.4$ & $-3.3$ \\
 \end{table}
 \textbf{CC4D.} A CC4D report has a median of 53 questions, so we go from $k=8$ up to the whole report (\cref{fig:accuracy_k}, right). Both models decline only slowly (at most about 2 points), neither drop survives Holm correction ($p_{\text{Holm}} = 0.09$ for both), and adjacent values of $k$ differ by no more than noise. Question order does not change accuracy: forward and reversed runs differ by less than 2 points, and position in the call has only a small effect. Comparing each question with itself in the two orders (conditional logistic regression, $k=8$ to all pooled), the odds of a correct answer change by a factor of 0.95 [0.90, 1.00] per doubling of the distance from the end of the call for Argon (later questions slightly better) and 1.10 [1.02, 1.18] for Qwen3-VL-32B (earlier questions slightly better). However, individual answers do change. With the video, Argon is right or wrong in both orders for 82\% of questions at $k=8$ and 75\% at $k=\text{all}$ (Cohen's $\kappa$ 0.61 and 0.48); without it, for only 64--65\% ($\kappa$ about 0.2).  The two models are at very different levels. Argon, at about 60\%, is well above the baseline (normalized accuracy $+0.33$), while Qwen3-VL-32B, at about 35\%, falls \emph{below} always giving the most common answer (normalized accuracy $-0.10$ to $-0.13$); \cref{sec:res_bias} shows why.
 
-
+\subsection{How much of the accuracy comes from the video?}
+\label{sec:res_video}
+\textbf{The gain from $k=1$ to $8$ comes from the text, not the video. Beyond $k=8$, the video fixes fewer of the questions that the text alone gets wrong.}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/video_gain.png}
 \caption{Video gain (accuracy with the video minus accuracy without it, in points) against the number of questions per call ($k$). Left: HD-EPIC, Argon. Right: CC4D, Argon and Qwen3-VL-32B. The gray line marks zero. Bands are 95\% paired bootstrap intervals over videos (HD-EPIC) or recordings (CC4D).} \label{fig:video_gain}
 \end{figure}
-
-\subsection{How much of the accuracy comes from the video?}
-\label{sec:res_video}
-\textbf{The gain from $k=1$ to $8$ comes from the text, not the video. Beyond $k=8$, the video fixes fewer of the questions that the text alone gets wrong.}
-
 
 \begin{table}[t]
 \caption{Video gain on HD-EPIC (accuracy with the video minus accuracy without it, in points), same 2,336 questions at every $k$. The last column is the paired change from $k=8$ to $32$; brackets are 95\% bootstrap intervals over videos. Flash-Lite was run without the video at $k \in \{1, 8, 32\}$ only.}
@@ -408,8 +405,7 @@ $D$ & $-1.2$ & $+1.0$ & $+1.2$ \\
 \subsection{When accuracy changes, what changes in the answers?}
 \label{sec:res_bias}
 
-\textbf{\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', with or without the video. Argon's yes/no answers barely move, but with the video it answers far fewer questions about steps that were never performed.}
-}
+\textbf{As $k$ grows, Qwen3-VL-32B's answers collapse onto the default ``the step was done correctly, with no mistake'', with or without the video. Argon's yes/no answers barely move, but with the video it answers far fewer questions about steps that were never performed.}
 
 \begin{table}[t]
 \caption{CC4D answers on the yes/no question ``Was the step done
@@ -582,19 +578,9 @@ Qwen3-VL-8B  & HD-EPIC & HF Transformers & none & 2{,}048 \\
 \end{tabular}
 \end{table}
 % TODO: max tokens for Qwen3-VL-32B on CC4D (not covered by the S2 check).
-Open models decode greedily (temperature $0$, top-$p$ $1$, fixed seed),
-with and without the video. Flash-Lite uses temperature $0$; Argon leaves
-the temperature at the API default. No retained response reached the
-output limit: every response with a recorded finish reason ended
-normally, and the remaining Qwen3-VL responses end with the
-end-of-sequence token below 2{,}048 tokens.
+Open models decode greedily (temperature $0$, top-$p$ $1$, fixed seed), with and without the video. Flash-Lite uses temperature $0$; Argon leaves the temperature at the API default. No retained response reached the output limit: every response with a recorded finish reason ended normally, and the remaining Qwen3-VL responses end with the end-of-sequence token below 2{,}048 tokens.
 
-The open models run on four A100 80\,GB GPUs with a 262{,}144-token
-context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models,
-which use Hugging Face Transformers. Flash-Lite runs at its default
-minimal thinking level, at which it produced no reasoning tokens in our
-runs; the Qwen3-VL models are instruction-tuned checkpoints without a
-reasoning mode, and Qwen3.5-122B runs with thinking turned off.
+The open models run on four A100 80\,GB GPUs with a 262{,}144-token context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models, which use Hugging Face Transformers. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs; the Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and Qwen3.5-122B runs with thinking turned off.
 
 % TODO: prompt templates (k-sweep, no-video, single-step oracle).
 \section{Additional Results}
