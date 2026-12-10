@@ -364,7 +364,7 @@ Qwen3-VL-8B & $6.0$ & $4.2$ & $1.5$ & $-2.6$ {\scriptsize [$-5.6,+0.3$]} \\
 
 \textbf{HD-EPIC.} For Argon, the video gain stays flat from $k=1$ to $8$ (\cref{fig:video_gain}, left; \cref{tab:video_gain}): accuracy without the video rises about as much as accuracy with it ($+5.7$ and $+6.4$ points), so the improvement comes from the text of the prompt. From $k=8$ to $32$ the gain shrinks by 10.7 points ($p_{\text{Holm}} < 0.001$), and the interval excludes zero for every model except Qwen3-VL-8B, whose gain is small to begin with (exploratory: unadjusted $p < 0.001$ for Flash-Lite, $0.003$ for Qwen3.5-122B, $0.043$ for Qwen3-VL-32B, $0.088$ for Qwen3-VL-8B). For Flash-Lite, accuracy without the video barely moves ($+0.4$ points from $k=1$ to $32$), so the loss is entirely on the video side. The runs with and without the video were collected on different dates; rerunning Argon at $k=8$ and $32$ with both conditions of each video on the same day gives the same drop ($-7.6$ points [$-10.7, -4.4$]; Appendix~\ref{app:dates}).
 
-A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we count how many of the questions a model gets wrong without the video the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ it falls for all five models, with every interval excluding zero (exploratory, unadjusted $p < 0.001$) (on the questions answered wrong without the video at $k=1$, by 6.6 points for Argon), while the share of questions the video turns from right to wrong does not change.
+A shrinking gain alone could mean that the text answers more questions, leaving the video less to add. To separate the two, we count how many of the questions a model gets wrong without the video the video fixes (the \emph{rescue rate}). From $k=8$ to $32$ it falls for all five models, with every interval excluding zero (exploratory, unadjusted $p < 0.001$). On the fixed set of questions answered wrong without the video at $k=1$ it falls by 6.6 points for Argon, while the share of questions the video turns from right to wrong does not change (\cref{tab:rescue}).
 
 
 Accuracy without the video keeps rising with $k$ (Argon: 26.5\% at $k=1$ to 37.8\% at $k=32$), so the other questions in a call carry cues that work without watching. One cue is elimination: the five options of a question are time ranges in the same video, and a wrong option is often another question's correct range (0\% of wrong options at $k=1$, 7\% at $k=8$, 28.5\% at $k=32$). Elimination explains little: questions with no such option gain about as much as those with one (difference about 2 points, interval including zero).
@@ -647,6 +647,31 @@ $k$ & Input tokens & Seconds & \$ & \$ cached video & Input tokens \\
 \end{small}
 \end{center}
 \vskip -0.1in
+\end{table}
+
+\subsection{Rescue rates}
+\label{app:rescue}
+\cref{tab:rescue} gives the rescue rates behind \cref{sec:res_video}. The rescue rate is the share of questions answered wrong without the video that are answered right with it, both at the same $k$. Because the questions answered wrong without the video change with $k$, the fixed-set column uses one set for every $k$: the questions answered wrong without the video at $k=1$. The last column is the share of questions answered right without the video that the video turns wrong.
+
+\begin{table}[h]
+\caption{Rescue rates on HD-EPIC (\%). Changes are from $k=8$ to $32$, in points; brackets are 95\% bootstrap intervals over videos (10,000 draws). Exploratory (\cref{sec:scoring}).}
+\label{tab:rescue}
+\centering
+\begin{small}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Rescue rate} & Rescue rate, fixed set & Video turns right to wrong \\
+\cmidrule(lr){2-4}
+Model & $k=8$ & $k=32$ & $32-8$ & $32-8$ & $32-8$ \\
+\midrule
+Argon & $60.9$ & $53.2$ & $-7.7$ {\scriptsize [$-10.3,-5.2$]} & $-6.6$ {\scriptsize [$-9.3,-3.9$]} & $+3.5$ {\scriptsize [$-0.8,+7.6$]} \\
+Flash-Lite & $30.6$ & $18.5$ & $-12.1$ {\scriptsize [$-14.9,-9.4$]} & $-9.3$ {\scriptsize [$-12.1,-6.5$]} & $-3.9$ {\scriptsize [$-9.9,+2.2$]} \\
+Qwen3.5-122B & $36.6$ & $32.0$ & $-4.6$ {\scriptsize [$-6.4,-2.8$]} & $-2.9$ {\scriptsize [$-4.6,-1.2$]} & $0.0$ {\scriptsize [$-4.8,+4.7$]} \\
+Qwen3-VL-32B & $25.2$ & $21.1$ & $-4.1$ {\scriptsize [$-6.1,-2.0$]} & $-1.5$ {\scriptsize [$-3.8,+0.7$]} & $-0.8$ {\scriptsize [$-6.3,+4.9$]} \\
+Qwen3-VL-8B & $23.3$ & $18.2$ & $-5.1$ {\scriptsize [$-7.9,-2.6$]} & $-2.5$ {\scriptsize [$-5.1,+0.0$]} & $-3.3$ {\scriptsize [$-9.3,+2.6$]} \\
+\bottomrule
+\end{tabular}
+\end{small}
 \end{table}
 
 \subsection{Collection dates}
