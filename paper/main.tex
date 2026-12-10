@@ -420,7 +420,7 @@ performed steps answered ``done correctly'' (true share: 43.3\%); ``Wrong''
 is accuracy on performed steps done wrong; ``Bal.'' (balanced accuracy) is the mean
 of accuracy on steps done right and done wrong; ``Hallucination'' is the
 share of unperformed steps that get an answer other than
-\texttt{not\_visible}. The multi-choice ``What mistakes?'' question follows the
+\texttt{not\_visible}. Qwen3.5-122B is run in forward order only, with the video only. The multi-choice ``What mistakes?'' question follows the
 same pattern (see text).}
 
 \label{tab:bias}
@@ -441,6 +441,9 @@ Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 53.0 & 90.7 \\
  & & all & 93.4 & 7.3 & 50.9 & 97.5 \\
  & no & 8 & 64.5 & 23.5 & 44.7 & 85.8 \\
  & & all & 97.1 & 3.7 & 50.9 & 100.0 \\
+\midrule
+Qwen3.5-122B & with & 8 & 87.3 & 11.9 & 50.0 & 89.8 \\
+ & & all & 88.7 & 11.9 & 50.7 & 98.1 \\
 \bottomrule
 \end{tabular}
 \end{small}
@@ -450,7 +453,7 @@ Qwen3-VL-32B & with & 8 & 67.1 & 35.0 & 53.0 & 90.7 \\
 
 \textbf{Qwen.} \Cref{tab:bias} shows Qwen3-VL-32B drifting towards ``done correctly'' until its balanced accuracy reaches chance (53.0 to 50.9, $-2.1$ points [$-4.4, +0.2$]). On steps with mistakes, the accuracy of the multi-choice ``What mistakes?'' question falls from 11\% at $k=8$ to 2\% at $k=\text{all}$. Without the video the pattern is the same, so the collapse is not driven by what the model sees.
 
-A larger open model does not avoid the collapse. Qwen3.5-122B (GPTQ-Int4, no thinking, forward order only) answers ``done correctly'' for 87.3\% of performed steps at $k=8$ and 88.8\% at $k=\text{all}$, with balanced accuracy of 50.0 and 50.7, i.e.\ chance. We checked that this is not a setup error: the full video reaches the model, the prompts and JSON mode match the Qwen3-VL-32B runs, the vision encoder is not quantized, and the model's step-duration answers track the true durations and change when the video is removed (Appendix~\ref{app:qwen122b}).
+A larger open model does not avoid the collapse. Qwen3.5-122B (GPTQ-Int4, no thinking, forward order only) answers ``done correctly'' for 87.3\% of performed steps at $k=8$ and 88.7\% at $k=\text{all}$, with balanced accuracy of 50.0 and 50.7, i.e.\ chance (\cref{tab:bias}). We checked that this is not a setup error: the full video reaches the model, the prompts and JSON mode match the Qwen3-VL-32B runs, the vision encoder is not quantized, and the model's step-duration answers track the true durations and change when the video is removed (Appendix~\ref{app:qwen122b}).
 
 \textbf{Argon.} With the video, its answers on performed steps barely change (balanced accuracy 68.6 to 67.2, $-1.4$ [$-3.9, +1.0$]). What changes is how it treats unperformed steps: its hallucination rate falls from 84.4\% to 38.9\%, so at $k=\text{all}$ it answers \texttt{not\_visible} for 61\% of them instead of 16\%. Without the video there is no such drop (93.1\% to 94.6\%; \cref{tab:bias}). The video is the same at every $k$; what changes is that at $k=\text{all}$ Argon sees every step of the recipe, and one explanation is that it can then check which steps never appear in the video. We have not tested this.
 
