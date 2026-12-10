@@ -195,7 +195,7 @@ references help more when the video is present.
 \subsection{Models}
 \label{sec:models}
 
-We evaluate two proprietary and three open models (\cref{tab:models}): Gemini~4 Argon (\emph{Argon}) and Gemini~3.5 Flash-Lite (\emph{Flash-Lite}), called through Google's Vertex AI API, and Qwen3-VL-8B-Instruct, Qwen3-VL-32B-Instruct~\citep{qwen3vl} and Qwen3.5-122B-A10B~\citep{qwen35}, a mixture-of-experts model with 122B parameters (10B active per token) that we run from its official GPTQ 4-bit checkpoint. Argon reasons before answering, at the medium thinking level; the other models answer without reasoning. Every model returns one JSON object. Appendix~\ref{app:settings} lists decoding settings, output limits and hardware for every model, dataset and run.
+We evaluate two proprietary and three open models (\cref{tab:models}): Gemini~4 Argon (\emph{Argon};~\citealp{gemini4argon}) and Gemini~3.5 Flash-Lite (\emph{Flash-Lite};~\citealp{gemini35flashlite}), called through Google's Vertex AI API, and Qwen3-VL-8B-Instruct, Qwen3-VL-32B-Instruct~\citep{qwen3vl} and Qwen3.5-122B-A10B~\citep{qwen35}, a mixture-of-experts model with 122B parameters (10B active per token) that we run from its official GPTQ 4-bit checkpoint. Argon reasons before answering, at the medium thinking level; the other models answer without reasoning. Every model returns one JSON object. Appendix~\ref{app:settings} lists decoding settings, output limits and hardware for every model, dataset and run, and gives the prompts.
 
 \textbf{Video input.} Videos are sampled at 2 frames per second without audio. The Gemini models receive the clip at 480 pixels high. For the open models we keep every sampled frame: on HD-EPIC frames are 480$\times$480, and on CC4D at most 352 pixels high with a budget of 230,000 video tokens per call. The resolution is lower on CC4D because its clips are longer (\cref{tab:data}) and every frame of the longest call must fit in the context window; it is a limit of the setup, not of the dataset. The longest call of each dataset fits, so no frames are dropped. Video settings are fixed per model and dataset and identical across all values of $k$, so comparisons across $k$ are unaffected, but the open models' results on the two datasets are not directly comparable.
 
@@ -594,7 +594,106 @@ Open models decode greedily (temperature $0$, top-$p$ $1$, fixed seed), with and
 
 The open models run on four A100 80\,GB GPUs with a 262{,}144-token context: on vLLM, except the HD-EPIC runs of the two Qwen3-VL models, which use Hugging Face Transformers. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs; the Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and Qwen3.5-122B runs with thinking turned off.
 
-% TODO: prompt templates (k-sweep, no-video, single-step oracle).
+\subsection{Prompts}
+\label{app:prompts}
+Every call sends a system prompt, then the video, then the user text. The templates below are verbatim except that long lines are broken for display. Placeholders are filled per call: \texttt{\$questions} is a numbered block with, for each question, its ID, the question text and its lettered options; \texttt{\$answer\_format} is a JSON skeleton with one line per question that states the expected value (for example \texttt{"<one letter: A/B/C/D/E>"} on HD-EPIC, or \texttt{<true or false or "not\_visible">} for a CC4D yes/no question); \texttt{\$field\_ids} and \texttt{\$num\_fields} are the question IDs and their number; \texttt{\$context} is one \texttt{key: value} line per context field. The same templates are used for every model and every $k$.
+
+\textbf{System prompt} (all models, datasets and conditions):
+\begin{small}
+\begin{verbatim}
+You answer questions about the provided video.
+
+Base your answers on the provided evidence.
+Follow the answer type and allowed values specified for each field.
+
+Return exactly one valid JSON object using the requested field IDs as keys.
+Do not include markdown or additional keys.
+\end{verbatim}
+\end{small}
+
+\textbf{HD-EPIC user prompt.} The context is the task name only (for example \texttt{task\_name: Kitchen cooking session (P09)}).
+\begin{small}
+\begin{verbatim}
+Task context:
+$context
+
+Answer all $num_fields questions below about the video. For each question choose exactly one
+option letter.
+
+$questions
+
+Return a JSON object with exactly these keys ($field_ids) and one option letter as each value:
+$answer_format
+\end{verbatim}
+\end{small}
+An HD-EPIC question reads, for example: \emph{When did the action $\langle$move transparent bowl$\rangle$ happen in this clip? (segment: 0:00:00.000 -- 0:03:25.293 of this clip)}, with five options of the form \emph{this clip from 0:01:00.314 to 0:01:00.834}.
+
+\textbf{CC4D user prompt.} The context has three fields: the task name; the recipe, as a list of steps each followed by the steps it must come after, preceded by one sentence explaining that a step may only be done after every step in its list; and the definitions of the seven error types (Preparation, Measurement, Technique, Timing, Temperature, Order, Missing Step).
+\begin{small}
+\begin{verbatim}
+Task context:
+$context
+
+Answer all $num_fields questions below about the video.
+
+$questions
+
+Return a JSON object with exactly these keys ($field_ids). Write true/false, numbers and lists
+as plain JSON values, without quotes; write letters and text in quotes. Each value must follow
+the format shown:
+$answer_format
+\end{verbatim}
+\end{small}
+
+\textbf{No video.} The system and user text are byte-identical to the run with the video; only the video is removed.
+
+\textbf{Reference questions.} On CC4D the reference questions are a fourth context field, so they appear inside \texttt{\$context}, before the target:
+\begin{small}
+\begin{verbatim}
+Reference questions about the same video. They are shown only as context: do NOT answer them.
+They are questions, not verified statements about the video. Answer only the question(s) asked
+below under 'Answer all'.
+
+R1.
+Question: Were any steps done out of the order the recipe requires?
+...
+\end{verbatim}
+\end{small}
+On HD-EPIC the eight questions of the block are listed in their original order, and the line before them reads:
+\begin{small}
+\begin{verbatim}
+The following 8 question entries are provided in their original order.
+Answer ONLY the designated target question: $target_id.
+All other questions and their options are reference context only; do not answer them.
+They are questions, not verified statements about the video. Choose one option letter for the
+target.
+\end{verbatim}
+\end{small}
+where \texttt{\$target\_id} is the target's question ID, and the answer skeleton has the target's key only. The target asked alone uses the HD-EPIC prompt above with $k=1$.
+
+\textbf{Single-step prompt} (oracle clips, \cref{sec:res_oracle}). The context is the task name, the step, and the definitions of the five error types a single step can show (Order and Missing Step dropped); there is no recipe. Each call asks whether the step was done correctly and which error types it shows.
+\begin{small}
+\begin{verbatim}
+You are shown a short video clip of one step of a recipe. The clip starts a few seconds before
+the step and ends a few seconds after it. Judge only what is visible in the clip.
+
+$context
+
+Answer all $num_fields questions below about the clip.
+
+$questions
+
+Return exactly one JSON object with these keys: $field_ids.
+For a performed-correctly question, return the JSON boolean true or false.
+For a mistake-types question, return a JSON list containing the applicable option letters A-E;
+return [] when none apply.
+If the clip does not provide enough visual evidence to answer a question, return the bare JSON
+string "not_visible" for that question, never a list containing it.
+Do not include explanations or additional keys.
+\end{verbatim}
+\end{small}
+The full-video version of this prompt (\cref{tab:oracle}) replaces ``clip'' by ``video'' and drops the second sentence.
+
 \section{Additional Results}
 \subsection{Attention probe}
 \label{app:attention}
