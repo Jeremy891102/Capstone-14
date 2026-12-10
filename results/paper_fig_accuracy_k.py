@@ -25,9 +25,9 @@ OUT = ROOT / "paper/figs/accuracy_k.pdf"
 DRAWS = 10000
 # Fixed per model across panels; validated with the dataviz palette checker (light surface).
 STYLE = {
-    "argon": ("Gemini 4 Argon", "#2a78d6", "o"),
+    "argon": ("Argon", "#2a78d6", "o"),
     "qwen35_122b": ("Qwen3.5-122B", "#8a4fd0", "v"),
-    "lite": ("Gemini 3.5 Flash-Lite", "#eb6834", "s"),
+    "lite": ("Flash-Lite", "#eb6834", "s"),
     "qwen32b": ("Qwen3-VL-32B", "#1baf7a", "^"),
     "qwen8b": ("Qwen3-VL-8B", "#eda100", "D"),
 }
@@ -36,6 +36,11 @@ CC4D_RUNS = {
     "qwen32b": "cc4d_k32_v1_qwen3vl32b_20261110",
 }
 INK, MUTED, GRID = "#0b0b0b", "#898781", "#e6e5e1"
+# Shared by both paper figures so their panels line up.
+FIGSIZE, MARGINS = (3.25, 2.05), dict(left=0.13, right=0.98, bottom=0.2, top=0.72)
+# Best constant answer: HD-EPIC correct options are spread evenly over A-E (chance 20%);
+# CC4D is the mean per-question baseline over ordinary questions (results/cc4d_k32_reg_out.txt).
+BASELINE = {"HD-EPIC": 20.0, "CC4D": 41.0}
 
 
 def boot(unit, correct, rng):
@@ -74,6 +79,12 @@ def cc4d(rng):
 
 
 def panel(ax, data, models, ks, xs, title):
+    ax.axhline(BASELINE[title], color=MUTED, linewidth=0.8, linestyle="--")
+    if title == "CC4D":  # empty space above the line; Qwen3-VL-32B sits just below it
+        ax.text(xs[-1], BASELINE[title] + 0.8, "best constant answer", fontsize=6, color=MUTED,
+                ha="right", va="bottom")
+    else:
+        ax.text(xs[0], BASELINE[title] - 0.8, "chance", fontsize=6, color=MUTED, ha="left", va="top")
     for m in models:
         name, color, marker = STYLE[m]
         y = np.array([data[m, k] for k in ks])
@@ -95,17 +106,17 @@ def panel(ax, data, models, ks, xs, title):
 def main(paths):
     rng = np.random.default_rng(20261126)
     hd, cc = hd_epic(paths, rng), cc4d(rng)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 2.2), sharey=True,
+    fig, (a, b) = plt.subplots(1, 2, figsize=FIGSIZE, sharey=True,
                                gridspec_kw={"wspace": 0.12})
-    a.set_ylim(20, 72)  # shared scale so levels compare across datasets
+    a.set_ylim(15, 72)  # shared scale so levels compare across datasets
     panel(a, hd, ["argon", "qwen35_122b", "lite", "qwen32b", "qwen8b"], ["1", "4", "8", "16", "32"],
           [0, 2, 3, 4, 5], "HD-EPIC")
     panel(b, cc, ["argon", "qwen32b"], ["8", "16", "32", "all"], [0, 1, 2, 3],
           "CC4D")
     a.set_ylabel("Accuracy (%)", fontsize=8, color=INK)
-    fig.legend(*a.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False,
-               fontsize=7, handlelength=2.2, bbox_to_anchor=(0.5, 1.0))
-    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.19, top=0.67)
+    fig.legend(*a.get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False,
+               fontsize=7, handlelength=1.6, columnspacing=1.0, bbox_to_anchor=(0.55, 1.0))
+    fig.subplots_adjust(**MARGINS)
     OUT.parent.mkdir(exist_ok=True)
     fig.savefig(OUT)
     fig.savefig(OUT.with_suffix(".png"), dpi=200)

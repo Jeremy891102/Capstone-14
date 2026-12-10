@@ -17,7 +17,7 @@ import sys
 
 import numpy as np
 
-from paper_fig_accuracy_k import GRID, INK, MUTED, STYLE
+from paper_fig_accuracy_k import FIGSIZE, GRID, INK, MARGINS, MUTED, STYLE
 from paper_holm_k import holm, paired
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -109,7 +109,7 @@ def figure(hd, cc):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 1.85), sharey=True, gridspec_kw={"wspace": 0.12})
+    fig, (a, b) = plt.subplots(1, 2, figsize=FIGSIZE, sharey=True, gridspec_kw={"wspace": 0.12})
     a.set_ylim(-5, 40)
     for ax, models, ks, xs, title, get in (
         (a, ["argon"], ["1", "4", "8", "16", "32"], [0, 2, 3, 4, 5], "HD-EPIC (Argon)",
@@ -137,7 +137,7 @@ def figure(hd, cc):
     a.set_ylabel("Video gain (points)", fontsize=8, color=INK)
     fig.legend(*b.get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, fontsize=7,
                handlelength=2.2, bbox_to_anchor=(0.5, 1.0))
-    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.225, top=0.765)
+    fig.subplots_adjust(**MARGINS)
     fig.savefig(OUT)
     fig.savefig(OUT.with_suffix(".png"), dpi=200)
 
