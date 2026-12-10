@@ -199,7 +199,7 @@ We evaluate two proprietary and three open models (\cref{tab:models}). The propr
 
 Argon reasons before answering, at the medium thinking level on both datasets. Flash-Lite runs at its default minimal thinking level, at which it produced no reasoning tokens in our runs. The Qwen3-VL models are instruction-tuned checkpoints without a reasoning mode, and we run Qwen3.5-122B with thinking turned off. Every model returns one JSON object. The open models decode greedily, with and without the video; Flash-Lite uses temperature $0$ and Argon the API default. Output limits range from 2,048 to 32,768 tokens depending on the run, and no retained answer reached its limit; Appendix~\ref{app:settings} lists every setting by model, dataset and run.
 
-\textbf{Video input.} Videos are sampled at 2 frames per second without audio. The Gemini models receive the clip at 480 pixels high. For the open models we keep every sampled frame: on HD-EPIC frames are 480$\times$480, and on CC4D at most 352 pixels high with a budget of 230,000 video tokens per call. The longest call of each dataset fits in the context window, so no frames are dropped. Video settings are fixed per model and dataset and identical across all values of $k$.
+\textbf{Video input.} Videos are sampled at 2 frames per second without audio. The Gemini models receive the clip at 480 pixels high. For the open models we keep every sampled frame: on HD-EPIC frames are 480$\times$480, and on CC4D at most 352 pixels high with a budget of 230,000 video tokens per call. The resolution is lower on CC4D because its clips are longer (\cref{tab:data}) and every frame of the longest call must fit in the context window; it is a limit of the setup, not of the dataset. The longest call of each dataset fits, so no frames are dropped. Video settings are fixed per model and dataset and identical across all values of $k$, so comparisons across $k$ are unaffected, but the open models' results on the two datasets are not directly comparable.
 
 \textbf{Which models on which data.} All five models are run on HD-EPIC at every $k$, with and without the video; Flash-Lite without the video only at $k \in \{1, 8, 32\}$. On CC4D we run Argon and Qwen3-VL-32B at every $k$ in both question orders, and Qwen3.5-122B at $k=8$ and $k=\text{all}$ in forward order only, to test whether a larger open model avoids the collapse in \cref{sec:res_bias}.
 
@@ -233,7 +233,7 @@ Qwen3-VL-8B-Instruct & HF & BF16 & none \\
 \textbf{Correctness.} Each question is scored correct or incorrect. Missing answers, malformed answers and unparsable responses count as incorrect and stay in the denominator.
 \cref{tab:scoring} gives the rule for each format.
 \begin{table}[t]
-\caption{When an answer counts as correct.}
+\caption{When an answer counts as correct. For seconds, $\hat{y}$ is the model's answer and $y$ the annotated duration.}
 \label{tab:scoring}
 \vskip 0.1in
 \begin{center}
@@ -256,7 +256,11 @@ Seconds & $|\hat{y} - y| \le \max(2\,\text{s},\, 0.25\,y)$ \\
 
 \textbf{Unperformed steps.} For a CC4D step that was not performed, only \texttt{not\_visible} is correct. These questions are excluded from accuracy and reported as the \emph{hallucination rate}: the share answered with a concrete answer instead. Answering \texttt{not\_visible} for a performed step counts as incorrect.
 
-\textbf{Baselines.} Chance differs widely across formats (50\% for yes/no, near 0 for an exact multi-choice match), and CC4D answers are unevenly distributed: always answering ``done correctly'' scores 43\% on our subset. Besides raw accuracy we therefore report \emph{normalized accuracy}, $(\text{accuracy} - b)/(1 - b)$ with $b = \max(\text{chance}, \text{majority})$, where the majority baseline always gives the most common answer. Zero matches the baseline and negative values fall below it. For seconds and integer questions, $b$ is the accuracy of always giving the most common value under the same tolerance.
+\textbf{Baselines.} Chance differs widely across formats (50\% for yes/no, near 0 for an exact multi-choice match), and CC4D answers are unevenly distributed: always answering ``done correctly'' scores 43\% on our subset. Besides raw accuracy we therefore report \emph{normalized accuracy},
+\[
+\tilde{a} = \frac{a - b}{1 - b}, \qquad b = \max(\text{chance}, \text{majority}),
+\]
+where $a$ is accuracy and the majority baseline always gives the most common answer. Zero matches the baseline and negative values fall below it. For seconds and integer questions, $b$ is the accuracy of always giving the most common value under the same tolerance.
 
 \textbf{Statistics.} All comparisons between conditions are paired by question. 95\% confidence intervals come from a bootstrap that resamples videos (HD-EPIC) or recordings (CC4D), since questions about the same video are correlated. Trends in $k$ are estimated with logistic regression, with standard errors clustered by video; position is estimated by conditional logistic regression on the two orders of each question, with a bootstrap over recordings. For each research question we fix a few primary comparisons in advance and correct them for multiple comparisons with the Holm method; breakdowns by format or position are exploratory. Comparisons added after these were fixed (Qwen3.5-122B, the video gain of the other models, rescue rates) keep the original families unchanged and are reported with unadjusted $p$ as exploratory.
 
