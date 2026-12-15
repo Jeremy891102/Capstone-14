@@ -1,116 +1,147 @@
-
-
 \documentclass{article}
-
 \usepackage[preprint]{ds1006_2026}
-
-\usepackage[utf8]{inputenc} % allow utf-8 input
-\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
-\usepackage{hyperref}       % hyperlinks
-\usepackage{url}            % simple URL typesetting
-\usepackage{booktabs}       % professional-quality tables
-\usepackage{amsfonts}       % blackboard math symbols
-\usepackage{amsmath}
-\usepackage{nicefrac}       % compact symbols for 1/2, etc.
-\usepackage{microtype}      % microtypography
-\usepackage{xcolor}         % colors
-\usepackage{graphicx}       % figures
-
-\title{One Video, Many Questions: Stress-Testing Video-Language Models on Report Filling}
-
-% Authors in alphabetical order by last name (template rule).
-% TODO: replace the NetIDs.
-\author{%
-  Wei-Cheng Hsu\\
-  \texttt{wh2757@nyu.edu} \\
-  \And Ching-Yuan Peng\\
-  \texttt{cp4516@nyu.edu} \\
-  \And Harvey Yang\\
-  \texttt{cy2941@nyu.edu} \\
-}
-
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,amsmath,amsfonts,microtype,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{One Video, Many Questions:\\What Accuracy Hides in Video Report Filling}
+\author{Wei-Cheng Hsu\\ \texttt{wh2757@nyu.edu}
+\And Ching-Yuan Peng\\ \texttt{cp4516@nyu.edu}
+\And Harvey Yang\\ \texttt{cy2941@nyu.edu}}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-Filling a report about a video takes many questions. Asking them in one call avoids resending the video, but what does it do to the answers? Accuracy alone cannot tell, because the other questions in a call carry information of their own. We vary the number of questions per call, $k$, and run every setting with and without the video; the accuracy difference is the \emph{video gain}. Across five models on two egocentric kitchen datasets, going from 8 to 32 questions per call on HD-EPIC lowers accuracy for every model by 3 to 8 points, and the video fixes fewer of the mistakes made without it. On CaptainCook4D, the open models drift toward answering that every step was done correctly as calls grow, with or without the video; neither showing only the right footage nor raising attention on the video brings them back. Evaluations that vary the prompt need a no-video run.
+A video model can fill a report one field at a time or answer every question in a single call. How much accuracy does batching cost? On HD-EPIC, Gemini 4 Argon answers 60.0\% correctly with one question per call and 61.3\% with 32. Yet its accuracy \emph{without} video rises from 26.5\% to 37.8\%, narrowing the advantage of including video by 10.0 percentage points. Comparing eight questions with 32 reveals a loss in video accuracy for all five models, even on questions each model gets wrong without video at both sizes. On CaptainCook4D, a small change in overall accuracy hides a different failure. Qwen3-VL-32B detects 35.0\% of incorrectly performed steps in batches of eight and just 7.3\% in whole reports. Paired no-video runs and class-specific recall reveal both failures.
 \end{abstract}
 
 \section{Introduction}
+A technician records a service visit with smart glasses. A system such as Ten4 (Embarcadero Labs) can use the recording to draft a form for human review. Asking when each action occurred and whether it was done correctly can mean resending the same video dozens of times. Batching saves calls but also gives the model clues from other fields.
 
-Filling in a report about a video means asking many questions about the same footage: was each step of a recipe done correctly, how long did it take, when did an action happen. Asking one question per call sends the whole video again for every question, so it is tempting to put many questions into one call. What does this do to the answers?
+For example, a question about boiling water may hint at when someone drained a pot. Its timestamp options could narrow the search even without video. A model can also earn credit by approving every correctly performed step while missing every mistake. We ask two questions. \textbf{How does batching change the benefit of including video? Which errors does an aggregate score conceal?}
 
-Accuracy alone cannot answer, because the other questions in a call may carry information of their own: their options, their wording, the steps they name. We therefore vary the number of questions per call, $k$, and run every setting both with and without the video. The difference is the \emph{video gain}, the part of the accuracy that comes from the video. We evaluate five models on egocentric kitchen videos from HD-EPIC~\citep{perrett2025hdepic} and CaptainCook4D~\citep{peddi2024captaincook4d}, and then ask why accuracy changes, using answer bias, oracle clips and an attention probe.
+Moving from eight questions to a full report lowers accuracy with video for all five models on HD-EPIC and cuts Qwen3-VL-32B's recall of incorrect steps from 35.0\% to 7.3\% on CaptainCook4D.
 
-We find that (i) beyond about eight questions per call every model loses accuracy on HD-EPIC; (ii) the video helps less as $k$ grows: it fixes a smaller share of the questions the text alone gets wrong, while text cues from the other questions raise accuracy without the video; and (iii) open models collapse onto one default answer on CaptainCook4D, a failure that oracle clips and an attention intervention both leave in place.
+\paragraph{Prior work.}
+Batch prompting reduces repeated computation, but performance can depend on batch size and item position~\citep{cheng2023batch,lin2024batchprompt}. Longer contexts can impair retrieval~\citep{liu2024lost}, and video benchmarks document difficulties with long footage~\citep{fu2025videomme}. We hold footage fixed and repeat each comparison without video to measure what the questions alone reveal.
 
-\paragraph{Related work.} Batch prompting answers several inputs in one call to save cost~\citep{cheng2023batch}, and accuracy can fall with batch size and depend on an item's position~\citep{lin2024batchprompt}; both study short text inputs. Long inputs degrade language models well below their context limit~\citep{levy2024sametask}, information in the middle of the input is used less~\citep{liu2024lost}, and video models do worse on longer videos~\citep{fu2025videomme}. We instead hold the video fixed, vary only the number of questions, and separate video from text with no-video runs. Visual tokens receive little attention in deep layers~\citep{chen2024fastv}, much attention lands on a few sink tokens regardless of content~\citep{xiao2024sinks,kang2025visualsink}, and attention weights need not explain predictions~\citep{jain2019attention}, so we test our attention finding with an intervention. Egocentric datasets of procedural mistakes~\citep{peddi2024captaincook4d,lee2024egoper} ask about one step at a time; we ask a whole report at once.
+\section{Study design}
+\paragraph{Two kinds of report.}
+Because service recordings are private, we use two egocentric kitchen datasets. From HD-EPIC~\citep{perrett2025hdepic} we take 73 videos, each with a window of at most 15 minutes and 32 five-choice questions asking when an action occurred. All batch sizes use the same 2,336 questions. CaptainCook4D (CC4D)~\citep{peddi2024captaincook4d} lets us mix timing, execution and error questions in a single report.
+\newpage
 
-\section{Method}
+\paragraph{Constructing CC4D reports.}
+We select 64 recordings with at least four correct and four incorrect steps each. Of 952 performed steps, 540 contain errors. We generate fields for step correctness, the set of errors and duration, plus recording-level fields for order violations, step count, total duration and the longest step where annotated. Reports contain 31--79 fields (median 53). Of 3,417 fields, 324 concern 108 unperformed steps. We score these separately. The required answer is \texttt{not\_visible}.
 
-\paragraph{Data.} A \emph{report} is one video with its set of questions. \textbf{HD-EPIC} has a 5-way multiple-choice benchmark; for each of 73 videos we take a window of at most 15 minutes (median 8.3) and 32 action localization questions (``when did this action happen?''), 2,336 questions in all. \textbf{CaptainCook4D (CC4D)} has no questions, so we write them from its step and error annotations: for every recipe step, whether it was done correctly, which errors it contains and how long it took, plus four questions about the whole recording. We keep 64 recordings with at least 4 steps done wrong and 4 done right (median 12.2 minutes, 53 questions); 57\% of the 952 performed steps were done wrong. Steps in the recipe that were never performed must be answered \texttt{not\_visible}; any other answer is a \emph{hallucination}.
+\paragraph{Calls and models.}
+We divide each fixed question list into consecutive blocks of up to $k$ fields. Each call requests one JSON object. We keep the clip fixed across blocks and repeat paired conditions with identical question text and no video. Increasing $k$ changes the neighboring questions, prompt length and number of answers generated together. Our comparison measures their combined effect.
 
-\paragraph{Conditions.} Each call holds a system prompt, the clip and $k$ questions, and returns one JSON object. We split each report in a fixed order into blocks of $k$: $k\in\{1,4,8,16,32\}$ on HD-EPIC ($k=32$ is the whole report) and $k\in\{8,16,32,\text{all}\}$ on CC4D, where every $k$ is also run in reversed order. Only the grouping changes across $k$, so results are paired by question. Every setting is rerun with the video removed and the text unchanged. Beyond the video gain we report the \emph{rescue rate}, the share of questions answered wrong without the video that the video answers right. To ask why accuracy changes, we run \emph{oracle} calls that show only the footage of one step (5\,s margins) with a single-step prompt, and an attention probe on Qwen3-VL-32B.
+On HD-EPIC we test $k\in\{1,4,8,16,32\}$ with Gemini 4 Argon and Gemini 3.5 Flash-Lite via Vertex AI, Qwen3-VL-8B and 32B~\citep{qwen3vl}, and Qwen3.5-122B-A10B (4-bit)~\citep{qwen35}. Flash-Lite has no-video runs only at 1, 8 and 32. On CC4D, Argon and Qwen3-VL-32B cover $k\in\{8,16,32,\mathrm{all}\}$ in forward and reversed order. We pool orders. Both show 1.4--2.0 pp losses on non-skipped fields from eight to all. Each call with video resends it. Per model and order, $k=1$ would require 3,417 calls versus 452 at $k=8$, our smallest CC4D batch. We include 122B separately in the step-level analysis. Video inputs use two frames per second without audio.
 
-\paragraph{Models.} Two proprietary models through Google's Vertex AI API, Gemini~4 Argon (\emph{Argon}, medium thinking) and Gemini~3.5 Flash-Lite, and three open models: Qwen3-VL-8B, Qwen3-VL-32B~\citep{qwen3vl} and Qwen3.5-122B-A10B~\citep{qwen35} (4-bit). Videos are sampled at 2 frames per second without audio; video settings and greedy decoding (temperature 0 for the open models and Flash-Lite) are fixed across $k$.
+\paragraph{Scoring and uncertainty.}
+Accuracy weights each eligible field equally. Choices, booleans, integers and sets of errors must match exactly. A duration $d$ allows absolute error up to $\max(2\,\mathrm{s},0.25d)$. Missing or malformed answers count as wrong. We define \emph{video gain} in percentage points (pp) as
+\[
+ G(k)=100\big[\Pr(\mathrm{correct}\mid k,\mathrm{video})-
+                  \Pr(\mathrm{correct}\mid k,\mathrm{no\ video})\big].
+\]
+This is the net accuracy change when adding video. Removing visual tokens also changes sequence length and positions, so $G$ cannot identify how often the model consulted the footage.
 
-\paragraph{Scoring.} Answers are scored correct or not, with missing or malformed answers wrong. For the CC4D yes/no question we report \emph{balanced accuracy}, the mean of accuracy on steps done right and done wrong, since the classes are uneven. Intervals are 95\% bootstrap intervals over videos or recordings, paired by question; a few comparisons fixed in advance are Holm-corrected.
+We pair by question and resample recordings with all conditions and orders together. Brackets give pointwise 95\% percentile bootstrap intervals. For the seven accuracy contrasts from eight questions to a full report (five HD-EPIC, two CC4D), we use 10,000 draws and Holm-adjust two-sided bootstrap $p$-values together. Follow-ups are exploratory. Balanced accuracy changes for Table~\ref{tab:cc} and the 300-step control use 2,000 draws.
 
-\section{Results}
+\paragraph{Diagnostic experiments.}
+We crop each annotated step with five seconds of padding on either side. The oracle prompt asks about correctness and error types without the recipe. We compare with forward-order batches on the same steps and repeat after excluding order errors. For Argon, four conditions on 300 steps stratified by error group vary one factor at a time. We isolate one question from a batch of eight, switch to the oracle prompt on the full video, then substitute the clip. We also intervene on Qwen3-VL-32B during decoding because attention weights alone cannot explain predictions~\citep{jain2019attention}.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.49\linewidth]{figs/accuracy_k.png}\hfill
-  \includegraphics[width=0.49\linewidth]{figs/video_gain.png}
-  \caption{Left: accuracy against the number of questions per call $k$; right: video gain (accuracy with the video minus without it, in points). In each, HD-EPIC (2,336 questions, five models) and CC4D (Argon and Qwen3-VL-32B, both orders pooled). Bands are 95\% bootstrap intervals over videos or recordings. Flash-Lite was run without the video only at $k\in\{1,8,32\}$.}
-  \label{fig:main}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figs/batching.pdf}
+\caption{HD-EPIC accuracy with video and video gain on both datasets. Shading gives pointwise 95\% intervals. Dashed lines mark five-choice chance accuracy (left) or zero gain. Flash-Lite's gain connects three measured sizes. CC4D excludes unperformed steps and pools both orders.}
+\label{fig:curves}
 \end{figure}
+\newpage
 
-\paragraph{More questions per call cost accuracy beyond $k=8$.} On HD-EPIC, every model loses accuracy from $k=8$ to $32$, by 3.0 to 8.3 points, and every interval excludes zero (Figure~\ref{fig:main}, left; Argon 66.4\% to 61.3\%, Flash-Lite $-8.3$). Below $k=8$ only Argon improves clearly ($+6.4$ points from $k=1$); for every model, accuracy at $k=8$ is within one point of its best $k$. On CC4D, asking the whole report at once costs at most about 2 points. Comparing each question with itself in forward and reversed order, position within a call has only a small effect (odds of a correct answer change by a factor of 0.95 per doubling of the distance from the end of the call for Argon, 1.10 for Qwen3-VL-32B). The two models sit at very different levels: Argon at about 60\%, Qwen3-VL-32B at about 35\%, below the 41\% of always giving the most common answer of each question type.
+\section{HD-EPIC results}
+\paragraph{One question and 32 look deceptively similar.}
+From one to 32 questions, Argon's accuracy changes by $+1.2$ pp $[-1.2,+3.6]$ with video and $+11.3$ pp $[8.4,14.1]$ without it. Video gain falls by 10.0 pp $[6.8,13.3]$. These endpoints miss the peak at eight (Figure~\ref{fig:curves}). We compute differences before rounding.
 
-\paragraph{The video helps less as $k$ grows.} Argon's rise from $k=1$ to $8$ does not come from the video: accuracy without the video rises by about as much ($+5.7$ against $+6.4$ points). From $k=8$ to $32$ the video gain shrinks for every model (Figure~\ref{fig:main}, right): from 34.2 to 23.5 points for Argon ($-10.7$ [$-13.7,-7.7$]), $-8.8$ for Flash-Lite and $-4.2$ for Qwen3.5-122B; only Qwen3-VL-8B's interval includes zero. For the four models other than Argon, accuracy without the video stays between 21\% and 25\% at every $k$, so their loss is on the video side; for Argon both sides move. A rerun of Argon with both conditions on the same day gives $-7.6$ [$-10.7,-4.4$]. The shrinking gain is not just the text catching up: the rescue rate falls for all five models (Argon 60.9\% to 53.2\%), while the share of questions the video turns from right to wrong does not change. Meanwhile Argon's accuracy without the video rises from 26.5\% at $k=1$ to 37.8\% at $k=32$, so other questions carry cues that work without watching. Eliminating options that are another question's answer explains little of this. In a separate experiment, showing seven other questions as unanswered references helps about equally with and without the video, consistent with a textual source.
+\paragraph{Why does Argon improve at first?}
+From one to eight questions, Argon improves by 6.4 pp with video and 5.7 pp without it. Gain changes by $+0.7$ pp $[-2.2,+3.5]$. Does Argon need to answer the other questions to benefit? Showing seven unanswered questions alongside each target raises accuracy by 7.3 pp with video and 8.4 pp without it (difference $-1.2$ pp $[-4.2,+1.9]$). The text can help even with one answer, though collection dates differ.
 
-\begin{table}[t]
-  \caption{CC4D, ``Was the step done correctly?'', with the video, in \%. ``Yes'': share of performed steps answered ``done correctly'' (true share 43.3\%); ``Wrong'': accuracy on steps done wrong; ``Bal.'': balanced accuracy; ``Halluc.'': share of never-performed steps given an answer other than \texttt{not\_visible}.}
-  \label{tab:bias}
-  \centering
-  \small
-  \begin{tabular}{@{}lrcccc@{}}
-    \toprule
-    Model & $k$ & Yes & Wrong & Bal. & Halluc. \\
-    \midrule
-    Argon & 8 & 45.1 & 71.0 & 68.6 & 84.4 \\
-     & all & 44.4 & 69.7 & 67.2 & 38.9 \\
-    Qwen3-VL-32B & 8 & 67.1 & 35.0 & 53.0 & 90.7 \\
-     & all & 93.4 & 7.3 & 50.9 & 97.5 \\
-    Qwen3.5-122B & 8 & 87.2 & 10.8 & 49.8 & 86.1 \\
-     & all & 92.5 & 7.1 & 49.9 & 97.8 \\
-    \bottomrule
-  \end{tabular}
+\begin{table}[h]
+\centering
+\caption{HD-EPIC changes from 8 to 32 questions. Video and Text denote accuracy with and without video. Changes are in pp. The last two columns restrict each model to the same $n$ questions it missed without video at \emph{both} sizes. Intervals resample 73 videos 10,000 times.}
+\label{tab:fixed}
+\small
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+&\multicolumn{3}{c}{All questions}&\multicolumn{2}{c}{Both text-only runs wrong}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Model & $\Delta$Video & $\Delta$Text & $\Delta G$ & $n$ & $\Delta$Video [95\% CI]\\
+\midrule
+Argon & $-5.2$ & $+5.5$ & $-10.7$ & 1,140 & $-7.4\;[-10.4,-4.4]$\\
+Flash-Lite & $-8.3$ & $+0.4$ & $-8.8$ & 1,481 & $-11.9\;[-14.9,-8.8]$\\
+Qwen3.5-122B & $-3.3$ & $+0.9$ & $-4.2$ & 1,500 & $-4.1\;[-5.7,-2.5]$\\
+Qwen3-VL-32B & $-3.0$ & $-0.3$ & $-2.7$ & 1,499 & $-4.9\;[-7.1,-2.8]$\\
+Qwen3-VL-8B & $-3.4$ & $-0.8$ & $-2.6$ & 1,543 & $-4.5\;[-7.2,-1.9]$\\
+\bottomrule
+\end{tabular}
 \end{table}
 
-\paragraph{Open models collapse onto a default answer.} On CC4D, Qwen3-VL-32B answers ``done correctly'' for 67\% of performed steps at $k=8$ and 93\% at $k=\text{all}$, and its balanced accuracy reaches chance (Table~\ref{tab:bias}); without the video the same drift appears (64.5\% to 97.1\%), so it is not driven by what the model sees. On steps with mistakes, its accuracy on which errors a step contains falls from 11\% to 2\%. The larger Qwen3.5-122B is at chance at both $k$; an audit confirmed that the full video reaches it and that its duration answers change when the video is removed. Argon's answers on performed steps barely move, but with the video its hallucination rate falls from 84.4\% to 38.9\% at $k=\text{all}$, perhaps because it can then check every recipe step against the video.
+\paragraph{All five models lose accuracy at 32.}
+At eight, all five models score within one point of their best tested accuracy. All decline at 32 (adjusted $p\leq0.009$ each). All 46,720 predictions at these two sizes across both conditions are valid choices. Argon's text-only score rises almost as much as its video score falls (Table~\ref{tab:fixed}). Other text-only scores move by less than one point. The 8B gain change remains uncertain ($-2.6$ pp $[-5.7,+0.4]$).
 
-\paragraph{Neither the right footage nor more attention fixes the collapse.} Shown only the footage of one step, on all 951 performed steps, the open models stay near chance (balanced accuracy 53.4\% for Qwen3-VL-32B and 54.0\% for Qwen3.5-122B) while Argon reaches 70.0\%. For Argon, a control on 300 steps that varies one factor at a time shows that the clip itself changes nothing ($-0.4$ points [$-6.5,+6.2$]); the single-step prompt raises ``done correctly'' answers by 9.3 points. Inside Qwen3-VL-32B, the same question at the same position gets 13.1 points [$10.3,15.6$] less late-layer attention on the video at $k=\text{all}$ than at $k=8$. Yet scaling that attention back up, to above its $k=8$ level, changes accuracy by only $-0.6$ to $+0.2$ points, about as much as a control that scales attention on the prompt text. Redistributing attention towards visual tokens has improved other models~\citep{kang2025visualsink}; here it does not, so the lower accuracy at $k=\text{all}$ does not come from looking less at the video. Later answers do put more of their attention on the answers already written (20\% at the first positions, 30\% from position 32), and this share grows far more slowly than the number of earlier tokens. Errors that snowball from earlier outputs~\citep{zhang2024snowball} are one possible mechanism for the collapse, but the probe shows only where attention goes, not that the model copies its earlier answers.
+\paragraph{Could the remaining questions just be harder?}
+At $k=8$, video corrects 60.9\% of Argon's text-only errors. At 32 it corrects 53.2\%. These denominators differ. We repeat the comparison on a fixed subset for each model (Table~\ref{tab:fixed}). Among Argon's 1,140 shared errors, video accuracy still falls from 58.7\% to 51.3\%. All five models show a decline. This rules out a changing mix of text-only errors as the sole explanation, although the selected subsets differ across models.
+
+\paragraph{Collection dates.}
+We repeated Argon's original cross-date comparison with both sizes and conditions run on the same day per video. None of 730 retained calls had format errors. Gain still fell by 7.6 pp $[4.4,10.7]$, compared with 10.7 pp originally.
+
+\paragraph{What does a reviewer gain from three extra calls?}
+Four Argon calls of eight yield 21.3 correct fields per report versus 19.6 in one call. We assume \$4, \$0.20 and \$20 per million uncached input, cached input and output tokens (including reasoning), respectively. Caching repeated video tokens after the first call reduces the estimated cost per correct field at $k=8$ from 3.11 to 1.15 cents, versus 0.97 cents at 32. Actual charges may differ.
+
+\section{CaptainCook4D results}
+\begin{table}[t]
+\centering
+\caption{CC4D with video, both orders (\%). Yes is the approval rate (truth 43.3\%). Right and Wrong are recalls for correct and incorrect steps. Balanced accuracy (BA) averages them. False reports measure how often the model fails to return \texttt{not\_visible} for unperformed steps.}
+\label{tab:cc}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & $k$ & Yes & Right & Wrong & BA & False reports\\
+\midrule
+Argon & 8 & 45.1 & 66.1 & 71.0 & 68.6 & 84.4\\
+& all & 44.4 & 64.7 & 69.7 & 67.2 & 38.9\\
+Qwen3-VL-32B & 8 & 67.1 & 71.0 & 35.0 & 53.0 & 90.7\\
+& all & 93.4 & 94.5 & 7.3 & 50.9 & 97.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across 3,093 fields excluding skipped steps, accuracy falls from 61.3\% to 59.7\% for Argon and from 35.4\% to 33.6\% for Qwen3-VL-32B (eight questions vs.\ all, both adjusted $p=0.091$). Qwen's text-only score rises from 29.5\% to 34.6\%, overtaking its score with video.
+
+\paragraph{What the average hides.}
+Qwen's approval rate rises from 67.1\% to 93.4\% with video and from 64.5\% to 97.1\% without it. Higher recall on correct steps offsets missed mistakes, so balanced accuracy changes by just $-2.1$ pp $[-4.4,+0.2]$ (Table~\ref{tab:cc}). Argon's false reports fall 45.5 pp $[38.9,52.6]$. Across all fields, its accuracy rises from 57.0\% to 59.9\% ($+2.9$ pp $[1.0,4.7]$, 2,000 paired draws).
+
+\paragraph{What if the model sees exactly the relevant step?}
+One step lacks timestamps, leaving 951 clips. BA is 70.0\% $[67.0,72.8]$ for Argon, 53.4\% $[50.7,56.0]$ for Qwen3-VL-32B and 54.0\% $[52.1,56.1]$ for Qwen3.5-122B. Against matched forward batches of eight, 122B improves by 4.0 pp $[1.3,7.1]$, while the 32B change is $-0.2$ pp $[-3.6,+3.4]$. Excluding 198 steps with order errors gives 72.5\%, 53.9\% and 55.1\%, respectively. Both Qwen models remain close to the 50\% constant-answer baseline. The 122B improvement could reflect either the clip or the prompt.
+
+In the 300-step Argon control, switching prompts raises approvals by 9.3 pp $[5.1,13.7]$. Excluding order errors, the BA change is $+3.7$ pp $[-0.8,+8.5]$ for the prompt and $-0.4$ pp $[-6.5,+6.2]$ for cropping. The prompt changes approval behavior. The effect of cropping on accuracy remains uncertain.
+
+\paragraph{Can more visual attention recover accuracy?}
+On 184 position-matched questions from 23 reports, Qwen3-VL-32B's video share of prompt attention drops from 60.4\% to 47.2\% at $k=\mathrm{all}$. We use the last quarter of layers, excluding the prefix before the video and prior answers. On 54 forward-order reports (2,557 fields), we add $\log 3$ to video-key logits before softmax in those layers during whole-report decoding. Video share rises from 49.6\% to 69.4\%, but accuracy changes by $-0.6$ pp $[-1.6,+0.1]$ versus the same decoder without intervention. This intervention does not target specific frames.
 
 \section{Discussion and limitations}
+Similar scores can hide different trade-offs. On HD-EPIC, Argon's stronger text-only performance offsets a smaller advantage from video. Why video gain shrinks remains open. If larger batches make it harder to match actions to intervals, the loss should be greatest when several questions refer to similar actions at different times.
 
-For these models, around eight questions per call keeps accuracy per answer. Larger calls still return more correct answers per call (Argon's video adds 2.7 at $k=8$ and 7.5 at $k=32$) at lower accuracy per question, so the choice depends on whether accuracy or the number of calls matters more. Cost is a weaker argument for large calls than it looks: most of their advantage comes from resending the video, and with the video cached after the first call, Argon's cost per correct answer at $k=1$ would be 3 times that at $k=32$ instead of 19 times. More generally, any evaluation that changes the prompt should report accuracy without the video too, since part of an apparent gain can come from the text. Why open models collapse remains open: our checks rule out the setup, the footage, the attention on the video and the video itself.
+On CC4D, Qwen3-VL-32B approves nearly everything, earning more credit on well-executed steps. The cost is roughly 28 extra missed mistakes per 100 incorrect steps, despite an overall loss below two points.
 
-\emph{Limitations.} Both datasets show kitchen activity, and HD-EPIC reports hold one question type. We test one proprietary family, and only Argon reasons before answering. Our CC4D subset over-represents mistakes (57\% of steps against 32\% in all usable recordings), which is why we report balanced accuracy. Open models see CC4D at a lower resolution, and Qwen3.5-122B is 4-bit and run at two values of $k$. With- and without-video runs on HD-EPIC were collected on different dates; the same-day rerun confirms the direction of the drop but gives a smaller size. Comparisons added after the analysis plan are unadjusted. The single-step oracle prompt drops the recipe and cannot judge order errors, and the attention probe covers one model.
+For Qwen3-VL-32B, batches of eight catch more mistakes. For Argon, whole reports reduce false claims about skipped steps. Which fields count can reverse the preferred batch size. Use a matched text-only baseline and report errors by their cost to reviewers.
 
-\section{Conclusion}
-
-Packing up to about eight questions about a video into one call costs little, but beyond that accuracy falls and the video helps less, while cues from the other questions raise accuracy without watching. Open models also drift to a default answer that the right footage does not fix. Reporting results per number of questions, together with a no-video run, makes these effects visible.
+\paragraph{Limitations.}
+Both datasets depict kitchens. We use only temporal localization on HD-EPIC. CC4D oversamples errors and tests two models across all batch sizes. We test one proprietary family, and only Argon used reasoning. Open models saw lower-resolution CC4D video, with 4-bit weights for 122B. We intervened on attention in one model.
 
 \begin{ack}
-We thank our mentor, Dennis M.~Nenno (Embarcadero Labs), for guidance throughout the project.
-
-\textbf{Use of AI tools.} OpenAI Codex implemented most of the experiment and analysis code and ran the experiments, following plans and prompts that we wrote. Anthropic's Claude helped plan analyses, write those prompts, review results, redraw the figures, check references and draft parts of the text. We chose the questions and the design, checked the reported numbers against our result files, and take responsibility for the content.
+We thank Dennis M.~Nenno (Embarcadero Labs) for mentoring us. \textbf{AI use.} We designed the study and checked the results. OpenAI Codex implemented and ran most experiments and analyses and helped revise this report. Anthropic Claude assisted with analysis planning, prompts, figures, references and drafting. We take responsibility for the work.
 \end{ack}
-
+\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
-
 \end{document}
