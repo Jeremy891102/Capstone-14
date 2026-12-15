@@ -24,6 +24,11 @@
 % If accepted, instead use the following line for the camera-ready submission:
 \usepackage[accepted]{icml2025}
 
+%TODO: delete this after submit to CDS 
+\makeatletter
+\renewcommand{\ICML@appearing}{\textit{NYU Center for Data Science Capstone Project, Fall 2026.}}
+\makeatother
+
 %\usepackage{icml2025}
 
 % For theorems and such
@@ -94,6 +99,7 @@
 \begin{abstract}
 % Write this last. One paragraph, 4--6 sentences:
 % the problem, what we did, the main finding with one number, why it matters.
+Filling a report about a video takes many questions; asking them in one call avoids resending the video, but what does it do to the answers? Accuracy alone cannot tell, because other questions in a call carry information of their own. We vary the number of questions per call and run each setting with and without the video; the accuracy difference is the \emph{video gain}. We evaluate five models on two egocentric kitchen datasets, HD-EPIC and CaptainCook4D. On HD-EPIC, going from 8 to 32 questions per call lowers accuracy for every model by 3 to 8 points, and the video fixes fewer of the mistakes made without it, though most models still gain more correct answers per call from it. On CaptainCook4D, Qwen3-VL-32B drifts toward answering that steps were done correctly as calls grow, with or without the video. Evaluations that vary the prompt need a no-video run.
 \end{abstract}
 
 \section{Introduction}
@@ -110,7 +116,13 @@ On HD-EPIC, going from 8 to 32 questions per call, every model loses accuracy, a
 \section{Related Work}
 % Which three to five papers come closest? What do they show?
 % What do we do that they do not?
+\textbf{Many queries in one call.} Batch prompting answers several inputs in one call to cut token and time costs, with accuracy close to answering them one at a time~\citep{cheng2023batch}. \citet{lin2024batchprompt} find that accuracy falls as the batch grows and depends on where an item sits in it, and recover it by permuting and voting. Both study text-only tasks with short inputs. We study the case where the shared context, a video, is far larger than the questions, and we run every setting without the video, so that a change in accuracy can be traced to the video or to the text.
 
+\textbf{Long inputs and position.} Language models use long inputs unevenly: accuracy drops when the relevant text sits in the middle of the input~\citep{liu2024lost}, and reasoning degrades as the input grows, well below the context limit~\citep{levy2024sametask}. Video benchmarks show the same for length: models do worse on longer videos~\citep{fu2025videomme}. We hold the video fixed and vary only the number of questions per call; in our data, position within a call has only a small effect, and the loss with $k$ is spread over the whole call.
+
+\textbf{Attention in vision-language models.} Visual tokens receive little attention in the deeper layers of vision-language models~\citep{chen2024fastv}, and much attention goes to a few sink tokens regardless of content~\citep{xiao2024sinks,kang2025visualsink}. Redistributing attention towards informative visual tokens can improve answers without training~\citep{kang2025visualsink}. We find the opposite for packed calls: raising Qwen3-VL-32B's attention on the video above its $k=8$ level does not change accuracy. Because attention weights need not explain predictions~\citep{jain2019attention}, we test the attention drop with this intervention rather than read it from the weights alone.
+
+\textbf{Procedural mistake detection.} HD-EPIC~\citep{perrett2025hdepic}, CaptainCook4D~\citep{peddi2024captaincook4d} and EgoPER~\citep{lee2024egoper} annotate egocentric kitchen videos in detail, the last two with the mistakes people make while following a recipe. Their benchmarks ask about one step or one question at a time. We ask a whole report about one video and measure how the answers change as more questions share a call.
 \section{Setup}
 % Enough detail that someone else could rerun it. The rest goes in the appendix.
 
@@ -583,9 +595,10 @@ We asked how many questions about one video a model can answer in a single call.
 
 \section*{Impact Statement}
 % Required. Does not count toward the 8 pages.
+This paper studies how video-language models answer many questions about one video in a single call. It evaluates existing models on public datasets of kitchen activity and collects no new data from people. Its main practical message is a caution: accuracy measured without a no-video run can credit a model for answers it did not take from the video, which matters for any system that fills reports from video automatically.
 
-% TODO: ICML 2027 also requires an AI disclosure statement.
-% Check the 2027 policy for the wording and where it goes.
+\section*{AI Disclosure Statement}
+We used generative AI tools substantively in this work. OpenAI Codex implemented most of the experiment and analysis code and ran the experiments and analyses on our machines and through the model APIs, following plans and prompts that we wrote. Anthropic's Claude helped plan analyses, write those prompts, review results for errors, redraw Figures~\ref{fig:accuracy_k} and~\ref{fig:video_gain}, compile and check the related-work list, and draft parts of the manuscript, including the Discussion, the Conclusion, the Related Work and parts of the Results and appendices. We chose the research questions and the experimental design, and we decided which results to report and how to interpret them. We checked AI-assisted outputs as follows: every number in the paper was traced to a result file in our repository, and key intervals were recomputed independently; run settings were audited against logs and saved requests; every cited reference was checked against Crossref or the venue's own page. The five models we evaluate are the object of study, not tools; their use is described in \cref{sec:models} and Appendix~\ref{app:settings}. The authors take full responsibility for the content of this paper.
 
 % BibTeX complains until the first \cite. That is expected.
 \bibliography{references}
